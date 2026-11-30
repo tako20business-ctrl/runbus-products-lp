@@ -434,6 +434,27 @@ body{padding-bottom:74px}
 .hero .cta-set{justify-content:center}
 .btn{font-size:15px;padding:14px 20px}
 }
+
+.sp-only,.sp-stats,.sp-dl,.sp-br{display:none}
+@media (max-width:600px){
+.pc-only,.medals,.cta-dl,.hero .viz{display:none!important}
+.sp-only{display:inline}.sp-br{display:inline}
+.hero-in{padding-top:28px;padding-bottom:84px;gap:0}
+.pill{font-size:12px;padding:5px 12px}.pill i{font-size:11px}
+.hero h1{margin-top:16px;font-size:clamp(28px,8.4vw,34px);line-height:1.38}
+.hero .sub{margin-top:14px;font-size:14.5px;line-height:1.8}
+.sp-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:22px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:14px}
+.sp-stats div{padding:12px 4px;text-align:center}
+.sp-stats div+div{border-left:1px solid rgba(255,255,255,.14)}
+.sp-stats span{display:block;font-size:11px;color:#AFC0DB;font-weight:700;line-height:1.4}
+.sp-stats b{display:block;font-family:Inter,"Noto Sans JP",sans-serif;font-size:22px;font-weight:800;color:var(--yl);letter-spacing:-.02em;line-height:1.3}
+.sp-stats b small{font-size:.55em;margin-left:1px}
+.hero .cta-set{margin-top:24px}
+.hero .cta-one{max-width:none}
+.sp-dl{display:flex;justify-content:center;align-items:center;gap:6px;margin-top:16px;width:100%;color:#fff;font-weight:700;font-size:14px;text-decoration:underline;text-underline-offset:4px}
+.hero .note{margin-top:16px;font-size:11px;line-height:1.7;text-align:center}
+.trust{margin-top:-44px}
+}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -503,7 +524,8 @@ body{padding-bottom:74px}
 <div>
 <p class="pill in"><i>先着20店舗</i>今だけの先行価格で受付中</p>
 <h1 class="in d1"><span class="h1a"><span class="nw">TDAに<span class="big">34.8</span>万円</span><span class="nw">使って、</span></span><br><span class="nw"><span class="big">393</span>万円</span><span class="nw">売れました。</span></h1>
-<p class="sub in d2">私が運用を支援している楽天店で、TDAをゼロから始めた半年の数字です。同じやり方で、あなたのお店のTDAを代表の私が直接、<b style="color:#fff">月1万円</b>で運用します。</p>
+<p class="sub in d2"><span class="pc-only">私が運用を支援している楽天店で、TDAをゼロから始めた半年の数字です。同じやり方で、貴店のTDAを代表の私が直接、<b style="color:#fff">月1万円</b>で運用します。</span><span class="sp-only">支援先の楽天店で、TDAをゼロから始めた半年の数字です。<span class="nw">同じやり方で、</span><span class="nw">代表が直接運用します。</span></span></p>
+<div class="sp-stats in d3"><div><span>半年のROAS</span><b>1,130<small>%</small></b></div><div><span>運用費</span><b>月1<small>万円</small></b></div><div><span>契約の縛り</span><b>なし</b></div></div>
 <div class="medals in d3">
 <div class="medal"><span>支援先の<br>半年ROAS</span><b>1,130<small>%</small></b></div>
 <div class="medal"><span>運用費</span><b>月1<small>万円</small></b></div>
@@ -512,9 +534,10 @@ body{padding-bottom:74px}
 </div>
 <div class="cta-set in d4">
 <div class="cta-one"><p class="fuki">相談・診断は無料</p><a href="#contact" class="btn btn-ac">いまのTDAを無料診断<span class="arr"><svg class="i"><use href="#i-arr"/></svg></span></a></div>
-<div class="cta-one"><p class="fuki">料金・採算の詳細はこちら</p><a href="runbus-tda-service.pdf" download class="btn btn-wh"><svg class="i" style="font-size:20px"><use href="#i-dl"/></svg>サービス資料をダウンロード</a></div>
+<div class="cta-one cta-dl"><p class="fuki">料金・採算の詳細はこちら</p><a href="runbus-tda-service.pdf" download class="btn btn-wh"><svg class="i" style="font-size:20px"><use href="#i-dl"/></svg>サービス資料をダウンロード</a></div>
+<a href="runbus-tda-service.pdf" download class="sp-dl"><svg class="i"><use href="#i-dl"/></svg>サービス資料（PDF）をダウンロード</a>
 </div>
-<p class="note">準備月3万円、翌月から月1万円（税別）。支援先1店舗・2026年5〜10月の実績で、成果を保証するものではありません。</p>
+<p class="note">準備月3万円、翌月から月1万円（税別）。<br class="sp-br"><span class="nw">支援先1店舗・2026年5〜10月の実績です。</span><span class="nw">成果を保証するものではありません。</span></p>
 </div>
 
 <div class="viz in d2" aria-label="支援先のTDA売上の推移">
