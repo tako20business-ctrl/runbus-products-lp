@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>楽天TDA運用代行｜月1万円・1か月単位｜Runbus Products</title>
 <meta name="description" content="代理店に頼むほどではないけれどTDAは伸ばしたい楽天ショップへ。代表が直接、月1万円（準備月のみ3万円）・1か月単位で楽天TDAを運用します。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="楽天TDA運用代行｜月1万円・1か月単位｜Runbus Products">
+<meta property="og:description" content="支援先でTDAに34.8万円使って393万円。同じやり方で、代表が直接、月1万円で楽天TDAを運用します。">
+<meta property="og:url" content="https://runbus-products.com/">
+<meta property="og:image" content="https://runbus-products.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -74,8 +80,10 @@ header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.95);backdro
 .hero-in{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,4vw,56px);align-items:center;padding-top:clamp(44px,7vw,80px);padding-bottom:clamp(90px,11vw,140px)}
 .pill{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:900;background:var(--yl);color:var(--navy);padding:6px 16px;border-radius:999px}
 .pill i{font-style:normal;background:var(--navy);color:var(--yl);border-radius:999px;padding:0 8px;font-size:12px}
-.hero h1{margin-top:20px;font-size:clamp(30px,4.1vw,50px);line-height:1.32;font-weight:900;letter-spacing:-.01em}
+.hero h1{margin-top:20px;font-size:clamp(30px,3.9vw,48px);line-height:1.32;font-weight:900;letter-spacing:-.01em}
 .hero h1 .big{font-family:Inter,sans-serif;font-size:1.22em;color:var(--yl);letter-spacing:-.03em}
+@media (min-width:901px){.h1a{white-space:nowrap}}
+.hero h1 .h1a+br{}
 .hero .sub{margin-top:18px;font-size:clamp(15px,1.8vw,17px);color:#D2DBEA;max-width:34em}
 .medals{margin-top:28px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:560px}
 .medal{aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 30% 25%,#FFF6CF,#F2CF5C 55%,#C9992B);color:var(--navy);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-shadow:0 8px 20px rgba(0,0,0,.25),inset 0 0 0 3px rgba(255,255,255,.55);padding:6px}
@@ -307,6 +315,59 @@ footer .wrap{padding-top:26px;padding-bottom:26px;display:flex;flex-wrap:wrap;ga
 footer a{color:#C9D3E3}
 
 .fixbar{display:none}
+/* trust strip */
+.trust{position:relative;z-index:2;margin-top:clamp(-56px,-5vw,-36px)}
+.trust-in{background:#fff;border-radius:18px;box-shadow:0 16px 40px rgba(14,34,64,.12);display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.tr{display:flex;gap:12px;align-items:center;padding:20px 18px}
+.tr+.tr{border-left:1px solid var(--ln)}
+.tr .ic{width:44px;height:44px;border-radius:12px;background:var(--bg);color:var(--navy2);display:flex;align-items:center;justify-content:center;font-size:22px;flex:none}
+.tr small{display:block;font-size:11.5px;color:var(--mu);font-weight:700;line-height:1.4}
+.tr b{display:block;font-size:14.5px;font-weight:900;line-height:1.45}
+/* tda vs rpp */
+.vs{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:14px;align-items:stretch;margin-bottom:clamp(36px,5vw,52px)}
+.vsc{background:#fff;border-radius:18px;padding:24px;border:2px solid var(--ln)}
+.vsc.tda{border-color:var(--ac);box-shadow:0 14px 34px rgba(226,83,31,.12)}
+.vsc .lb{display:inline-block;font-family:Montserrat,sans-serif;font-weight:900;font-size:12px;letter-spacing:.12em;border-radius:4px;padding:3px 10px;background:var(--bg);color:var(--navy2)}
+.vsc.tda .lb{background:var(--ac);color:#fff}
+.vsc h3{margin-top:10px;font-size:19px;font-weight:900;line-height:1.5}
+.vsc p{margin-top:6px;font-size:14.5px;color:#3B475C}
+.flowmini{margin-top:14px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12.5px;font-weight:900}
+.flowmini span{background:var(--bg);border-radius:999px;padding:4px 10px}
+.vsc.tda .flowmini span{background:#FDECE4;color:#B23E12}
+.flowmini i{font-style:normal;color:var(--mu)}
+.vsx{align-self:center;width:46px;height:46px;border-radius:50%;background:var(--navy);color:#fff;font-family:Montserrat,sans-serif;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:14px}
+/* compare */
+.cmp-wrap{margin-top:clamp(40px,6vw,64px)}
+.cmp-t{font-size:clamp(19px,2.6vw,24px);font-weight:900;text-align:center}
+.cmp{margin-top:20px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.cmp table{min-width:640px;border-collapse:separate;border-spacing:0;font-size:14.5px}
+.cmp th,.cmp td{white-space:normal;text-align:center;padding:16px 12px;border-bottom:1px solid var(--ln);vertical-align:middle;line-height:1.6}
+.cmp thead th{font-size:15px;color:var(--ink);font-weight:900;border-bottom:0;padding-top:20px}
+.cmp tbody th{text-align:left;font-weight:900;color:var(--navy2);font-size:14px;width:20%;border-bottom:1px solid var(--ln)}
+.cmp .me{background:#FFF6F1;border-left:3px solid var(--ac);border-right:3px solid var(--ac)}
+.cmp thead .me{background:var(--ac);color:#fff;border-radius:14px 14px 0 0;border-top:3px solid var(--ac)}
+.cmp tbody tr:last-child .me{border-bottom:3px solid var(--ac);border-radius:0 0 14px 14px}
+.cmp .me b{color:var(--ac)}
+.mk2{display:block;font-size:22px;font-weight:900;line-height:1.1;margin-bottom:4px}
+.good{color:var(--ac)}.mid{color:#8EA3C4}.bad{color:#B7C0CF}
+/* simulator */
+.sim .t{font-size:12.5px;font-weight:900;color:var(--ac);letter-spacing:.06em}
+.sim h3{font-size:18px;font-weight:900;margin-top:4px}
+.sim label{display:block;margin-top:16px;font-size:13.5px;font-weight:900}
+.sim label output{float:right;font-family:Inter,sans-serif;font-size:17px;color:var(--navy)}
+.sim input[type=range]{width:100%;margin-top:8px;accent-color:var(--ac);height:28px}
+.simres{margin-top:16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.simres div{background:var(--bg);border-radius:12px;padding:12px}
+.simres span{display:block;font-size:11.5px;font-weight:700;color:var(--mu);line-height:1.4}
+.simres b{display:block;font-family:Inter,"Noto Sans JP",sans-serif;font-size:clamp(20px,2.6vw,24px);font-weight:800;letter-spacing:-.02em}
+.simref{margin-top:8px;background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;border-radius:12px;padding:14px}
+.simref span{display:block;font-size:12px;color:#C9D3E3;font-weight:700}
+.simref b{font-family:Inter,"Noto Sans JP",sans-serif;font-size:clamp(22px,3vw,28px);font-weight:800;color:var(--yl)}
+@media (max-width:900px){.trust-in{grid-template-columns:repeat(2,minmax(0,1fr))}.tr:nth-child(3){border-left:0}.tr:nth-child(n+3){border-top:1px solid var(--ln)}}
+@media (max-width:760px){.vs{grid-template-columns:minmax(0,1fr)}.vsx{justify-self:center;margin:-4px 0}}
+@media (max-width:480px){.tr{flex-direction:column;align-items:flex-start;gap:8px;padding:14px}.tr b{font-size:13.5px}.tr .ic{width:38px;height:38px;font-size:19px}}
+.cmp-hint{display:none}
+@media (max-width:700px){.cmp-hint{display:block;text-align:center;font-size:12.5px;font-weight:900;color:var(--mu);margin-top:10px}.cmp tbody th,.cmp thead th:first-child{position:sticky;left:0;z-index:1;background:#fff;box-shadow:4px 0 8px -6px rgba(14,34,64,.25)}}
 
 /* motion */
 @keyframes up{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
@@ -440,7 +501,7 @@ body{padding-bottom:74px}
 <div class="wrap hero-in">
 <div>
 <p class="pill in"><i>先着20店舗</i>今だけの先行価格で受付中</p>
-<h1 class="in d1"><span class="nw">TDAに<span class="big">34.8</span>万円</span><span class="nw">使って、</span><br><span class="nw"><span class="big">393</span>万円</span><span class="nw">売れました。</span></h1>
+<h1 class="in d1"><span class="h1a"><span class="nw">TDAに<span class="big">34.8</span>万円</span><span class="nw">使って、</span></span><br><span class="nw"><span class="big">393</span>万円</span><span class="nw">売れました。</span></h1>
 <p class="sub in d2">私が運用を支援している楽天店で、TDAをゼロから始めた半年の数字です。同じやり方で、あなたのお店のTDAを代表の私が直接、<b style="color:#fff">月1万円</b>で運用します。</p>
 <div class="medals in d3">
 <div class="medal"><span>支援先の<br>半年ROAS</span><b>1,130<small>%</small></b></div>
@@ -474,6 +535,15 @@ body{padding-bottom:74px}
 </div>
 </section>
 
+<div class="wrap trust rv">
+<div class="trust-in">
+<div class="tr"><span class="ic"><svg class="i"><use href="#i-box"/></svg></span><span><small>メーカーEC部門</small><b>チームリーダー<br>3,000SKU以上を担当</b></span></div>
+<div class="tr"><span class="ic"><svg class="i"><use href="#i-cart"/></svg></span><span><small>上場企業</small><b>楽天市場の<br>店長を経験</b></span></div>
+<div class="tr"><span class="ic" style="background:#FDECE4;color:var(--ac)"><svg class="i"><use href="#i-chart"/></svg></span><span><small>支援先・半年</small><b>TDAのROAS<br><span class="ac n" style="font-size:17px">1,130%</span></b></span></div>
+<div class="tr"><span class="ic" style="background:#FFE5E5;color:#FF0000"><svg class="i" style="background:#FF0000;color:#fff;border-radius:5px"><use href="#i-yt"/></svg></span><span><small>YouTube</small><b>「EC攻略はランバス」<br>で発信中</b></span></div>
+</div>
+</div>
+
 <!-- PROBLEM -->
 <section class="sec">
 <div class="wrap">
@@ -498,6 +568,11 @@ body{padding-bottom:74px}
 <div class="wrap">
 <div class="sh rv"><p class="enl">SERVICE</p><h2><span class="nw">楽天TDAだけを、</span><span class="nw">代表が<span class="mk">直接運用</span>します。</span></h2><div class="bar"></div>
 <p class="lead">TDA（ターゲティングディスプレイ広告）は、楽天の会員情報や購買傾向をもとに、狙った人へバナーを届けられる広告です。商品の選び方、配信先、バナーの言葉を整えれば、少ない予算でも売上が動きます。その運用を丸ごと引き受けます。</p></div>
+<div class="vs rv">
+<div class="vsc"><span class="lb">RPP</span><h3>検索した人に出る広告</h3><p>キーワードで探している人に、検索結果で商品を見せます。すでに欲しい人を取り合うので、競合が多いほど単価が上がりがちです。</p><div class="flowmini"><span>検索する</span><i>→</i><span>広告を見る</span><i>→</i><span>買う</span></div></div>
+<div class="vsx">VS</div>
+<div class="vsc tda"><span class="lb">TDA</span><h3>まだ探していない人に届く広告</h3><p>楽天の購買傾向から「買いそうな人」を選んで、バナーを届けます。検索の取り合いに入らずに、新しいお客さんと出会えます。</p><div class="flowmini"><span>楽天を見ている</span><i>→</i><span>バナーで知る</span><i>→</i><span>買う</span></div></div>
+</div>
 <div class="points">
 <div class="point rv"><span class="no">01</span><span class="tag">POINT 1</span><h3>代表が最初から<br>最後まで担当</h3><p>営業と運用で担当が変わることはありません。相談から毎月の見直しまで、同じ人が見ます。</p></div>
 <div class="point rv"><span class="no">02</span><span class="tag">POINT 2</span><h3>TDAだけに絞った<br>専門運用</h3><p>RPPやページ制作には手を広げず、TDAの商品選び・配信設計・訴求に集中します。</p></div>
@@ -590,6 +665,20 @@ body{padding-bottom:74px}
 <div class="reason rv"><div class="rn"><small>REASON</small><b>1</b></div><div><h3>組織を持たず、代表ひとりで運用</h3><p>社員や拠点を抱えていません。代理店なら料金に乗ってくる人件費や管理費がかからないぶん、料金を下げています。</p></div></div>
 <div class="reason rv"><div class="rn"><small>REASON</small><b>2</b></div><div><h3>数字の確認は、独自の仕組みとAIで</h3><p>複数店舗の配信状況の確認や集計は、独自に構築した管理ツールとAIで自動化しています。私の時間は、売上を左右する判断にだけ使います。</p></div></div>
 <div class="reason rv"><div class="rn" style="background:var(--ac)"><small style="color:#fff">REASON</small><b>3</b></div><div><h3>結果を出す自信があるから、単月契約</h3><p>支援先で半年かけて伸ばしたやり方は、商品の選び方・配信先・バナーの訴求まで手順として整理していて、ほかのお店でも再現できると考えています。だから縛りは設けません。続けるかどうかは、毎月の数字で決めてください。</p></div></div>
+</div>
+<div class="cmp-wrap rv">
+<p class="cmp-t"><span class="nw">ほかの選択肢と</span><span class="nw">比べてみてください。</span></p>
+<p class="cmp-hint">← 横にスクロールして比べられます →</p>
+<div class="cmp"><table>
+<thead><tr><th></th><th class="me">Runbusの<br>TDA運用代行</th><th>一般的な<br>広告代理店</th><th>社内で<br>運用する</th></tr></thead>
+<tbody>
+<tr><th>費用</th><td class="me"><span class="mk2 good">◎</span><b>月1万円</b>の定額<br><span class="small">準備月のみ3万円</span></td><td><span class="mk2 mid">△</span>広告費に連動する<br>手数料が多い</td><td><span class="mk2 mid">△</span>担当者の<br>人件費がかかる</td></tr>
+<tr><th>契約期間</th><td class="me"><span class="mk2 good">◎</span><b>1か月単位</b><br>縛りなし</td><td><span class="mk2 mid">△</span>数か月の<br>最低期間があることも</td><td><span class="mk2 good">◎</span>なし</td></tr>
+<tr><th>担当者</th><td class="me"><span class="mk2 good">◎</span><b>代表が直接</b><br>最初から最後まで</td><td><span class="mk2 mid">○</span>営業と運用で<br>担当が分かれることも</td><td><span class="mk2 mid">△</span>兼務で<br>手が回りにくい</td></tr>
+<tr><th>TDAの知見</th><td class="me"><span class="mk2 good">◎</span>TDAに絞って<br><b>支援先でROAS 1,130%</b></td><td><span class="mk2 mid">○</span>会社や担当者<br>によって差がある</td><td><span class="mk2 bad">×</span>ゼロから<br>試行錯誤</td></tr>
+<tr><th>小さいお店</th><td class="me"><span class="mk2 good">◎</span><b>広告費月数万円</b>から<br>歓迎</td><td><span class="mk2 mid">△</span>最低広告費の<br>条件があることも</td><td><span class="mk2 good">○</span>自由に<br>始められる</td></tr>
+</tbody></table></div>
+<p class="small" style="margin-top:10px;text-align:center">代理店・社内運用の欄は一般的な傾向で、すべての会社に当てはまるものではありません。</p>
 </div>
 </div>
 </section>
@@ -694,9 +783,18 @@ body{padding-bottom:74px}
 <p class="small" style="margin-top:14px">準備月の3万円は、商品選び・配信設計・バナー案・入稿準備の費用です。広告費は楽天へ直接お支払いいただきます。</p>
 </div>
 <div class="pside">
-<div class="box rv"><p class="t">運用費の元が取れるライン</p><p class="b">広告費10万円・純粗利率30%なら、<b>ROAS 367%</b>を超えれば、広告費と運用費を払っても黒字です。支援先の実績は<b class="ac">1,130%</b>でした。</p>
-<table class="roas-t n"><thead><tr><th>広告費＼粗利率</th><th>30%</th><th>40%</th><th>50%</th></tr></thead><tbody><tr><td>5万円</td><td>400%</td><td>300%</td><td>240%</td></tr><tr><td>10万円</td><td>367%</td><td>275%</td><td>220%</td></tr><tr><td>20万円</td><td>350%</td><td>263%</td><td>210%</td></tr></tbody></table>
-<p class="small" style="margin-top:6px">黒字になるROASの目安（運用費月1万円の場合）</p></div>
+<div class="box sim rv" id="sim">
+<p class="t">黒字ライン計算機</p>
+<h3><span class="nw">あなたのお店だと、</span><span class="nw">いくら売れれば黒字？</span></h3>
+<label>月の広告費 <output id="o-ad">10万円</output><input type="range" id="ad" min="5" max="50" step="1" value="10" aria-label="月の広告費（万円）"></label>
+<label>純粗利率 <output id="o-gm">30%</output><input type="range" id="gm" min="30" max="70" step="5" value="30" aria-label="純粗利率（％）"></label>
+<div class="simres">
+<div><span>黒字になるROAS</span><b id="r-roas">367%</b></div>
+<div><span>黒字に必要な売上</span><b id="r-sales">36.7万円</b></div>
+</div>
+<div class="simref"><span>支援先と同じROAS 1,130%だった場合の<br>広告費・運用費を引いた粗利</span><b id="r-ref">+22.9万円</b><span style="display:inline;font-size:14px;color:#fff;margin-left:4px">／月</span></div>
+<p class="small" style="margin-top:8px">運用費は月1万円で計算。純粗利率は、楽天の手数料・送料・原価などを引いたあとの利益率です。支援先の数字は参考で、同じ成果を保証するものではありません。</p>
+</div>
 <div class="box rv"><p class="t">開始のタイミング</p><p class="b">お申し込みの月に準備をして、<b>翌月1日から配信と運用</b>を始めます。月の途中の日割りはありません。</p></div>
 <a href="runbus-tda-service.pdf" download class="btn btn-wh rv"><svg class="i" style="font-size:20px"><use href="#i-dl"/></svg>料金の詳しい資料</a>
 </div>
@@ -768,5 +866,23 @@ body{padding-bottom:74px}
 <a href="runbus-tda-service.pdf" download class="f1"><svg class="i"><use href="#i-dl"/></svg>資料DL</a>
 <a href="https://lin.ee/NI6kHGC" class="f2"><svg class="i" style="font-size:20px"><use href="#i-line"/></svg>LINEで無料診断</a>
 </div>
+<script>
+(function(){
+var ad=document.getElementById('ad'),gm=document.getElementById('gm');if(!ad)return;
+function f(v){return (Math.round(v*10)/10).toLocaleString('ja-JP',{maximumFractionDigits:1})}
+function up(){var a=+ad.value,g=+gm.value/100,fee=1;
+document.getElementById('o-ad').textContent=a+'万円';document.getElementById('o-gm').textContent=gm.value+'%';
+var need=(a+fee)/g;document.getElementById('r-roas').textContent=Math.round(need/a*100).toLocaleString('ja-JP')+'%';
+document.getElementById('r-sales').textContent=f(need)+'万円';
+var prof=a*11.3*g-a-fee;document.getElementById('r-ref').textContent=(prof>=0?'+':'')+f(prof)+'万円';}
+ad.addEventListener('input',up);gm.addEventListener('input',up);up();})();
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"広告費はいくらから始められますか？","acceptedAnswer":{"@type":"Answer","text":"TDAの予算は、楽天の最低設定額である月5万円で設定します。最初の1〜2か月は商品と配信先を絞って検証するので、実際に使う広告費はそれより少なくなることもあります。"}},
+{"@type":"Question","name":"RMSのログイン情報は渡す必要がありますか？","acceptedAnswer":{"@type":"Answer","text":"はい、共有をお願いしています。店舗のログイン情報に加えて私個人の楽天アカウントでログインする仕組みで、触れる範囲は店舗様が設定する権限で決まります。広告の権限だけを付けていただき、権限は店舗様側でいつでも外せます。"}},
+{"@type":"Question","name":"成果は保証されますか？","acceptedAnswer":{"@type":"Answer","text":"保証はしていません。TDAの成果は商品・時期・配信先で変わるためです。そのかわり、1か月単位の契約にしているので、毎月の数字を見て続けるかどうかを決めていただけます。"}},
+{"@type":"Question","name":"合わなかったら、すぐやめられますか？","acceptedAnswer":{"@type":"Answer","text":"はい。1か月単位の契約なので、当月中にお知らせいただければ翌月で終わります。"}}]}
+</script>
 </body>
 </html>
