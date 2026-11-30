@@ -784,18 +784,9 @@ body{padding-bottom:74px}
 <p class="small" style="margin-top:14px">準備月の3万円は、商品選び・配信設計・バナー案・入稿準備の費用です。広告費は楽天へ直接お支払いいただきます。</p>
 </div>
 <div class="pside">
-<div class="box sim rv" id="sim">
-<p class="t">黒字ライン計算機</p>
-<h3><span class="nw">あなたのお店だと、</span><span class="nw">いくら売れれば黒字？</span></h3>
-<label>月の広告費 <output id="o-ad">10万円</output><input type="range" id="ad" min="5" max="50" step="1" value="10" aria-label="月の広告費（万円）"></label>
-<label>純粗利率 <output id="o-gm">30%</output><input type="range" id="gm" min="30" max="70" step="5" value="30" aria-label="純粗利率（％）"></label>
-<div class="simres">
-<div><span>黒字になるROAS</span><b id="r-roas">367%</b></div>
-<div><span>黒字に必要な売上</span><b id="r-sales">36.7万円</b></div>
-</div>
-<div class="simref"><span>支援先と同じROAS 1,130%だった場合の<br>広告費・運用費を引いた粗利</span><b id="r-ref">+22.9万円</b><span style="display:inline;font-size:14px;color:#fff;margin-left:4px">／月</span></div>
-<p class="small" style="margin-top:8px">運用費は月1万円で計算。純粗利率は、楽天の手数料・送料・原価などを引いたあとの利益率です。支援先の数字は参考で、同じ成果を保証するものではありません。</p>
-</div>
+<div class="box rv"><p class="t">運用費の元が取れるライン</p><p class="b">広告費10万円・純粗利率30%なら、<b>ROAS 367%</b>を超えれば、広告費と運用費を払っても黒字です。支援先の実績は<b class="ac">1,130%</b>でした。</p>
+<table class="roas-t n"><thead><tr><th>広告費＼粗利率</th><th>30%</th><th>40%</th><th>50%</th></tr></thead><tbody><tr><td>5万円</td><td>400%</td><td>300%</td><td>240%</td></tr><tr><td>10万円</td><td>367%</td><td>275%</td><td>220%</td></tr><tr><td>20万円</td><td>350%</td><td>263%</td><td>210%</td></tr></tbody></table>
+<p class="small" style="margin-top:6px">黒字になるROASの目安（運用費月1万円の場合）。純粗利率は、楽天の手数料・送料・原価などを引いたあとの利益率です。</p></div>
 <div class="box rv"><p class="t">開始のタイミング</p><p class="b">お申し込みの月に準備をして、<b>翌月1日から配信と運用</b>を始めます。月の途中の日割りはありません。</p></div>
 <a href="runbus-tda-service.pdf" download class="btn btn-wh rv"><svg class="i" style="font-size:20px"><use href="#i-dl"/></svg>料金の詳しい資料</a>
 </div>
@@ -867,17 +858,6 @@ body{padding-bottom:74px}
 <a href="runbus-tda-service.pdf" download class="f1"><svg class="i"><use href="#i-dl"/></svg>資料DL</a>
 <a href="https://lin.ee/NI6kHGC" class="f2"><svg class="i" style="font-size:20px"><use href="#i-line"/></svg>LINEで無料診断</a>
 </div>
-<script>
-(function(){
-var ad=document.getElementById('ad'),gm=document.getElementById('gm');if(!ad)return;
-function f(v){return (Math.round(v*10)/10).toLocaleString('ja-JP',{maximumFractionDigits:1})}
-function up(){var a=+ad.value,g=+gm.value/100,fee=1;
-document.getElementById('o-ad').textContent=a+'万円';document.getElementById('o-gm').textContent=gm.value+'%';
-var need=(a+fee)/g;document.getElementById('r-roas').textContent=Math.round(need/a*100).toLocaleString('ja-JP')+'%';
-document.getElementById('r-sales').textContent=f(need)+'万円';
-var prof=a*11.3*g-a-fee;document.getElementById('r-ref').textContent=(prof>=0?'+':'')+f(prof)+'万円';}
-ad.addEventListener('input',up);gm.addEventListener('input',up);up();})();
-</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"広告費はいくらから始められますか？","acceptedAnswer":{"@type":"Answer","text":"TDAの予算は、楽天の最低設定額である月5万円で設定します。最初の1〜2か月は商品と配信先を絞って検証するので、実際に使う広告費はそれより少なくなることもあります。"}},
