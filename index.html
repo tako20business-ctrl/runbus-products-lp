@@ -115,6 +115,149 @@ header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.95);backdro
 .float.f1 b{font-family:Inter,sans-serif;font-size:24px;color:var(--ac);letter-spacing:-.02em}
 .float.f2{right:-14px;top:-20px;background:var(--yl);font-size:13px;transform:rotate(4deg);animation:bob 4s ease-in-out infinite .8s}
 
+/* hero v3 */
+.hv{position:relative;overflow:hidden;background:linear-gradient(180deg,#F2F6FC 0%,#FFFFFF 100%)}
+.hv-bg{position:absolute;right:0;top:0;bottom:0;width:46%;background:linear-gradient(150deg,#173562 0%,#0E2240 100%);clip-path:polygon(22% 0,100% 0,100% 100%,0 100%)}
+.hv-bg::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.09) 1.2px,transparent 1.2px);background-size:22px 22px}
+.hv-in{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center;padding-top:clamp(44px,6vw,72px);padding-bottom:clamp(20px,3vw,32px)}
+.hv-lb{display:inline-flex;align-items:center;gap:10px;font-weight:900;font-size:14px;color:var(--navy)}
+.hv-lb span{background:var(--navy);color:#fff;border-radius:4px;padding:2px 10px;font-size:12px}
+.hv h1{margin-top:16px;font-size:clamp(34px,4.6vw,56px);line-height:1.32;font-weight:900;letter-spacing:-.01em;color:var(--ink)}
+.hv h1 .hl{color:var(--ac);background:linear-gradient(transparent 70%,#FFE9A8 70%)}
+.hv-sub{margin-top:18px;font-size:clamp(15px,1.6vw,17px);color:#3B475C;line-height:1.9}
+.lrs{margin-top:26px;display:flex;flex-wrap:nowrap;gap:4px}
+.lr{display:flex;align-items:center;gap:2px;color:#A07A1E}
+.lr .lf{width:22px;height:48px;flex:none;color:#C9A13B}.lr .lf.r{transform:scaleX(-1)}
+.lr div{text-align:center;line-height:1.2;padding:0 2px}
+.lr small{display:block;font-size:11px;font-weight:900;color:var(--mu);white-space:nowrap}
+.lr b{display:block;font-family:Inter,"Noto Sans JP",sans-serif;font-size:clamp(22px,2.4vw,27px);font-weight:800;color:var(--navy);letter-spacing:-.03em;white-space:nowrap}
+.lr b i{font-style:normal;font-size:.55em;margin-left:1px}
+.lr .soy small{line-height:1.25}
+.lr .soy b{font-family:"Noto Sans JP",sans-serif;font-weight:900;letter-spacing:0;font-size:clamp(17px,1.7vw,20px)}
+.lr .soy b i{font-size:.6em}
+.hv-cta{margin-top:26px;display:flex;flex-wrap:wrap;gap:14px}
+.hv-cta .btn{flex:1 1 240px;max-width:300px;white-space:nowrap;min-height:58px;font-size:15.5px;padding:12px 18px}
+.hv-link{margin-top:16px;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;font-size:13.5px}
+.hv-link a{display:inline-flex;align-items:center;gap:2px;font-weight:900;color:var(--navy2);text-underline-offset:4px}
+.hv-link span{color:var(--mu);font-size:12.5px}
+.hv-vis{position:relative;padding:28px 0 40px}
+.mock{background:#fff;border-radius:14px;box-shadow:0 40px 80px rgba(6,16,36,.45),0 0 0 1px rgba(255,255,255,.2);overflow:hidden}
+.mock-bar{display:flex;align-items:center;gap:6px;height:34px;padding:0 14px;background:#EEF2F8;border-bottom:1px solid #DCE2EB}
+.mock-bar i{width:10px;height:10px;border-radius:50%;background:#D3DAE5}
+.mock-bar i:first-child{background:#FF6B5F}.mock-bar i:nth-child(2){background:#FDBC2E}.mock-bar i:nth-child(3){background:#28C840}
+.mock-bar span{margin-left:10px;font-size:11.5px;font-weight:700;color:var(--mu);background:#fff;border-radius:6px;padding:2px 12px}
+.mock-body{display:grid;grid-template-columns:48px minmax(0,1fr)}
+.mock-side{background:var(--navy);display:flex;flex-direction:column;align-items:center;gap:14px;padding:14px 0}
+.mock-side b{width:24px;height:24px;border-radius:7px;background:linear-gradient(135deg,var(--ac2),var(--ac));margin-bottom:6px}
+.mock-side span{width:20px;height:6px;border-radius:3px;background:rgba(255,255,255,.22)}
+.mock-side span.on{background:#fff}
+.mock-main{padding:16px 18px 14px}
+.mock-h{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.mock-h small{display:block;font-size:10.5px;color:var(--mu);font-weight:700}
+.mock-h p{font-size:15px;font-weight:900}
+.mock-pd{font-size:10.5px;font-weight:700;color:var(--navy2);background:#EEF2F8;border-radius:6px;padding:3px 8px;white-space:nowrap}
+.mock-k{margin-top:12px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.mock-k div{border:1px solid #E3E8F0;border-radius:10px;padding:8px 10px}
+.mock-k small{display:block;font-size:10px;color:var(--mu);font-weight:700}
+.mock-k b{font-family:Inter,sans-serif;font-size:clamp(15px,1.6vw,19px);font-weight:800;letter-spacing:-.02em}
+.mock-k b i{font-style:normal;font-family:"Noto Sans JP",sans-serif;font-size:.55em;margin-left:1px}
+.mock-k .hot{background:#FFF3EC;border-color:#FFD6C2}.mock-k .hot b{color:var(--ac)}
+.mock-c{position:relative;margin-top:18px;height:clamp(130px,14vw,170px)}
+.lc{width:100%;height:100%;display:block;overflow:visible}
+.lcp{stroke-dasharray:900;stroke-dashoffset:900;animation:draw 1.8s .5s cubic-bezier(.4,0,.2,1) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.tip{position:absolute;transform:translate(calc(-100% - 10px),-40%);background:var(--ink);color:#fff;border-radius:8px;padding:4px 10px;font-family:Inter,"Noto Sans JP",sans-serif;font-weight:800;font-size:13px;white-space:nowrap;line-height:1.3}
+.tip small{display:block;font-size:10px;color:#AFC0DB;font-weight:700}
+.mock-x{display:grid;grid-template-columns:repeat(6,1fr);font-size:10.5px;color:var(--mu);font-weight:700;margin-top:4px}
+.mock-x span{text-align:center}
+.fc{position:absolute;display:flex;align-items:center;gap:10px;background:#fff;border-radius:14px;padding:10px 16px 10px 10px;box-shadow:0 18px 40px rgba(6,16,36,.28);line-height:1.3}
+.fc .ic{width:38px;height:38px;border-radius:10px;background:var(--ac);color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;flex:none}
+.fc .ic.y{background:var(--yl);color:var(--navy)}
+.fc small{display:block;font-size:11px;color:var(--mu);font-weight:700}
+.fc b{font-size:16px;font-weight:900;white-space:nowrap}
+.fc1{left:-28px;top:37%;bottom:auto;animation:bob 4.5s ease-in-out infinite}
+.fc1 b{font-family:Inter,"Noto Sans JP",sans-serif;color:var(--ac);font-size:20px}
+.fc2{right:-10px;top:0;animation:bob 4.5s ease-in-out infinite 1.2s}
+.ql{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding-bottom:clamp(36px,5vw,52px)}
+.ql a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;background:#fff;border:1px solid #DCE2EB;border-radius:10px;font-weight:900;font-size:14px;text-decoration:none;box-shadow:0 4px 14px rgba(14,34,64,.06);transition:transform .2s,border-color .2s}
+.ql a:hover{transform:translateY(-2px);border-color:var(--ac);color:var(--ac)}
+.ql svg{font-size:18px;color:var(--ac)}
+.mock-note{margin-top:30px;font-size:11px;color:#AFC0DB;text-align:right}
+@media (max-width:1020px){.mock-note{color:var(--mu);text-align:center}}
+.mc-h{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.mc-tag{font-family:Montserrat,sans-serif;font-weight:900;font-size:11px;letter-spacing:.12em;color:#fff;background:var(--ac);border-radius:999px;padding:3px 12px}
+.mc-t{margin-top:8px;font-size:clamp(16px,1.8vw,20px);font-weight:900;line-height:1.45}
+.mc-t b{color:var(--ac)}
+.mc-st{margin-top:10px;font-size:10.5px;color:var(--mu);font-weight:700}
+.mc-ch{margin-top:6px;height:clamp(110px,12vw,140px);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;border-bottom:1.5px solid var(--ink)}
+.mc-ch>div{display:flex;flex-direction:column;justify-content:flex-end}
+.mc-ch span{font-family:Inter,sans-serif;font-weight:700;font-size:10.5px;text-align:center;white-space:nowrap;margin-bottom:3px;letter-spacing:-.03em}
+.mc-ch i{display:block;border-radius:5px 5px 0 0;background:#C9D4E6;transform-origin:bottom;animation:grow 1s cubic-bezier(.2,.7,.2,1) both}
+.mc-ch>div:nth-child(n+4) i{background:#8EA3C4}
+.mc-ch>div:last-child i{background:linear-gradient(180deg,var(--ac2),var(--ac))}
+.mc-ch>div:last-child span{color:var(--ac);font-weight:800}
+.mc-x{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;font-size:10px;color:var(--mu);font-weight:700;text-align:center;margin-top:3px}
+.mc-dl{margin:10px 0 0;font-size:11.5px;border-top:1px solid #E3E8F0}
+.mc-dl div{display:grid;grid-template-columns:3.6em minmax(0,1fr);gap:8px;padding:6px 0;border-bottom:1px solid #E3E8F0;line-height:1.5}
+.mc-dl dt{font-weight:900;color:var(--navy2)}.mc-dl dd{margin:0}
+/* marquee */
+.mq{background:#fff;border-top:1px solid var(--ln);border-bottom:1px solid var(--ln);padding:22px 0 24px;overflow:hidden}
+.mq-t{text-align:center;font-size:14px;font-weight:900;color:var(--mu)}
+.mq-row{margin-top:14px;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.mq-track{display:flex;gap:12px;width:max-content;animation:mq 70s linear infinite}
+.mq-track.rev{animation-direction:reverse;animation-duration:78s}
+.mq-row+.mq-row{margin-top:10px}
+.mq-t b{color:var(--ac);font-weight:900}
+.mq-t{font-size:15px!important;color:var(--ink)!important}
+.mq-row:hover .mq-track{animation-play-state:paused}
+.mq-c{display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 20px;border-radius:999px;background:var(--bg);font-weight:900;font-size:14.5px;color:var(--navy);white-space:nowrap}
+.mq-c svg{font-size:20px;color:var(--ac)}
+@keyframes mq{to{transform:translateX(calc(-50% - 6px))}}
+@media (max-width:1020px){.hv-in{grid-template-columns:minmax(0,1fr)}.hv-bg{width:100%;top:auto;height:44%;clip-path:polygon(0 18%,100% 0,100% 100%,0 100%)}.hv-vis{max-width:620px;width:100%;margin:0 auto}}
+@media (max-width:760px){.ql{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){
+.hv-in{padding-top:28px}
+.hv h1{font-size:clamp(30px,9vw,36px)}
+.hv-sub{font-size:14.5px;line-height:1.8}
+.lrs{justify-content:space-between;gap:0;flex-wrap:nowrap}
+.lr .lf{width:13px;height:34px}
+.lr small{font-size:9.5px}.lr b{font-size:19px}
+.lr .soy small{font-size:9px}.lr .soy b{font-size:13.5px}
+.hv-cta{flex-direction:column;gap:12px}.hv-cta .btn{max-width:none;flex:0 0 auto}
+.hv-vis{padding:16px 6px 34px}
+.mock-body{grid-template-columns:minmax(0,1fr)}.mock-side{display:none}
+.mock-main{padding:12px 12px 10px}
+.mock-k b{font-size:15px}
+.fc{padding:8px 12px 8px 8px}.fc .ic{width:32px;height:32px;font-size:17px}.fc b{font-size:14px}.fc1 b{font-size:16px}
+.fc1{display:none!important}.fc2{right:-2px;top:-6px}
+.mq-c{height:42px;padding:0 16px;font-size:13.5px}
+}
+@media (max-width:340px){.lr .lf{width:10px}}
+@media (prefers-reduced-motion:reduce){.mq-track{animation:none}.lcp{stroke-dashoffset:0}}
+/* operator */
+.op{background:var(--bg);padding:clamp(56px,8vw,88px) 0}
+.op-in{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:clamp(28px,5vw,64px);align-items:center}
+.op-ph{position:relative;max-width:380px;width:100%;margin:0 auto}
+.op-ph img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:24px;box-shadow:0 24px 50px rgba(14,34,64,.18)}
+.op-ph::before{content:"";position:absolute;inset:18px -18px -18px 18px;border-radius:24px;background:linear-gradient(135deg,var(--ac),var(--ac2));z-index:-1}
+.op-ph{z-index:0}
+.op-badge{position:absolute;left:-14px;bottom:22px;background:var(--navy);color:#fff;font-weight:900;font-size:14px;line-height:1.5;border-radius:12px;padding:10px 16px;box-shadow:0 12px 26px rgba(14,34,64,.3)}
+.op-en{font-weight:900;font-size:13px;letter-spacing:.2em;color:var(--ac)}
+.op-tx h2{margin-top:8px;font-size:clamp(24px,3.4vw,36px);line-height:1.45;font-weight:900}
+.op-nm{margin-top:14px;display:flex;align-items:baseline;gap:12px}
+.op-nm b{font-size:22px;font-weight:900}.op-nm span{font-size:13px;color:var(--mu);font-weight:700}
+.op-cr{margin-top:20px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.crd{display:flex;align-items:center;gap:12px;background:#fff;border-radius:14px;padding:16px 18px;box-shadow:0 8px 22px rgba(14,34,64,.07)}
+.crd small{display:block;font-size:12px;font-weight:900;color:var(--mu);line-height:1.4}
+.crd b{display:block;font-size:17px;font-weight:900;line-height:1.45}
+.crd small.sub{font-weight:700;font-size:11.5px;margin-top:1px}
+.crd .ci{width:44px;height:44px;border-radius:12px;background:#EAF0F8;color:var(--navy2);display:flex;align-items:center;justify-content:center;font-size:22px;flex:none}
+.crd.hl{grid-column:1/-1;justify-content:center;text-align:center;background:linear-gradient(135deg,#FFF8E6,#FFF);border:2px solid #E9C966;padding:14px 16px}
+.crd.hl .lf{width:24px;height:52px;color:#C9A13B;flex:none}.crd.hl .lf.r{transform:scaleX(-1)}
+.crd.hl small{color:#9A7517}.crd.hl b{font-size:clamp(20px,2.4vw,26px);color:var(--navy)}
+.op-msg{margin-top:18px;font-size:15px;color:#3B475C;line-height:1.95}
+@media (max-width:860px){.op-in{grid-template-columns:minmax(0,1fr)}.op-ph{max-width:260px}}
+@media (max-width:520px){.op-cr{grid-template-columns:minmax(0,1fr)}.crd b{font-size:16px}}
 /* problems */
 .prob{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .pcard{position:relative;background:#fff;border:2px solid var(--ln);border-radius:16px;padding:26px 22px 22px;text-align:center}
@@ -369,6 +512,24 @@ footer a{color:#C9D3E3}
 .cmp-hint{display:none}
 @media (max-width:700px){.cmp-hint{display:block;text-align:center;font-size:12.5px;font-weight:900;color:var(--mu);margin-top:10px}.cmp tbody th,.cmp thead th:first-child{position:sticky;left:0;z-index:1;background:#fff;box-shadow:4px 0 8px -6px rgba(14,34,64,.25)}}
 
+/* fit */
+.fit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.fitc{border-radius:18px;padding:clamp(22px,3vw,32px)}
+.fitc.ok{background:#fff;border:3px solid var(--navy);box-shadow:0 14px 34px rgba(14,34,64,.1)}
+.fitc.ng{background:var(--bg);border:3px solid transparent}
+.fh{display:flex;align-items:center;gap:10px;font-size:clamp(17px,2.2vw,20px);font-weight:900}
+.fi{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;flex:none}
+.ok .fi{background:var(--navy);color:#fff}.ng .fi{background:#C9D0DC;color:#fff}
+.fitc ul{margin:16px 0 0;padding:0;list-style:none}
+.fitc li{position:relative;padding:11px 0 11px 30px;border-bottom:1px dashed var(--ln);font-size:15px;font-weight:700;line-height:1.6}
+.fitc li:last-child{border-bottom:0}
+.fitc li::before{position:absolute;left:2px;top:11px;font-weight:900}
+.ok li::before{content:"✓";color:var(--ac)}
+.ng li::before{content:"−";color:#8A94A6}
+.ng li{color:#4A5568;font-weight:500}
+.perday{margin-top:10px;text-align:center;background:var(--navy);color:#fff;border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.6}
+.perday b{color:var(--yl);font-size:17px;margin:0 2px}
+@media (max-width:760px){.fit{grid-template-columns:minmax(0,1fr)}}
 /* motion */
 @keyframes up{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
 @keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
@@ -494,6 +655,12 @@ body{padding-bottom:74px}
 <symbol id="i-wallet" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3.5 7.5h15a2 2 0 012 2v9a2 2 0 01-2 2h-15z"/><path d="M3.5 7.5V6a2 2 0 012-2h10v3.5"/><circle cx="16" cy="14" r="1.2" fill="currentColor"/></g></symbol>
 <symbol id="i-pot" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h16v5a5 5 0 01-5 5H9a5 5 0 01-5-5z"/><path d="M2 12h2M20 12h2M9 6c0-1.5 1-2 1-3M13 6c0-1.5 1-2 1-3"/></g></symbol>
 <symbol id="i-food" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18a9 9 0 01-18 0z"/><path d="M8 8c0-1.5 1-2 1-3.5M12 8c0-1.5 1-2 1-3.5M16 8c0-1.5 1-2 1-3.5"/></g></symbol>
+<symbol id="laurel" viewBox="0 0 40 80"><g fill="currentColor"><path d="M30 78C14 70 6 52 8 30" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="8" cy="24" rx="4" ry="8" transform="rotate(-10 8 24)"/><ellipse cx="16" cy="34" rx="3.6" ry="7.5" transform="rotate(-55 16 34)"/><ellipse cx="4" cy="38" rx="3.6" ry="7.5" transform="rotate(30 4 38)"/><ellipse cx="18" cy="48" rx="3.6" ry="7.5" transform="rotate(-60 18 48)"/><ellipse cx="7" cy="53" rx="3.6" ry="7.5" transform="rotate(35 7 53)"/><ellipse cx="22" cy="61" rx="3.4" ry="7" transform="rotate(-65 22 61)"/><ellipse cx="13" cy="66" rx="3.4" ry="7" transform="rotate(40 13 66)"/></g></symbol>
+<symbol id="i-shirt" viewBox="0 0 24 24"><path d="M8 3l-5 3 2 4 2-1v12h10V9l2 1 2-4-5-3c-.5 1.5-2 2.5-4 2.5S8.5 4.5 8 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+<symbol id="i-spark" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/><path d="M19 3v4M17 5h4"/></g></symbol>
+<symbol id="i-plug" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></g></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></g></symbol>
+<symbol id="i-game" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12a4 4 0 014 4v1a3 3 0 01-5.4 1.8L15 13H9l-1.6 1.8A3 3 0 012 13v-1a4 4 0 014-4z"/><path d="M7 11v3M5.5 12.5h3"/><circle cx="16" cy="11.5" r=".8" fill="currentColor"/><circle cx="18" cy="13" r=".8" fill="currentColor"/></g></symbol>
 <symbol id="i-yt" viewBox="0 0 24 24"><path d="M10 8.5v7l6-3.5z" fill="currentColor"/></symbol>
 <symbol id="i-line" viewBox="0 0 24 24"><path d="M12 3.5c-5 0-9 3.2-9 7.2 0 3.6 3.2 6.6 7.6 7.1.3.1.7.2.8.5.1.2 0 .6 0 .8l-.1.8c0 .2-.2.9.8.5s5.4-3.2 7.4-5.5c1.4-1.5 2-3 2-4.6 0-3.9-4-7.1-9-7.1z" fill="currentColor"/></symbol>
 <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></g></symbol>
@@ -519,69 +686,96 @@ body{padding-bottom:74px}
 <main id="top">
 
 <!-- HERO -->
-<section class="hero">
-<div class="wrap hero-in">
-<div>
-<p class="pill in"><i>定額</i>運用費はずっと月1万円</p>
-<h1 class="in d1"><span class="h1a"><span class="nw">TDAに<span class="big">34.8</span>万円</span><span class="nw">使って、</span></span><br><span class="nw"><span class="big">393</span>万円</span><span class="nw">売れました。</span></h1>
-<p class="sub in d2"><span class="pc-only">私が運用を支援している楽天店で、TDAをゼロから始めた半年の数字です。同じやり方で、貴店のTDAを代表の私が直接、<b style="color:#fff">月1万円</b>で運用します。</span><span class="sp-only">支援先の楽天店で、TDAをゼロから始めた半年の数字です。<span class="nw">同じやり方で、</span><span class="nw">代表が直接運用します。</span></span></p>
-<div class="sp-stats in d3"><div><span>半年のROAS</span><b>1,130<small>%</small></b></div><div><span>運用費</span><b>月1<small>万円</small></b></div><div><span>契約の縛り</span><b>なし</b></div></div>
-<div class="medals in d3">
-<div class="medal"><span>支援先の<br>半年ROAS</span><b>1,130<small>%</small></b></div>
-<div class="medal"><span>運用費</span><b>月1<small>万円</small></b></div>
-<div class="medal"><span>契約期間<br>の縛り</span><b>なし</b></div>
-<div class="medal"><span>運用開始</span><b><small>最短</small><br>翌月1日</b></div>
+<section class="hv">
+<div class="hv-bg" aria-hidden="true"></div>
+<div class="wrap hv-in">
+<div class="hv-txt">
+<p class="hv-lb in"><span>楽天市場</span>TDA運用代行サービス</p>
+<h1 class="in d1"><span class="nw">TDAを、</span><span class="nw">月1万円で</span><br><span class="nw"><span class="hl">売上の柱</span>に。</span></h1>
+<p class="hv-sub in d2">楽天TDAの商品選び・配信設計・バナー訴求・毎月の見直しまで、代表が直接運用します。<br>初期費用0円、1か月単位でお試しいただけます。</p>
+<div class="lrs in d3">
+<div class="lr"><svg class="lf" viewBox="0 0 40 80" aria-hidden="true"><use href="#laurel"/></svg><div><small>支援先の半年ROAS</small><b>1,130<i>%</i></b></div><svg class="lf r" viewBox="0 0 40 80" aria-hidden="true"><use href="#laurel"/></svg></div>
+<div class="lr"><svg class="lf" viewBox="0 0 40 80" aria-hidden="true"><use href="#laurel"/></svg><div><small>月の売上が半年で</small><b>約9.8<i>倍</i></b></div><svg class="lf r" viewBox="0 0 40 80" aria-hidden="true"><use href="#laurel"/></svg></div>
+<div class="lr"><svg class="lf" viewBox="0 0 40 80" aria-hidden="true"><use href="#laurel"/></svg><div class="soy"><small>楽天ショップ・<br>オブ・ザ・イヤー</small><b>総合2位<i>店舗を経験</i></b></div><svg class="lf r" viewBox="0 0 40 80" aria-hidden="true"><use href="#laurel"/></svg></div>
 </div>
-<div class="cta-set in d4">
-<div class="cta-one"><p class="fuki">相談・診断は無料</p><a href="#contact" class="btn btn-ac">いまのTDAを無料診断<span class="arr"><svg class="i"><use href="#i-arr"/></svg></span></a></div>
-<div class="cta-one cta-dl"><p class="fuki">料金・採算の詳細はこちら</p><a href="runbus-tda-service.pdf" download class="btn btn-wh"><svg class="i" style="font-size:20px"><use href="#i-dl"/></svg>サービス資料をダウンロード</a></div>
-<a href="runbus-tda-service.pdf" download class="sp-dl"><svg class="i"><use href="#i-dl"/></svg>サービス資料（PDF）をダウンロード</a>
+<div class="hv-cta in d4">
+<a href="runbus-tda-service.pdf" download class="btn btn-ac"><svg class="i" style="font-size:20px"><use href="#i-dl"/></svg>無料で資料ダウンロード</a>
+<a href="#contact" class="btn btn-wh">TDAの無料診断<span class="arr"><svg class="i"><use href="#i-arr"/></svg></span></a>
 </div>
-<p class="note">初期費用なし・月1万円（税別）。<br class="sp-br"><span class="nw">支援先1店舗・2026年5〜10月の実績です。</span><span class="nw">成果を保証するものではありません。</span></p>
+<p class="hv-link in d4"><a href="#price">料金ページはこちら<svg class="i"><use href="#i-arr"/></svg></a><span>初期費用0円・運用費はずっと月1万円（税別）</span></p>
 </div>
 
-<div class="viz in d2" aria-label="支援先のTDA売上の推移">
-<div class="dash">
-<div class="dash-h"><span><b>TDA運用レポート</b>｜支援先・2026年</span><span class="dot3"><i></i><i></i><i></i></span></div>
-<div class="kpis">
-<div class="kpi"><span>10月の売上</span><b>129.4万円</b></div>
-<div class="kpi"><span>10月の広告費</span><b>12.4万円</b></div>
-<div class="kpi"><span>10月のROAS</span><b style="color:var(--ac)">1,041%</b></div>
+<div class="hv-vis in d2">
+<div class="mock">
+<div class="mock-bar"><i></i><i></i><i></i><span>Runbus TDA モニター</span></div>
+<div class="mock-body">
+<div class="mock-side" aria-hidden="true"><b></b><span class="on"></span><span></span><span></span><span></span></div>
+<div class="mock-main">
+<div class="mc-h"><span class="mc-tag">CASE 01</span><span class="mock-pd">楽天市場・インテリア</span></div>
+<p class="mc-t">開始6か月で、月の売上が<b>約9.8倍</b></p>
+<p class="mc-st">TDA経由の売上の推移（2026年）</p>
+<div class="mc-ch"><div><span>13.2万</span><i style="height:10.2%;animation-delay:0.4s"></i></div><div><span>20.2万</span><i style="height:15.6%;animation-delay:0.5s"></i></div><div><span>38.3万</span><i style="height:29.6%;animation-delay:0.6s"></i></div><div><span>87.4万</span><i style="height:67.5%;animation-delay:0.7s"></i></div><div><span>104.9万</span><i style="height:81.1%;animation-delay:0.8s"></i></div><div><span>129.4万</span><i style="height:100.0%;animation-delay:0.9s"></i></div></div>
+<div class="mc-x"><span>5月</span><span>6月</span><span>7月</span><span>8月</span><span>9月</span><span>10月</span></div>
+<dl class="mc-dl">
+<div><dt>導入前</dt><dd>TDAは未配信。RPP以外の集客の柱がなかった</dd></div>
+<div><dt>施策</dt><dd>少額で検証 → 採算の合うものに予算を寄せる → 少しずつ拡大</dd></div>
+<div><dt>成果</dt><dd><b>月の売上 13.2万円 → 129.4万円</b></dd></div>
+</dl>
 </div>
-<div class="mini">
-<div style="height:10.2%"></div><div style="height:15.6%;animation-delay:.08s"></div><div style="height:29.6%;animation-delay:.16s"></div><div style="height:67.6%;animation-delay:.24s"></div><div style="height:81.1%;animation-delay:.32s"></div><div style="height:100%;animation-delay:.4s"></div>
 </div>
-<div class="mini-l"><span>5月</span><span>6月</span><span>7月</span><span>8月</span><span>9月</span><span>10月</span></div>
 </div>
-<div class="float f1"><span class="ic"><svg class="i"><use href="#i-chart"/></svg></span><span><small>月の売上が半年で</small><b>約9.8倍</b></span></div>
-<div class="float f2">ゼロからの立ち上げ</div>
+<p class="mock-note">※画面はイメージです。数値は支援先1店舗の実績で、成果を保証するものではありません。</p>
+</div>
+</div>
+<nav class="wrap ql in d4" aria-label="ページ内">
+<a href="#case"><svg class="i"><use href="#i-chart"/></svg>支援実績</a><a href="#flow"><svg class="i"><use href="#i-target"/></svg>進め方</a><a href="#price"><svg class="i"><use href="#i-yen"/></svg>料金</a><a href="#faq"><svg class="i"><use href="#i-q"/></svg>よくある質問</a>
+</nav>
+</section>
+
+<!-- GENRE MARQUEE -->
+<section class="mq" aria-label="対応ジャンル">
+<p class="mq-t"><span class="nw">楽天市場の</span><span class="nw"><b>ほぼすべてのジャンル</b>に</span><span class="nw">対応しています</span></p>
+<div class="mq-row"><div class="mq-track">
+<span class="mq-c"><svg class="i"><use href="#i-shirt"/></svg>レディースファッション</span><span class="mq-c"><svg class="i"><use href="#i-shirt"/></svg>キッズファッション</span><span class="mq-c"><svg class="i"><use href="#i-shirt"/></svg>インナー・下着・ナイトウェア</span><span class="mq-c"><svg class="i"><use href="#i-shirt"/></svg>靴</span><span class="mq-c"><svg class="i"><use href="#i-shirt"/></svg>ジュエリー・アクセサリー</span><span class="mq-c"><svg class="i"><use href="#i-food"/></svg>スイーツ・お菓子</span><span class="mq-c"><svg class="i"><use href="#i-food"/></svg>ビール・洋酒</span><span class="mq-c"><svg class="i"><use href="#i-food"/></svg>日本酒・焼酎</span><span class="mq-c"><svg class="i"><use href="#i-box"/></svg>ダイエット・健康</span><span class="mq-c"><svg class="i"><use href="#i-spark"/></svg>美容・コスメ・香水</span><span class="mq-c"><svg class="i"><use href="#i-baby"/></svg>おもちゃ</span><span class="mq-c"><svg class="i"><use href="#i-plug"/></svg>TV・オーディオ・カメラ</span><span class="mq-c"><svg class="i"><use href="#i-plug"/></svg>パソコン・周辺機器</span><span class="mq-c"><svg class="i"><use href="#i-tent"/></svg>ゴルフ</span><span class="mq-c"><svg class="i"><use href="#i-car"/></svg>車・バイク</span><span class="mq-c"><svg class="i"><use href="#i-home"/></svg>キッチン用品・食器・調理器具</span><span class="mq-c"><svg class="i"><use href="#i-home"/></svg>花・ガーデン・DIY</span><span class="mq-c"><svg class="i"><use href="#i-game"/></svg>テレビゲーム</span><span class="mq-c"><svg class="i"><use href="#i-game"/></svg>ホビー</span><span class="mq-c"><svg class="i"><use href="#i-game"/></svg>本・雑誌・コミック</span><span class="mq-c" aria-hidden="true"><svg class="i"><use href="#i-shirt"/></svg>レディースファッション</span><span class="mq-c" aria-hidden="true"><svg class="i"><use href="#i-shirt"/></svg>キッズファッション</span><span class="mq-c" aria-hidden="true"><svg class="i"><use href="#i-shirt"/></svg>インナー・下着・ナイトウェア</span><span class="mq-c" aria-hidden="true"><svg class="i"><use href="#i-shirt"/></svg>靴</span><span class="mq-c" aria-hidden="true"><svg class="i"><use href="#i-shirt"/></svg>ジュエリー・アクセサリー</span><span class="mq-c" aria-hidden="true"><svg class="i"><use href="#i-food"/></svg>スイーツ・お菓子</span><span class="mq-c" aria-hidden="true"><svg class="i"><use href="#i-food"/></svg>ビール・洋酒</span><span class="mq-c" aria-hidden="true"><svg class="i"><use href="#i-food"/></svg>日本酒・焼酎</span><span class="mq-c" aria-hidden="true"><svg class="i"><use href="#i-box"/></svg>ダイエット・健康</span><span class="mq-c" aria-hidden="true"><svg class="i"><use href="#i-spark"/></svg>美容・コスメ・香水</span><span class="mq-c" aria-hidden="true"><svg class="i"><use href="#i-baby"/></svg>おもちゃ</span><span class="mq-c" aria-hidden="true"><svg class="i"><use href="#i-plug"/></svg>TV・オーディオ・カメラ</span><span class="mq-c" aria-hidden="true"><svg class="i"><use href="#i-plug"/></svg>パソコン・周辺機器</span><span class="mq-c" aria-hidden="true"><svg class="i"><use href="#i-tent"/></svg>ゴルフ</span><span class="mq-c" aria-hidden="true"><svg class="i"><use href="#i-car"/></svg>車・バイク</span><span class="mq-c" aria-hidden="true"><svg class="i"><use href="#i-home"/></svg>キッチン用品・食器・調理器具</span><span class="mq-c" aria-hidden="true"><svg class="i"><use href="#i-home"/></svg>花・ガーデン・DIY</span><span class="mq-c" aria-hidden="true"><svg class="i"><use href="#i-game"/></svg>テレビゲーム</span><span class="mq-c" aria-hidden="true"><svg class="i"><use href="#i-game"/></svg>ホビー</span><span class="mq-c" aria-hidden="true"><svg class="i"><use href="#i-game"/></svg>本・雑誌・コミック</span>
+</div></div>
+<div class="mq-row"><div class="mq-track rev">
+<span class="mq-c"><svg class="i"><use href="#i-shirt"/></svg>メンズファッション</span><span class="mq-c"><svg class="i"><use href="#i-shirt"/></svg>ベビーファッション</span><span class="mq-c"><svg class="i"><use href="#i-shirt"/></svg>バッグ・小物・ブランド雑貨</span><span class="mq-c"><svg class="i"><use href="#i-shirt"/></svg>腕時計</span><span class="mq-c"><svg class="i"><use href="#i-food"/></svg>食品</span><span class="mq-c"><svg class="i"><use href="#i-food"/></svg>水・ソフトドリンク</span><span class="mq-c"><svg class="i"><use href="#i-food"/></svg>ワイン</span><span class="mq-c"><svg class="i"><use href="#i-box"/></svg>日用品雑貨・文房具・手芸</span><span class="mq-c"><svg class="i"><use href="#i-box"/></svg>医薬品・コンタクト・介護</span><span class="mq-c"><svg class="i"><use href="#i-baby"/></svg>キッズ・ベビー・マタニティ</span><span class="mq-c"><svg class="i"><use href="#i-plug"/></svg>家電</span><span class="mq-c"><svg class="i"><use href="#i-plug"/></svg>スマートフォン・タブレット</span><span class="mq-c"><svg class="i"><use href="#i-tent"/></svg>スポーツ・アウトドア</span><span class="mq-c"><svg class="i"><use href="#i-car"/></svg>車用品・バイク用品</span><span class="mq-c"><svg class="i"><use href="#i-home"/></svg>インテリア・寝具・収納</span><span class="mq-c"><svg class="i"><use href="#i-home"/></svg>ペット・ペットグッズ</span><span class="mq-c"><svg class="i"><use href="#i-home"/></svg>サービス・リフォーム</span><span class="mq-c"><svg class="i"><use href="#i-game"/></svg>CD・DVD</span><span class="mq-c"><svg class="i"><use href="#i-game"/></svg>楽器・音響機器</span><span class="mq-c" aria-hidden="true"><svg class="i"><use href="#i-shirt"/></svg>メンズファッション</span><span class="mq-c" aria-hidden="true"><svg class="i"><use href="#i-shirt"/></svg>ベビーファッション</span><span class="mq-c" aria-hidden="true"><svg class="i"><use href="#i-shirt"/></svg>バッグ・小物・ブランド雑貨</span><span class="mq-c" aria-hidden="true"><svg class="i"><use href="#i-shirt"/></svg>腕時計</span><span class="mq-c" aria-hidden="true"><svg class="i"><use href="#i-food"/></svg>食品</span><span class="mq-c" aria-hidden="true"><svg class="i"><use href="#i-food"/></svg>水・ソフトドリンク</span><span class="mq-c" aria-hidden="true"><svg class="i"><use href="#i-food"/></svg>ワイン</span><span class="mq-c" aria-hidden="true"><svg class="i"><use href="#i-box"/></svg>日用品雑貨・文房具・手芸</span><span class="mq-c" aria-hidden="true"><svg class="i"><use href="#i-box"/></svg>医薬品・コンタクト・介護</span><span class="mq-c" aria-hidden="true"><svg class="i"><use href="#i-baby"/></svg>キッズ・ベビー・マタニティ</span><span class="mq-c" aria-hidden="true"><svg class="i"><use href="#i-plug"/></svg>家電</span><span class="mq-c" aria-hidden="true"><svg class="i"><use href="#i-plug"/></svg>スマートフォン・タブレット</span><span class="mq-c" aria-hidden="true"><svg class="i"><use href="#i-tent"/></svg>スポーツ・アウトドア</span><span class="mq-c" aria-hidden="true"><svg class="i"><use href="#i-car"/></svg>車用品・バイク用品</span><span class="mq-c" aria-hidden="true"><svg class="i"><use href="#i-home"/></svg>インテリア・寝具・収納</span><span class="mq-c" aria-hidden="true"><svg class="i"><use href="#i-home"/></svg>ペット・ペットグッズ</span><span class="mq-c" aria-hidden="true"><svg class="i"><use href="#i-home"/></svg>サービス・リフォーム</span><span class="mq-c" aria-hidden="true"><svg class="i"><use href="#i-game"/></svg>CD・DVD</span><span class="mq-c" aria-hidden="true"><svg class="i"><use href="#i-game"/></svg>楽器・音響機器</span>
+</div></div>
+</section>
+
+<!-- OPERATOR -->
+<section class="op">
+<div class="wrap op-in">
+<div class="op-ph rv"><img src="profile.jpg" alt="Runbus Products 代表 曽田向陽" width="400" height="400" loading="lazy"><span class="op-badge">あなたのTDAを<br>直接担当します</span></div>
+<div class="op-tx rv">
+<p class="enl op-en">OPERATOR</p>
+<h2><span class="nw">運用するのは、</span><span class="nw">楽天の現場で</span><span class="nw">売ってきた代表です。</span></h2>
+<p class="op-nm"><b>曽田 向陽</b><span>Runbus Products 代表</span></p>
+<div class="op-cr">
+<div class="crd hl"><svg class="lf" viewBox="0 0 40 80" aria-hidden="true"><use href="#laurel"/></svg><div><small>楽天ショップ・オブ・ザ・イヤー</small><b>総合2位の店舗を経験</b></div><svg class="lf r" viewBox="0 0 40 80" aria-hidden="true"><use href="#laurel"/></svg></div>
+<div class="crd"><span class="ci"><svg class="i"><use href="#i-cart"/></svg></span><div><small>上場企業</small><b>楽天市場店の店長</b></div></div>
+<div class="crd"><span class="ci"><svg class="i"><use href="#i-box"/></svg></span><div><small>アイリスオーヤマ</small><b>ECチームリーダー</b><small class="sub">3,000SKU以上を担当</small></div></div>
+</div>
+<p class="op-msg">大きな店舗で身につけた運用のやり方を、広告費が月数万円のお店にも。営業と運用で担当が変わることはなく、最初の診断から毎月の見直しまで私が直接見ます。</p>
 </div>
 </div>
 </section>
 
-<div class="wrap trust rv">
-<div class="trust-in">
-<div class="tr"><span class="ic"><svg class="i"><use href="#i-box"/></svg></span><span><small>メーカーEC部門</small><b>チームリーダー<br>3,000SKU以上を担当</b></span></div>
-<div class="tr"><span class="ic"><svg class="i"><use href="#i-cart"/></svg></span><span><small>上場企業</small><b>楽天市場の<br>店長を経験</b></span></div>
-<div class="tr"><span class="ic" style="background:#FDECE4;color:var(--ac)"><svg class="i"><use href="#i-chart"/></svg></span><span><small>支援先・半年</small><b>TDAのROAS<br><span class="ac n" style="font-size:17px">1,130%</span></b></span></div>
-<div class="tr"><span class="ic" style="background:#FFE5E5;color:#FF0000"><svg class="i" style="background:#FF0000;color:#fff;border-radius:5px"><use href="#i-yt"/></svg></span><span><small>YouTube</small><b>「EC攻略はランバス」<br>で発信中</b></span></div>
-</div>
-</div>
-
 <!-- PROBLEM -->
 <section class="sec">
 <div class="wrap">
-<div class="sh rv"><p class="enl">PROBLEM</p><h2><span class="nw">TDA、出したままに</span><span class="nw">なっていませんか？</span></h2><div class="bar"></div></div>
+<div class="sh rv"><p class="enl">PROBLEM</p><h2><span class="nw">TDAって、</span><span class="nw"><span class="mk">意味ない</span>と</span><span class="nw">思っていませんか？</span></h2><div class="bar"></div>
+<p class="lead">楽天ショップの中には、TDAをそもそも出していない、出したまま見直していない、というお店も少なくありません。こんなお悩みはありませんか？</p></div>
 <div class="prob">
-<div class="pcard rv"><span class="chk"><svg class="i"><use href="#i-chk"/></svg></span><div class="ic"><svg class="i"><use href="#i-q"/></svg></div><p>TDAを試したことがない、<br>やり方がわからない</p></div>
+<div class="pcard rv"><span class="chk"><svg class="i"><use href="#i-chk"/></svg></span><div class="ic"><svg class="i"><use href="#i-q"/></svg></div><p>TDAは売れない、<br>意味がないと思っている</p></div>
+<div class="pcard rv"><span class="chk"><svg class="i"><use href="#i-chk"/></svg></span><div class="ic"><svg class="i"><use href="#i-rocket"/></svg></div><p>そもそもTDAを<br>出したことがない</p></div>
 <div class="pcard rv"><span class="chk"><svg class="i"><use href="#i-chk"/></svg></span><div class="ic"><svg class="i"><use href="#i-img"/></svg></div><p>バナーを出したまま、<br>効果を見直せていない</p></div>
 <div class="pcard rv"><span class="chk"><svg class="i"><use href="#i-chk"/></svg></span><div class="ic"><svg class="i"><use href="#i-cart"/></svg></div><p>RPPばかりで、<br>次の集客の手がない</p></div>
-<div class="pcard rv"><span class="chk"><svg class="i"><use href="#i-chk"/></svg></span><div class="ic"><svg class="i"><use href="#i-yen"/></svg></div><p>代理店に頼むと、<br>広告費に対して割高</p></div>
 <div class="pcard rv"><span class="chk"><svg class="i"><use href="#i-chk"/></svg></span><div class="ic"><svg class="i"><use href="#i-clock"/></svg></div><p>担当者が兼務で、<br>広告まで手が回らない</p></div>
-<div class="pcard rv"><span class="chk"><svg class="i"><use href="#i-chk"/></svg></span><div class="ic"><svg class="i"><use href="#i-lock"/></svg></div><p>長い契約に<br>縛られたくない</p></div>
+<div class="pcard rv"><span class="chk"><svg class="i"><use href="#i-chk"/></svg></span><div class="ic"><svg class="i"><use href="#i-yen"/></svg></div><p>代理店に頼むと、<br>広告費に対して割高</p></div>
 </div>
 <div class="solve rv">
-<p class="s">そのお悩み、</p>
+<p class="s">TDAは、出し方しだいで売上の柱になります。そのお悩み、</p>
 <h3><span class="nw"><span class="yl">月1万円・1か月単位</span>の</span><span class="nw">TDA運用代行で</span><span class="nw">解決できます。</span></h3>
 </div>
 </div>
@@ -752,7 +946,7 @@ body{padding-bottom:74px}
 <div class="ytbox">
 <div class="rv">
 <div class="ytch"><div class="ytav">R</div><div><b>EC攻略はランバス</b><small>@RunbusProducts</small></div></div>
-<p class="ytdesc">元メーカーEC担当の代表が、ネットショップの売上を伸ばすための実践的な内容を話しているチャンネルです。どんな考え方で運用しているかを、ご相談の前に確かめていただけます。</p>
+<p class="ytdesc">元アイリスオーヤマのECチームリーダーである代表が、ネットショップの売上を伸ばすための実践的な内容を話しているチャンネルです。どんな考え方で運用しているかを、ご相談の前に確かめていただけます。</p>
 <div class="yttags"><span>販売戦略</span><span>販促</span><span>広告運用</span><span>商品ページ改善</span><span>AI活用</span></div>
 <a href="https://www.youtube.com/@runbusproducts?sub_confirmation=1" class="btn btn-yt" target="_blank" rel="noopener"><svg class="i" style="font-size:26px;background:#fff;color:#FF0000;border-radius:6px"><use href="#i-yt"/></svg>チャンネルを見る</a>
 </div>
@@ -771,7 +965,7 @@ body{padding-bottom:74px}
 <div>
 <h2><span class="nw">広告費が小さい</span><span class="nw">お店ほど、</span><span class="nw"><span class="mk">TDAは効く</span>と</span><span class="nw">思っています。</span></h2>
 <div class="prof"><img class="avatar" src="profile.jpg" alt="Runbus Products 代表 曽田向陽" width="96" height="96" loading="lazy"><div><b>曽田 向陽</b><small>Runbus Products 代表</small></div></div>
-<ul class="career"><li>メーカーのEC部門でチームリーダー（3,000SKU以上を担当）</li><li>上場企業で楽天市場の店長</li><li>現在は支援先の楽天店でTDAを運用</li></ul>
+<ul class="career"><li>楽天ショップ・オブ・ザ・イヤー総合2位の店舗を経験</li><li>上場企業で楽天市場店の店長</li><li>アイリスオーヤマでECチームリーダー（3,000SKU以上を担当）</li><li>現在は支援先の楽天店でTDAを運用</li></ul>
 </div>
 <div class="msg-body">
 <p>代理店の手数料は広告費に比例することが多く、広告費が月数万円のお店は、どうしても後回しになりがちです。かといって、店長や担当者が片手間でTDAを触る時間もない。そうして、出したままのバナーが放置されているお店をたくさん見てきました。</p>
@@ -779,6 +973,21 @@ body{padding-bottom:74px}
 <p>このやり方を、もっと多くのお店に届けたい。そのために、料金は月1万円、契約は1か月単位にしました。まずは、いまのTDAを見せてください。</p>
 <p class="sign">Runbus Products 代表　曽田 向陽</p>
 </div>
+</div>
+</div>
+</section>
+
+<!-- FIT -->
+<section class="sec">
+<div class="wrap">
+<div class="sh rv"><p class="enl">MATCH</p><h2><span class="nw">向いているお店、</span><span class="nw">向いていないお店</span></h2><div class="bar"></div>
+<p class="lead">月1万円で続けていただくために、合わないお店には正直にお伝えしています。</p></div>
+<div class="fit">
+<div class="fitc ok rv"><p class="fh"><span class="fi">◯</span>こんなお店に向いています</p>
+<ul><li>広告費が月5万〜50万円くらいの楽天ショップ</li><li>TDAを試したことがない、または出したまま止まっている</li><li>リピートされる商品や、粗利が取れる商品がある</li><li>担当者が兼務で、広告まで手が回っていない</li><li>まずは小さく試して、数字を見て判断したい</li></ul></div>
+<div class="fitc ng rv"><p class="fh"><span class="fi">×</span>こんなお店には向いていません</p>
+<ul><li>すでに代理店とTDAを大きく運用していて、満足している</li><li>RPPやページ制作など、TDA以外もまとめて任せたい</li><li>毎週の定例会議でこまめに打ち合わせたい</li><li>1か月目から大きな売上を約束してほしい</li></ul>
+<p class="small" style="margin-top:12px">TDA以外のご相談は、別のプランでお受けできる場合があります。</p></div>
 </div>
 </div>
 </section>
@@ -795,7 +1004,7 @@ body{padding-bottom:74px}
 <div class="prow"><p class="k">初期費用</p><p class="v"><span class="big">0</span><span class="u">円</span></p></div>
 <div class="prow main"><p class="k">運用費<small>お申し込みの月から毎月</small></p><p class="v"><span class="big">10,000</span><span class="u">円／月</span></p></div>
 <p class="ptax">税別・1か月単位・最低契約期間なし</p>
-<p class="pnote">広告費が増えても、運用費は<b>ずっと月1万円</b>のまま。広告費に連動する手数料はいただきません。</p>
+<p class="perday">1日あたり<b>約330円</b>。広告費が10万円でも50万円でも、運用費は同じです。</p>
 <div class="inc">
 <div><span class="ic"><svg class="i"><use href="#i-target"/></svg></span>目標の整理</div>
 <div><span class="ic"><svg class="i"><use href="#i-cal"/></svg></span>セグメント・<br>予算・期間の設計</div>
@@ -836,6 +1045,8 @@ body{padding-bottom:74px}
 <div class="wrap">
 <div class="sh rv"><p class="enl">FAQ</p><h2>よくある質問</h2><div class="bar"></div></div>
 <div class="faq">
+<details class="rv"><summary><span class="qa q">Q</span>本当に初期費用はかかりませんか？</summary><div class="ans"><span class="qa a">A</span><p>かかりません。お申し込みの月（準備月）から毎月1万円だけです。準備月に商品選び・配信設計・バナー案・入稿準備を進め、翌月1日から配信を始めます。</p></div></details>
+<details class="rv"><summary><span class="qa q">Q</span>広告費を増やしたら、運用費も上がりますか？</summary><div class="ans"><span class="qa a">A</span><p>上がりません。広告費がいくらになっても、運用費は月1万円のままです。広告費に連動する手数料はいただいていません。</p></div></details>
 <details class="rv"><summary><span class="qa q">Q</span>広告費はいくらから始められますか？</summary><div class="ans"><span class="qa a">A</span><p>TDAの予算は、楽天の最低設定額である月5万円で設定します。最初の1〜2か月は商品と配信先を絞って検証するので、実際に使う広告費はそれより少なくなることもあります。</p></div></details>
 <details class="rv"><summary><span class="qa q">Q</span>RMSのログイン情報は渡す必要がありますか？</summary><div class="ans"><span class="qa a">A</span><p>はい、共有をお願いしています。店舗のログイン情報に加えて私個人の楽天アカウントでログインする仕組みで、触れる範囲は店舗様が設定する権限で決まります。広告の権限だけを付けていただき、権限は店舗様側でいつでも外せます。</p></div></details>
 <details class="rv"><summary><span class="qa q">Q</span>成果は保証されますか？</summary><div class="ans"><span class="qa a">A</span><p>保証はしていません。TDAの成果は商品・時期・配信先で変わるためです。そのかわり、1か月単位の契約にしているので、毎月の数字を見て続けるかどうかを決めていただけます。</p></div></details>
