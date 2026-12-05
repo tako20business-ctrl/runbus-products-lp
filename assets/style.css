@@ -934,7 +934,7 @@ br.sp{display:none}
 .sy-st{grid-template-columns:minmax(0,1fr)}
 }
 
-.own{margin-top:56px;padding-top:44px;border-top:1px dashed var(--ln)}
+.own{margin-top:48px;padding-top:40px;border-top:1px dashed var(--ln)}
 .own-h{text-align:center}
 .own-tag{display:inline-block;background:var(--navy);color:#fff;font-weight:900;font-size:15px;padding:8px 20px;border-radius:999px}
 .own-h p{margin-top:12px;color:var(--mu);font-size:14.5px;line-height:1.9}
