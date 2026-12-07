@@ -59,3 +59,11 @@ h1,h2,h3,.metric-label,.metric-note,.sentence{line-break:strict;overflow-wrap:no
 .legal-table>div{display:grid;grid-template-columns:minmax(130px,27%) minmax(0,1fr);gap:12px;padding:12px 16px}
 .legal-table>div+div{border-top:1px solid var(--line)}.legal-table dt{font-weight:800}.legal-table dd{margin:0;color:var(--sub)}
 @media(max-width:560px){.legal-table>div{grid-template-columns:1fr;gap:3px}}
+
+.gas-card{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;border:1px solid var(--line);border-radius:var(--radius);padding:clamp(20px,4vw,36px);background:#f4f7fc}
+.gas-card .tag{margin-top:0}.gas-card h2{margin:8px 0;line-height:1.35}.gas-card p:last-child{max-width:49rem;margin:0}
+.gas-examples{grid-template-columns:repeat(3,minmax(0,1fr))}
+.gas-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;padding-left:1.5rem;margin-bottom:0}
+.gas-steps li{padding:0 8px}.gas-steps strong,.gas-steps span{display:block}.gas-steps span{margin-top:.4rem}
+@media(max-width:800px){.top-inner nav a{font-size:.83rem}}
+@media(max-width:670px){.top-inner nav{grid-template-columns:repeat(4,minmax(0,1fr))}.gas-steps,.gas-examples{grid-template-columns:1fr}.gas-overview .button{max-width:100%;white-space:normal}}
