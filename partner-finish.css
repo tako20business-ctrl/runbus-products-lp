@@ -7,3 +7,5 @@
 .agency-case h3.headline{margin:.4rem 0 .65rem}
 .agency-case .case-metrics{font-size:1rem;font-weight:720;line-height:1.6}
 .agency-case .case-method{margin-top:.6rem;color:var(--mute);font-size:.95rem}
+
+.agency-intro .agency-service{margin:0 0 1rem;display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .8rem}.agency-service span{font-size:.875rem;font-weight:800}.agency-service strong{font-size:1.25rem;font-weight:850}.agency-path.staffing{grid-template-columns:repeat(3,minmax(0,1fr))}.agency-path article[id],#scope{scroll-margin-top:6rem}@media(max-width:790px){.agency-path.staffing{grid-template-columns:1fr}}
