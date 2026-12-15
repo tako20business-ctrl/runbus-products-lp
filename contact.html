@@ -4,32 +4,9 @@
 <style>
 :root{color-scheme:light;--navy:#153b63;--ink:#19314b;--muted:#4b6179;--rule:#d9e5f0;--soft:#f1f7fd;--cta:#b83b23}
 *{box-sizing:border-box}body{margin:0;font:16px/1.65 system-ui,-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;color:var(--ink);background:#f8fbfe}a{color:var(--navy)}.shell{width:min(1080px,calc(100% - 36px));margin:auto}.head{background:white;border-bottom:1px solid var(--rule)}.nav{min-height:66px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{color:var(--navy);font-weight:850;text-decoration:none}.back{font-size:.87rem}.hero{background:var(--soft);border-bottom:1px solid var(--rule);padding:45px 0 35px}.eyebrow{margin:0 0 8px;color:#28659a;font-size:.85rem;font-weight:800}.hero h1{font-size:clamp(1.85rem,5.7vw,3rem);line-height:1.2;margin:0;color:var(--navy)}.hero p:last-child{margin:12px 0 0;color:var(--muted)}.panel{width:min(730px,calc(100% - 36px));margin:29px auto 44px;padding:clamp(18px,5vw,36px);background:white;border:1px solid var(--rule);border-radius:17px}form{display:grid;gap:19px}.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.field{display:grid;min-width:0;gap:5px}label{font-weight:740}.req,.opt{font-size:.72rem;padding:2px 6px;border-radius:4px;vertical-align:middle;margin-left:6px}.req{color:#96391f;background:#f9e8e1}.opt{color:#415870;background:#eaf1f9}input,select,textarea,button{font:inherit}input:not([type=checkbox]),select,textarea{min-height:46px;padding:9px 11px;width:100%;border:1px solid #a9bbcf;border-radius:7px;background:#fff;color:inherit}textarea{min-height:134px;resize:vertical}input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:2px solid #3373b5;outline-offset:2px}.comment,.fallback{font-size:.85rem;color:var(--muted);margin:0}.consent{background:var(--soft);padding:13px 14px;border-radius:8px;font-size:.87rem}.consent label{display:flex;align-items:flex-start;gap:8px}.consent input{margin-top:.42em;flex:none}.submit{border:0;border-radius:7px;background:var(--cta);color:white;font-weight:800;padding:12px 26px;display:block;width:min(100%,330px);margin:auto;cursor:pointer}.submit:disabled{background:#6a7483;cursor:not-allowed}.hp{position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden}.note{font-size:.86rem;color:#73321e;text-align:center;margin:0}.fallback{text-align:center}.foot{padding:20px 0;border-top:1px solid var(--rule);color:var(--muted);font-size:.8rem}.foot .shell{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}@media(max-width:560px){.row{grid-template-columns:1fr}.hero{padding:33px 0 27px}}
+.panel{padding:0;overflow:hidden}.google-contact{display:block;width:100%;height:1100px;border:0;background:#fff}.form-links{padding:0 18px 15px;font-size:.85rem;color:var(--muted);text-align:center}@media(max-width:560px){.google-contact{height:1310px}}
 </style></head><body>
 <header class="head"><div class="shell nav"><a class="brand" href="./index.html">Runbus Products</a><a class="back" href="./index.html">← サービスページへ</a></div></header>
 <main><section class="hero"><div class="shell"><p class="eyebrow">店舗向け EC支援・運営代行</p><h1>EC運営のご相談・お問い合わせ</h1><p>無料の店舗分析や運営代行について、気になっていることをお聞かせください。</p></div></section>
-<section class="panel" aria-label="お問い合わせフォーム">
-<form id="contact-form" method="post" data-endpoint="SET_GAS_WEB_APP_EXEC_URL" accept-charset="UTF-8">
-<input type="hidden" name="version" value="runbus-contact-1">
-<div class="row"><div class="field"><label for="company">会社名・屋号<span class="req">必須</span></label><input id="company" name="company" autocomplete="organization" maxlength="120" required></div><div class="field"><label for="name">お名前<span class="req">必須</span></label><input id="name" name="name" autocomplete="name" maxlength="80" required></div></div>
-<div class="field"><label for="email">メールアドレス<span class="req">必須</span></label><input id="email" name="email" type="email" autocomplete="email" maxlength="254" required></div>
-<div class="row"><div class="field"><label for="store">店舗URL<span class="opt">任意</span></label><input id="store" name="store" type="url" placeholder="https://…" maxlength="400"></div><div class="field"><label for="topic">ご相談の種類<span class="req">必須</span></label><select id="topic" name="topic" required><option value="">選択してください</option><option>無料の店舗分析</option><option>EC運営代行</option><option>広告・販促の改善</option><option>新規出店・立ち上げ</option><option>SNS運用・業務効率化ツール</option><option>その他</option></select></div></div>
-<div class="field"><label for="message">ご相談内容<span class="req">必須</span></label><textarea id="message" name="message" maxlength="3000" placeholder="例：楽天市場に出店して半年。広告や商品ページのどこから改善するか相談したい。" required></textarea><p class="comment">パスワード、決済情報、お客様個人の情報は入力しないでください。</p></div>
-<div class="hp" aria-hidden="true"><label for="website2">この欄は空欄にしてください</label><input id="website2" name="website2" tabindex="-1" autocomplete="off" maxlength="100"></div>
-<div class="consent"><label for="consent"><input id="consent" name="consent" type="checkbox" value="yes" required><span>入力内容が、問い合わせへの回答・見積もり・それに必要な連絡のために使われることに同意します。</span></label></div>
-<button class="submit" id="send" type="submit" disabled>問い合わせを送信する</button>
-<p class="note" id="form-note" role="status" hidden></p>
-<p class="fallback">送信できない場合：<a href="mailto:tako20business@gmail.com">tako20business@gmail.com</a></p>
-</form>
-</section></main><footer class="foot"><div class="shell"><span>© Runbus Products</span><a href="./legal.html">特定商取引法に基づく表記</a></div></footer>
-<script>
-(() => {
-  const form=document.getElementById('contact-form'), btn=document.getElementById('send'), note=document.getElementById('form-note');
-  const endpoint=form.dataset.endpoint;
-  if(!/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(endpoint)){
-    note.hidden=false;note.textContent='この確認版ではフォームからの送信はまだできません。';return;
-  }
-  form.action=endpoint;btn.disabled=false;
-  form.addEventListener('submit',()=>{btn.disabled=true;btn.textContent='送信中…';});
-  addEventListener('pageshow',()=>{btn.disabled=false;btn.textContent='問い合わせを送信する';});
-})();
-</script></body></html>
+<section class="panel" aria-label="お問い合わせフォーム"><iframe class="google-contact" src="https://docs.google.com/forms/d/e/1FAIpQLSdeuPIB1FGWwxyXPFxj-9wc4U3fJUBbwFUco6CfuRPzUal9Pw/viewform?embedded=true" title="Runbus Products お問い合わせフォーム" referrerpolicy="no-referrer"></iframe><div class="form-links"><p>フォームが表示されない場合は、<a href="https://docs.google.com/forms/d/e/1FAIpQLSdeuPIB1FGWwxyXPFxj-9wc4U3fJUBbwFUco6CfuRPzUal9Pw/viewform" target="_blank" rel="noopener noreferrer">Googleフォームを別タブで開く</a>か、<a href="mailto:tako20business@gmail.com">メールでお問い合わせください</a>。</p></div></section></main><footer class="foot"><div class="shell"><span>© Runbus Products</span><a href="./legal.html">特定商取引法に基づく表記</a></div></footer>
+</body></html>
