@@ -109,6 +109,15 @@
 .hero-mall-track .ec-official-logo b{font-size:.75rem}
 .ec-consult-group .ec-official-logo img{display:block;width:min(100%,120px);height:33px;object-fit:contain}
 .ec-consult-group .ec-official-logo:has(b) img{height:25px}
+
+/* Keep the original logo artwork; let white image mats blend into the hero. */
+.hero-mall-window{mix-blend-mode:multiply}
+@media(prefers-reduced-motion:no-preference){
+ .hero-mall-desktop{--hero-logo-gap:clamp(18px,2.4vw,32px)}
+ .hero-mall-desktop .hero-mall-track ul{column-gap:var(--hero-logo-gap);padding-inline:0 var(--hero-logo-gap)}
+ .hero-mall-desktop .hero-mall-track li{width:clamp(138px,16vw,207px)}
+ .hero-mall-desktop .hero-mall-track img{width:100%}
+}
 </style></head><body><a class="skip" href="#main">本文へ</a><header class="head"><div class="shell"><a class="brand" href="#top"><b aria-hidden="true">R</b>Runbus Products</a><nav class="nav" aria-label="メニュー"><a href="#support">支援内容</a><a href="#mall">対応チャネル</a><a href="#price">料金</a><a href="#works">担当者</a><a href="#faq">よくある質問</a></nav><a class="btn" href="contact.html">お問い合わせ</a></div></header><main id="main"><section class="hero visual-hero" id="top">
 <div class="shell visual-frame">
  <div class="visual-copy">
