@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>楽天の商品CSVを一括変更する前に。差分と復元の手順を先に作る｜Runbus Products</title><meta name="description" content="商品データをまとめて更新しても、対象外のSKUや価格を変えずに済む進め方を紹介します。"><link rel="canonical" href="https://runbus-products.com/column-rakuten-product-csv-change-control.html"><meta property="og:title" content="楽天の商品CSVを一括変更する前に。差分と復元の手順を先に作る｜Runbus Products"><meta property="og:description" content="商品データをまとめて更新しても、対象外のSKUや価格を変えずに済む進め方を紹介します。"><meta property="og:type" content="article"><meta property="og:url" content="https://runbus-products.com/column-rakuten-product-csv-change-control.html"><style>*{box-sizing:border-box}html{color-scheme:light}body{margin:0;color:#172b46;background:#fff;font:16px/1.9 system-ui,-apple-system,"Hiragino Sans","Yu Gothic",Meiryo,sans-serif}a{color:#18498d;text-underline-offset:.19em}a:focus-visible{outline:3px solid #df771f;outline-offset:4px}.shell{width:min(1080px,calc(100% - 44px));margin-inline:auto}.mast{border-bottom:1px solid #dce5f0}.mast .shell,.foot .shell{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:10px}.brand{display:inline-flex;align-items:center;gap:9px;color:#162f58;text-decoration:none;font-size:1.12rem;font-weight:850}.mark{display:grid;place-items:center;width:33px;height:33px;background:#183660;color:#fff;border-radius:7px}.mast nav{display:flex;flex-wrap:wrap;gap:16px;font-size:.88rem}.is-hero{background:linear-gradient(125deg,#f7faff,#eaf1fc);border-bottom:1px solid #dbe6f5;padding:30px 0 clamp(36px,6vw,74px)}.crumb{font-size:.85rem;color:#465a77;margin-bottom:18px;display:flex;align-items:center;flex-wrap:wrap;gap:8px}.eyebrow{font-size:.86rem;color:#244f8f;font-weight:850;letter-spacing:.08em;margin:0 0 8px}h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.22;margin:0 0 14px;text-wrap:balance}h2{line-height:1.4}p{margin:0 0 1em}.lead{max-width:680px;color:#3d5270;margin-bottom:0}.channels{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}.chip{color:#153f77;border:1px solid #c4d5ec;border-radius:999px;padding:4px 12px;background:#fff;text-decoration:none;font-weight:650}.block{padding:30px 0 12px}.block h2{margin-bottom:2px;font-size:1.65rem}.hint{color:#506480}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;list-style:none;padding:0;margin:14px 0 22px}.grid li{display:flex}.card{display:block;width:100%;border:1px solid #d9e4f0;border-radius:12px;padding:17px 18px;text-decoration:none;background:#fff}.card:hover{background:#f3f7fd;border-color:#7194c6}.card b{color:#1a3662;display:block;line-height:1.5;margin-bottom:7px}.card span{color:#455c79;font-size:.88rem;display:block;line-height:1.65}.story{width:min(748px,100%);margin:auto;padding:30px 0 10px;overflow-wrap:anywhere}.story h2,.story h3{line-height:1.5;color:#193760;margin:1.7em 0 .55em}.story h2{font-size:1.5rem;border-bottom:1px solid #dae4f1;padding-bottom:7px}.story h3{font-size:1.18rem}.story ul,.story ol{padding-left:1.4rem}.story li{margin-bottom:.25rem}.story blockquote{margin-inline:0;padding:10px 15px;border-left:4px solid #abc5ea;background:#f6f9fe}.story code{background:#eef3fa;padding:2px 5px}.story pre{overflow:auto;background:#eef3fa;padding:12px}.story table{display:block;max-width:100%;overflow-x:auto;border-collapse:collapse;margin:1.1em 0}.story th,.story td{border:1px solid #d1deec;padding:7px 11px;text-align:left}.story th{background:#edf3fc}.ask{background:#edf4ff;border:1px solid #d5e3f9;border-radius:12px;padding:20px 22px;margin:15px 0 27px}.ask h2{font-size:1.18rem;margin:0 0 .34em}.button{display:inline-flex;min-height:44px;padding:8px 17px;align-items:center;background:#183e79;border-radius:7px;color:white;font-weight:750;text-decoration:none}.foot{border-top:1px solid #dbe4ee;color:#48617c;margin-top:36px;font-size:.86rem}.skip{position:absolute;left:-999px}.skip:focus{left:10px;top:10px;background:white;padding:9px;z-index:9}@media(max-width:830px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.shell{width:calc(100% - 34px)}.grid{grid-template-columns:1fr}.mast .shell{gap:7px}.mast nav{gap:12px}.is-hero{padding-top:18px}.story{padding-top:19px}.card{padding:14px 15px}}
+.note-hero .shell{max-width:1080px}
+.note-hero h1{letter-spacing:.035em}
+.note-tools{margin:27px 0 0;display:flex;gap:8px;flex-wrap:wrap}
+.note-tools a,.note-tag{display:inline-flex;align-items:center;min-height:34px;padding:2px 11px;border:1px solid #d4e1f5;border-radius:8px;color:#16375f;background:#fff;text-decoration:none;font-weight:700;font-size:.82rem}
+.note-tools a:hover,.note-tools a:focus-visible{background:#edf4ff}
+.search-line{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:19px 0;border-bottom:1px solid #dfebf8}
+.search-line label{font-weight:750}.search-line input{font:inherit;max-width:100%;width:min(100%,330px);min-height:44px;padding:6px 11px;border-radius:8px;border:1px solid #a8b9d0;color:#172b46;background:#fff}
+.search-line p{margin:0;font-size:.88rem;color:#455c79}
+.note-block{scroll-margin-top:12px;padding:24px 0 10px}
+.note-block h2{margin:0 0 2px;font-size:1.62rem}
+.note-block .hint{margin-bottom:11px}
+.note-grid{margin-top:8px}
+.note-grid .card{padding:16px 17px;position:relative;border-top:3px solid var(--accent,#38649a)}
+.note-grid .note-number{display:inline;font-weight:750;font-size:.72rem;color:#536b8c;letter-spacing:.025em}
+.note-grid .card b{font-size:1.02rem;margin-top:4px}
+[data-cat="ads"]{--accent:#345ea2}[data-cat="product"]{--accent:#815d9b}[data-cat="store"]{--accent:#326658}
+[data-cat="crm"]{--accent:#396978}[data-cat="sale"]{--accent:#ab4e43}[data-cat="analysis"]{--accent:#8a612a}
+[hidden]{display:none!important}
+.note-toc{margin:0 0 1.6em;padding:14px 18px;border:1px solid #dbe5f4;background:#f8faff;border-radius:11px}
+.note-toc summary{font-weight:780;cursor:pointer;color:#203d65}.note-toc ol{margin:.55em 0 0}
+.story h3{scroll-margin-top:13px}
+.article-byline{margin-top:13px;color:#4f6079;font-size:.85rem}
+@media(max-width:580px){.search-line label{flex-basis:100%}.search-line input{width:100%}.note-tools{margin-top:18px;gap:6px}.note-block{padding-top:18px}.note-block h2{font-size:1.36rem}}
+</style></head><body><a href="#main" class="skip">本文へ</a><header class="mast"><div class="shell"><a class="brand" href="index.html"><span aria-hidden="true" class="mark">R</span>Runbus Products</a><nav aria-label="主要リンク"><a href="columns.html">楽天運営ノート</a><a href="contact.html">運営のご相談</a></nav></div></header><main id="main"><section class="is-hero"><div class="shell"><div class="crumb"><a href="index.html">ホーム</a> <span aria-hidden="true">›</span> <a href="columns.html">楽天運営ノート</a> <span aria-hidden="true">›</span> <a href="columns.html#product">商品ページ・検索</a></div><p class="eyebrow">楽天市場｜商品ページ・検索</p><h1>楽天の商品CSVを一括変更する前に。差分と復元の手順を先に作る</h1><p class="lead">商品データをまとめて更新しても、対象外のSKUや価格を変えずに済む進め方を紹介します。</p><p class="article-byline">編集：Runbus Products</p></div></section><div class="shell"><article class="story"><details class="note-toc" open><summary>この記事の目次</summary><ol><li><a href="#作業用と復元用を混ぜない">作業用と復元用を混ぜない</a></li><li><a href="#まずは差分を見てskuが複数あるページも混ぜる">まずは差分を見て、SKUが複数あるページも混ぜる</a></li><li><a href="#元に戻すのは今回変えた欄だけ">元に戻すのは「今回変えた欄」だけ</a></li><li><a href="#作業者と確認者で使う実行前のチェック表">作業者と確認者で使う、実行前のチェック表</a></li></ol></details><h3 id="作業用と復元用を混ぜない">作業用と復元用を混ぜない</h3>
+<p>ダウンロードした時点のデータは日付入りで保存し、編集するのはコピーだけにします。「期間限定の案内を加える」なら、対象行、編集する欄、入れる内容、戻す日を最初に書きます。楽天市場にはCSVで商品を一括編集するサービスがありますが、利用条件、ファイル形式、更新範囲はRMSのマニュアルと実際のエクスポート形式を確認してください。<a href="https://www.rakuten.co.jp/ec/plan/cost_detail/">楽天市場公式：店舗運営機能と月額コスト</a></p>
+<h3 id="まずは差分を見てskuが複数あるページも混ぜる">まずは差分を見て、SKUが複数あるページも混ぜる</h3>
+<p>架空の作業例として、80商品に商品説明の告知を追加するとします。用意するのは、①商品とSKUどちらの単位で変えるかを記した対象表、②商品番号と変更した欄を並べた前後比較、③対象外の項目が変わっていないことの確認。先頭ゼロ付きの商品番号や、説明中の改行・引用符が表計算で変わっていないかも確認します。最初のテストは1～2商品。単一SKUの商品だけでなく、複数SKUのページも一つ選び、親の商品情報と選択肢側に意図外の差が出ていないかを確認します。固定の商品数ではなく、対象外の差分がゼロかを見るのが大切です。</p>
+<h3 id="元に戻すのは今回変えた欄だけ">元に戻すのは「今回変えた欄」だけ</h3>
+<p>セール中に通常説明や在庫情報が更新されることもあります。開催前の全データをそのまま戻すと、その間に入った変更まで消えるおそれがあります。終了時は現行データを取得し直し、今回追加した告知だけが残っている行を確認。その部分だけを取り除き、別の変更を残します。最初の作業日に、復元対象・元の内容・新しい内容・戻す担当者を共有しましょう。アップロードが成功した表示だけで終わらず、代表商品の公開ページをPCとスマホで確認するところまでが更新です。</p>
+<h3 id="作業者と確認者で使う実行前のチェック表">作業者と確認者で使う、実行前のチェック表</h3>
+<table>
+<thead>
+<tr class="header">
+<th>確認する項目</th>
+<th>残す内容</th>
+<th>不一致があったら</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>対象件数</td>
+<td>商品単位とSKU単位を別々に記録</td>
+<td>変更範囲の選び方から見直す</td>
+</tr>
+<tr class="even">
+<td>変更する列</td>
+<td>変更前後を列名付きで比較</td>
+<td>無関係な列が違えば全件処理を止める</td>
+</tr>
+<tr class="odd">
+<td>表示の確認</td>
+<td>単一SKUと複数SKUから各1商品</td>
+<td>片方だけなら設定差を切り分ける</td>
+</tr>
+<tr class="even">
+<td>戻す手順</td>
+<td>戻す担当者と元値、対象を記載</td>
+<td>復元条件が揃うまで人手で確認する</td>
+</tr>
+</tbody>
+</table>
+<p>誤りが見つかったときは、失敗の原因を「対象選択」「値の加工」「読み込み」「画面への反映」に分けます。たとえば対象を間違えたときに変換処理だけ直しても再発します。試した2つの商品と修正箇所をセットで記録しておくと、次回にそのまま検証ケースとして使えます。</p>
+</article><div class="story"><section class="ask"><h2>楽天市場の運営を相談したい方へ</h2><p>広告・販促・商品ページなど、いま困っていることをお聞かせください。</p><a class="button" href="contact.html">楽天市場の運営を相談する</a></section></div><section class="block"><h2>あわせて読みたい</h2><ul class="grid note-grid"><li><a class="card" data-cat="product" href="column-rakuten-sku-variation-structure.html"><span class="note-number">商品ページ・検索</span><b>楽天の色・サイズ違いを1ページにまとめるか。SKUを切る前に決めること</b><span>同じ商品ページに置く選択肢と、別ページにした方が誤解が少ない商品を見分ける手順です。</span></a></li><li><a class="card" data-cat="product" href="column-rakuten-product-attributes-audit.html"><span class="note-number">商品ページ・検索</span><b>楽天の商品属性はどこから直す？ジャンルと仕様の入力漏れを点検する</b><span>ジャンルと商品属性の確認を、検索順位の断定ではなく、購入者が選べる商品データをそろえる作業として進めます。</span></a></li><li><a class="card" data-cat="product" href="column-rakuten-product-title-clarity.html"><span class="note-number">商品ページ・検索</span><b>楽天の商品名を直すとき、検索語を足す前に整えたい「何が届くか」</b><span>キーワードの羅列を避け、商品名の冒頭で品名・規格・入数が伝わる設計を考えます。</span></a></li></ul></section></div></main><footer class="foot"><div class="shell"><span>Runbus Products</span><a href="index.html">サービスサイトへ</a></div></footer></body></html>
