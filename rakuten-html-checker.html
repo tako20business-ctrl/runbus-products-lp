@@ -1,0 +1,161 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="楽天市場の商品説明欄に貼るHTMLを無料チェック。スマホ・PC別にタグや属性、閉じ忘れを点検。入力内容は送信されません。"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'"><title>楽天向けHTMLチェッカー | Runbus Products</title>
+<style>
+:root{--ink:#152643;--muted:#425673;--border:#dce4f0;--blue:#2353a6;--paper:#f3f6fb;--error:#ffdcdc;--warn:#fff0c8;--white:#fff}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.6 system-ui,"Yu Gothic",Meiryo,sans-serif}a{color:var(--blue)}header,main,footer{width:min(1180px,calc(100% - 32px));margin:auto}header{padding:22px 0 17px}header p{margin:8px 0 0;color:var(--muted)}h1{font-size:clamp(27px,4vw,43px);line-height:1.18;margin:8px 0 0;letter-spacing:-.04em}.tag{font-size:12px;color:var(--blue);font-weight:800}.panel{background:#fff;border:1px solid var(--border);border-radius:14px;padding:16px;margin-bottom:14px}.box{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}.opts,.toolbar,.badges{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.opts{justify-content:space-between}.toolbar{margin:10px 0 0}h2{font-size:17px;margin:0 0 8px}label{font-weight:730}button,select{font:inherit;border-radius:7px;border:1px solid #a5b4cb;background:white;color:inherit;padding:6px 11px}button{cursor:pointer}button:disabled{opacity:.55;cursor:default}.go{background:var(--blue);color:#fff;border-color:transparent;font-weight:760}.badge{font-size:13px;font-weight:720;border-radius:100px;padding:3px 10px;background:#e9f0fc}.badge.err{background:var(--error);color:#84282b}.badge.warn{background:var(--warn);color:#6e4500}textarea,.source{width:100%;min-height:280px;border:1px solid #aebed6;border-radius:8px;padding:10px;font:13px/1.65 ui-monospace,Consolas,Meiryo,monospace;color:var(--ink);background:#fbfcff;tab-size:2}textarea{display:block;resize:vertical}.source{max-height:440px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;margin:0}.row{display:grid;grid-template-columns:2.8em minmax(0,1fr);border-bottom:1px solid #eef2f8;min-height:1.65em}.ln{color:#4f6480;font-size:11px;user-select:none}.row:focus{outline:2px solid var(--blue)}mark{color:inherit;background:transparent}mark.err{background:var(--error);text-decoration:underline #9d1515;text-decoration-thickness:2px}mark.warn{background:var(--warn)}.list{margin:0;padding:0;list-style:none;max-height:560px;overflow:auto}.issue{border:1px solid var(--border);border-left:4px solid #c93636;border-radius:7px;padding:10px 11px;margin-bottom:8px}.issue.warn{border-left-color:#bd8424}.issue button{font-weight:750;text-align:left;max-width:100%;border:none;background:none;padding:0;color:#1d3d71;text-decoration:underline}.issue p{margin:4px 0 0;color:var(--muted)}.hint{margin:8px 0 0;font-size:13px;color:var(--muted)}footer{font-size:13px;color:var(--muted);padding:0 0 32px}.small{font-size:13px}.status{min-height:1.6em}.field{display:block;margin-bottom:8px}.note{background:#edf3fc;border-radius:8px;padding:8px 10px}.notes{margin:0 0 18px}.opts label select{margin-left:4px}@media(max-width:760px){.box{grid-template-columns:1fr}.panel{padding:13px}.opts label select{display:block;margin:4px 0 0;width:100%}textarea,.source{min-height:220px}}
+</style></head><body><header><a href="index.html#free-tools">← Runbus Productsの無料ツール</a><div class="tag">登録不要・ブラウザ内で処理</div><h1>楽天向けHTMLチェッカー</h1><p>RMSに貼る前に、使えないタグや書き方のミスを確認。直す場所を、元のコードに色で表示します。</p></header>
+<main><section class="panel opts" aria-label="チェック対象"><label for="mode">RMSの入力欄 <select id="mode"><option value="sp">スマートフォン用商品説明文</option><option value="pcdesc">PC用商品説明文</option><option value="pcsale">PC用販売説明文</option></select></label><div class="badges" id="badges" aria-live="polite"></div></section>
+<div class="box"><section class="panel"><label class="field" for="input">① 商品説明のHTMLを貼り付け</label><textarea id="input" spellcheck="false" autocapitalize="off" autocomplete="off" maxlength="100000" wrap="off" placeholder="例：&lt;img src=&quot;https://…&quot; width=&quot;100%&quot; alt=&quot;商品写真&quot;&gt;"></textarea><div class="toolbar"><button class="go" id="run">チェックする</button><button id="example">サンプルを試す</button><button id="clear">入力をクリア</button></div><p class="hint" id="scope"></p><p class="hint">貼り付けたコードは送信・保存・実行しません。</p></section>
+<section class="panel"><h2>② 修正箇所をコードで確認</h2><div class="source" id="result" tabindex="0" aria-label="色付きのチェック結果">チェックすると、元のコードの問題箇所が表示されます。</div><p class="hint"><mark class="err">赤：修正が必要</mark>　<mark class="warn">黄：RMS・表示を要確認</mark></p></section></div>
+<section class="panel"><h2>③ 理由と直し方</h2><p class="status hint" id="msg" aria-live="polite">問題をクリックすると、コードの該当行と入力欄の範囲に移動できます。</p><ul id="issues" class="list"></ul></section>
+<p class="hint note notes">このツールは事前チェック用です。RMSの登録判定や店舗ごとの設定を再現するものではありません。「指摘なし」でも、最終確認はRMSの保存・プレビューで行ってください。</p></main>
+<footer><a href="https://www.rakuten.co.jp/shops/manual/navi/design/02_014.html" target="_blank" rel="noopener noreferrer">店舗運営Navi：スマホで利用できるHTMLタグ（RMSログインが必要な場合あり）</a><br>© Runbus Products｜楽天市場の公式ツールではありません。</footer>
+<script>
+'use strict';
+const allow={a:'href target',img:'src alt width height border',table:'width height border cellpadding cellspacing bgcolor bordercolor align frame rules summary',tr:'align valign bgcolor bordercolor',th:'width height bgcolor align valign colspan rowspan nowrap bordercolor',td:'width height bgcolor align valign colspan rowspan nowrap bordercolor',font:'color size',b:'',p:'align',center:'',br:'',hr:'color size width align noshade'};
+const pcTags=new Set('a abbr address b blockquote br caption center col colgroup dd del div dl dt em font h1 h2 h3 h4 h5 h6 hr i img ins li ol p pre s small span strong sub sup table tbody td th thead tfoot tr u ul'.split(' '));
+const dangerous=new Set('script iframe object embed form input button select textarea link meta base frame frameset svg math'.split(' '));
+const mobileNo=new Set('div span style h1 h2 h3 h4 h5 h6 video source audio picture'.split(' '));
+const voids=new Set('area base br col embed hr img input link meta param source track wbr'.split(' '));
+const optional=new Set('li p dt dd td th tr tbody thead tfoot colgroup'.split(' '));
+const has=(o,k)=>Object.hasOwn(o,k);
+const recommendation={div:'中央寄せだけなら <center>…</center>、段落なら <p>…</p> で代用。',span:'装飾だけならタグを外し、太字なら <b>…</b> へ。',style:'CSSを外し、画像の幅なら img の width 属性で指定。',script:'スクリプトを外し、画像や通常のリンクで代用。',iframe:'iframeを外し、掲載できる画像やリンクに差し替え。'};
+const flagText={err:'修正',warn:'要確認'};
+function check(s,mode){
+ const issues=[],stack=[];let images=0;
+ const add=(kind,a,b,title,tip)=>{if(issues.length<350)issues.push({kind,a,b:Math.min(s.length,Math.max(a+1,b)),title,tip});};
+ function tagEnd(i){
+  let q='',qi=-1, opposite=-1;
+  for(let k=i;k<s.length;k++){
+   const ch=s[k];
+   if(q){
+    if(ch===q){q='';qi=-1;opposite=-1;}
+    else if(ch==='>'&&opposite<0)opposite=k;
+    else if(ch==='<'&&/^[<]\/?[a-zA-Z!]/.test(s.slice(k,k+4))){
+     // Recover at the next tag when the previous attribute swallowed its closing bracket.
+     if(opposite>=0||s.indexOf(q,k)>=s.indexOf('>',k)&&s.indexOf('>',k)>=0)return {end:opposite>=0?opposite+1:k,bad:qi};
+    }
+   }else if(ch==='"'||ch==="'"){q=ch;qi=k;}
+   else if(ch==='>')return {end:k+1,bad:-1};
+   else if(ch==='<'&&k>i)return {end:k,bad:-2};
+  }
+  return {end:opposite>=0?opposite+1:s.length,bad:q?qi:-2};
+ }
+ for(let i=0;i<s.length;){
+  const at=s.indexOf('<',i);if(at<0)break;i=at+1;
+  if(at&&s[at-1]==='\\')add('warn',at-1,at+1,'タグの直前にバックスラッシュ','チャット表示用のエスケープが元データにも混ざっていないか確認。');
+  if(s.startsWith('<!--',at)){const e=s.indexOf('-->',at+4);if(e<0){add('err',at,at+4,'コメントが閉じていません','コメントの末尾を --> で閉じます。');break;}i=e+3;continue;}
+  if(/^<!doctype\b/i.test(s.slice(at,at+12))){const z=s.indexOf('>',i);i=z<0?s.length:z+1;add('warn',at,i,'商品説明欄にDOCTYPEは不要','商品説明の本体だけを貼り付けます。');continue;}
+  const mm=s.slice(at).match(/^<(\/?)([A-Za-z][\w:-]*)/);
+  if(!mm){if(/^<\s*["'=]|^<\/$/.test(s.slice(at,at+5)))add('err',at,at+1,'タグの開始が不正','タグ名を確認。記号として書くなら &lt; を使用。');continue;}
+  const [full,slash,raw]=mm,n=raw.toLowerCase(),nameStart=at+(slash?2:1),tail=at+full.length;
+  const {end,bad}=tagEnd(tail);i=Math.max(tail,end);
+  if(bad>=0){add('err',bad,end,'属性値の引用符が閉じていません','例：width="100%" alt="商品写真" のように各値を別々に囲みます。');continue;}
+  if(bad===-2){add('err',at,tail,'タグの末尾に > がありません','このタグの最後を > で閉じてください。');continue;}
+  const isDanger=dangerous.has(n),mobileBad=mode==='sp'&&mobileNo.has(n);
+  if(isDanger||mobileBad)add('err',nameStart,nameStart+n.length,mode==='sp'?'<'+n+'> はスマホ用説明文に不向き':'<'+n+'> は商品説明に使わないでください',recommendation[n]||'埋め込みや入力フォームは除き、RMSの標準機能や画像・通常リンクを使います。');
+  else if(mode==='sp'&&!has(allow,n))add('warn',nameStart,nameStart+n.length,'スマホ用の確認済みタグ一覧にない <'+n+'>','店舗運営Naviで可否を確認。装飾だけなら、<b> や <p> などで代用できます。');
+  else if(mode!=='sp'&&!pcTags.has(n)&&n!=='style')add('warn',nameStart,nameStart+n.length,'PC欄で利用可否を確認：<'+n+'>','このツールにはPC欄別の正式な許可一覧がありません。RMSで確認してください。');
+  if(slash){
+   if(voids.has(n)){add('err',at,end,'</'+n+'> は不要','<'+n+'> は閉じタグを持たないため、この閉じタグを削除します。');continue;}
+   const position=stack.findLastIndex(t=>t.n===n);
+   if(position<0)add('err',at,end,'対応する開始タグがない </'+n+'>','開始タグを追加するか、余分な閉じタグを削除。');
+   else{for(let e=position+1;e<stack.length;e++){const q=stack[e];if(!optional.has(q.n)||mode==='sp')add(mode==='sp'||!optional.has(q.n)?'err':'warn',q.at,q.end,'<'+q.n+'> を閉じる順番を確認','</'+n+'> より前に </'+q.n+'> が必要です。');}stack.length=position;}
+   continue;
+  }
+  if(n==='img')images++;
+  let k=tail;const attrs=new Set(), nameRe=/^[^\s\u3000=/"'<>]+/u;
+  while(k<end-1){
+   if(s[k]==='\u3000'){add('warn',k,k+1,'タグの中に全角スペース','属性の区切りには半角スペースを使います。');k++;continue;}
+   if(/[\t\r\n ]/.test(s[k])){k++;continue;}
+   if(s[k]==='/'&&k===end-2)break;
+   const part=s.slice(k,end-1).match(nameRe);
+   if(!part){add('err',k,k+1,'属性の書式が崩れています','属性名と値を name="value" の形式で書きます。');k++;continue;}
+   const start=k,nm=part[0].toLowerCase(),after=k+=part[0].length;
+   while(k<end-1&&/[\t\r\n ]/.test(s[k]))k++;
+   let v=null,vs=k,ve=k;
+   if(s[k]==='='){
+    k++;while(k<end-1&&/[\t\r\n ]/.test(s[k]))k++;
+    if(s[k]==='"'||s[k]==="'"){const q=s[k++];vs=k;while(k<end-1&&s[k]!==q)k++;ve=k;v=s.slice(vs,ve);k++;}
+    else{vs=k;while(k<end-1&&!/[\s\u3000]/.test(s[k]))k++;ve=k;v=s.slice(vs,ve);if(!v||/["'`=<>]/.test(v))add('err',start,k,'属性値の書式が不正','値全体を半角のダブルクォーテーションで囲んでください。');}
+    if(k<end-1&&!/[\s\u3000/]/.test(s[k]))add('err',k,k+1,'属性と属性の間に空白がありません','例：src="…" width="100%" のように半角スペースを入れます。');
+   } else k=after;
+   if(attrs.has(nm))add('warn',start,after,'属性 '+nm+' が重複','値を確認し、同じ属性を1つにまとめます。');
+   attrs.add(nm);
+   if(/^on[a-z]/.test(nm)||nm==='srcdoc')add('err',start,after,'実行用属性 '+nm+' は使わないでください','属性を削除し、RMSの標準の表示方法を使ってください。');
+   else if(mode==='sp'&&nm==='style')add('err',start,k,'スマホ用説明文では style 属性を使えません','例：画像幅は width="100%" に変更。影・余白などのCSSは別途調整。');
+   else if(mode==='sp'&&has(allow,n)&&!allow[n].split(' ').includes(nm))add('warn',start,after,'スマホ用で属性 '+nm+' の可否を確認','店舗運営Naviのタグ別の属性一覧で確認。不要なら属性を外します。');
+   if((nm==='href'||nm==='src')&&v!==null){
+    const compact=v.trim().replace(/[\t\r\n]/g,'');
+    if(!compact)add(n==='img'?'err':'warn',start,k,'URLが空欄です','画像URLまたはリンク先を指定。');
+    else if(/^(javascript|vbscript):/i.test(compact))add('err',vs,ve,'実行型のURLは使えません','https:// のURLに差し替えるか、属性を削除。');
+    else if(/^http:\/\//i.test(compact))add('warn',vs,ve,'http のURLです','リンク先がHTTPSに対応していることを確認し、https:// に差し替え。');
+    else if(n==='img'&&compact.startsWith('data:'))add('warn',vs,ve,'画像データがHTMLに直書きされています','R-Cabinetなどに置いた公開画像URLへ差し替え。');
+   }
+   if(n==='img'&&(nm==='width'||nm==='height')&&v&&!/^\d+(?:\.\d+)?(?:%|px)?$/i.test(v))add('warn',vs,ve,'画像サイズ値を確認：'+nm,'例：width="100%" または width="800"。余分な文言が混ざっていないか確認。');
+  }
+  if(n==='img'&&!attrs.has('src'))add('err',at,end,'img に画像URL（src）がありません','例：<img src="https://…/image.jpg" alt="商品説明" width="100%">');
+  else if(n==='img'&&!attrs.has('alt'))add('warn',nameStart,nameStart+n.length,'画像の代替テキストがありません','写真の内容を説明する alt を追加。装飾画像の場合は alt=""。');
+  if(n==='a'&&!attrs.has('href'))add('warn',nameStart,nameStart+n.length,'a にリンク先（href）がありません','リンクにする場合は href="https://…" を指定。');
+  if(!voids.has(n)){
+   if(/\/\s*>$/.test(s.slice(at,end)))add('err',at,end,'<'+n+'> の自己終了は使えません','開始タグと </'+n+'> の対で書いてください。');
+   else {
+    if(mode!=='sp'&&optional.has(n)&&stack.at(-1)?.n===n)stack.pop();
+    stack.push({n,at,end});
+    if(['script','style','textarea'].includes(n)){
+     const next=s.toLowerCase().indexOf('</'+n,i);i=next>=0?next:s.length;
+    }
+   }
+  }
+ }
+ for(const q of stack)if(!optional.has(q.n)||mode==='sp')add('err',q.at,q.end,'<'+q.n+'> の閉じタグがありません','対応する </'+q.n+'> を正しい位置に追加。');
+ let units=0,limitAt=-1;for(let j=0;j<s.length;){const cp=s.codePointAt(j),l=cp>0xffff?2:1;units+=cp<=127?1:l===2?4:2;if(units>10240&&limitAt<0)limitAt=j;j+=l;}
+ if(limitAt>=0)add('warn',limitAt,Math.min(s.length,limitAt+1),'説明文の文字数目安を超えています','半角換算10,240の目安を超過。タグや文言を減らし、RMSで最終確認。');
+ if(mode==='sp'&&images>20)add('warn',0,0,'スマホ用説明文の画像が20枚を超えています','画像枚数の目安は20枚。画像を整理し、現行の店舗運営Naviで上限を確認。');
+ return {issues:issues.sort((a,b)=>a.a-b.a||(a.kind==='err'?-1:1)),images,units};
+}
+
+const $=id=>document.getElementById(id),input=$('input'),mode=$('mode');
+const el=(name,text,cls)=>{const e=document.createElement(name);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;};
+const demo='<center>\n  <div style="margin: 16px">\n    <img src="https://image.rakuten.co.jp/example/cabinet/banner.jpg" width="100%" alt="商品写真">\n  </div>\n  <img src="https://image.rakuten.co.jp/example/cabinet/item.jpg" width="100% alt="商品写真">\n  <b>商品の特長<br>\n</center>';
+let tId,stale=false;
+function run(){
+ clearTimeout(tId);stale=false;
+ const raw=input.value, s=raw.replace(/\r\n?/g,'\n'), result=$('result'), list=$('issues');
+ $('scope').textContent=mode.value==='sp'?'スマホ用によく使うタグと、代表的な非対応タグ・属性を確認します。':'PC欄はHTMLの構文と代表的な注意点を確認します。タグ・属性の全許可判定は行いません。';
+ if(!s.trim()){$('badges').replaceChildren();result.textContent='チェックすると、元のコードの問題箇所が表示されます。';list.replaceChildren();$('msg').textContent='HTMLを貼り付けるか、サンプルを試してください。';return;}
+ const {issues,images,units}=check(s,mode.value), red=issues.filter(x=>x.kind==='err').length,yellow=issues.length-red;
+ $('badges').replaceChildren(el('span','修正 '+red,'badge err'),el('span','要確認 '+yellow,'badge warn'),el('span','画像 '+images+(mode.value==='sp'?'枚（目安20枚）':'枚'),'badge'),el('span','文字数目安 '+units.toLocaleString()+' / 10,240','badge'));
+ result.replaceChildren();list.replaceChildren();
+ const offsets=[0];for(let j=0;j<s.length;j++)if(s[j]==='\n')offsets.push(j+1);
+ const lineOf=k=>{let l=0,h=offsets.length;while(l+1<h){const p=(l+h)>>1;if(offsets[p]<=k)l=p;else h=p;}return l;};
+ const dom=new Map(),resultFrag=document.createDocumentFragment(),frag=document.createDocumentFragment();
+ const maxLines=4000, lineCap=Math.min(maxLines,offsets.length), lineIssues=new Map();
+ for(const it of issues){const a=lineOf(it.a),b=lineOf(Math.max(it.a,it.b-1));for(let x=a;x<=Math.min(b,lineCap-1);x++){if(!lineIssues.has(x))lineIssues.set(x,[]);lineIssues.get(x).push(it);}}
+ for(let x=0;x<lineCap;x++){
+  const a=offsets[x],b=x+1<offsets.length?offsets[x+1]-1:s.length;
+  const rs=lineIssues.get(x)||[],edges=[a,b];
+  for(const it of rs)edges.push(Math.max(a,it.a),Math.min(b,it.b));
+  const pts=[...new Set(edges.filter(k=>k>=a&&k<=b))].sort((i,j)=>i-j);
+  const row=el('div',undefined,'row'), line=el('code');
+  row.id='line-'+(x+1);row.tabIndex=-1;dom.set(x,row);
+  for(let k=0;k<pts.length-1;k++){const f=pts[k],z=pts[k+1],r=rs.filter(q=>q.a<z&&q.b>f);if(r.length)line.append(el('mark',s.slice(f,z),r.some(q=>q.kind==='err')?'err':'warn'));else line.append(document.createTextNode(s.slice(f,z)));}
+  if(a===b)line.append(document.createTextNode('\u00a0'));
+  row.append(el('span',String(x+1),'ln'),line);resultFrag.append(row);
+ }
+ if(offsets.length>lineCap)resultFrag.append(el('p','4,000行以降は色付きプレビューを省略しています。指摘一覧から入力欄の該当位置に移動できます。','hint'));
+ result.append(resultFrag);
+ for(const it of issues){
+  const i=lineOf(it.a),col=it.a-offsets[i]+1;
+  const item=el('li',undefined,'issue '+it.kind),btn=el('button',flagText[it.kind]+'｜'+(i+1)+'行 '+col+'列：'+it.title);
+  btn.type='button';btn.onclick=()=>{if(stale||input.value!==raw){run();return;}const row=dom.get(i);if(row){row.scrollIntoView({block:'nearest'});row.focus({preventScroll:true});}else input.focus();input.setSelectionRange(it.a,it.b);};
+  item.append(btn,el('p',it.tip));frag.append(item);
+ }
+ list.append(frag);
+ $('msg').textContent=issues.length?(issues.length>=350?'表示は350件まで。先頭から直して再チェックしてください。':'指摘を選ぶとコードの該当行に移動します。'):'このチェックでは指摘がありません。RMS上でも保存・表示を確認してください。';
+}
+$('run').onclick=run;$('example').onclick=()=>{if(input.value.trim()&&input.value!==demo&&!confirm('入力内容をサンプルに置き換えますか？'))return;input.value=demo;mode.value='sp';run();};
+$('clear').onclick=()=>{if(input.value.trim()&&!confirm('入力内容をクリアしますか？'))return;input.value='';run();input.focus();};
+mode.onchange=run;
+input.oninput=()=>{stale=true;clearTimeout(tId);tId=setTimeout(run,450);};
+run();
+
+</script></body></html>
