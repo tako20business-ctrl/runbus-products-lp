@@ -1,12 +1,160 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><meta name="description" content="楽天市場の商品CSVを読み込み、商品説明文の先頭にセールバナーを一括で追加・解除できる無料ツール。登録不要・CSV送信なし。"><title>楽天セールバナー一括挿入ツール | Runbus</title>
-<style>
-:root{color-scheme:light;--ink:#101f32;--muted:#47596e;--line:#d8e3ed;--accent:#126864;--bg:#f2f6fa}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,sans-serif}main{max-width:1024px;margin:auto;padding:24px 16px 60px}header{background:#10253b;color:#fff;border-radius:20px;padding:26px 28px;margin-bottom:16px}h1{font-size:clamp(23px,4vw,36px);line-height:1.22;margin:.35em 0}.brand{letter-spacing:.14em;font-size:12px;color:#a8efe5}header p{color:#dfeaf4;margin:.5em 0 0}.card{margin-top:14px;border:1px solid var(--line);border-radius:15px;background:#fff;padding:20px}h2{font-size:20px;margin:0 0 12px}p{margin:.55em 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.full{grid-column:1/-1}label{display:block;font-weight:650}input:not([type=checkbox]),select,textarea{display:block;width:100%;border:1px solid #a9bed0;border-radius:8px;background:white;padding:8px 10px;margin-top:3px;color:var(--ink);font:inherit}textarea{resize:vertical;min-height:64px}.small,small{color:var(--muted);font-size:13px}.checks{display:flex;gap:8px 18px;flex-wrap:wrap}.checks label{font-weight:500}.buttons{display:flex;gap:8px;flex-wrap:wrap;align-items:center}button{border:1px solid #a7b7c7;background:white;color:var(--ink);padding:7px 13px;border-radius:8px;font:inherit;font-weight:650;cursor:pointer}button.primary{background:var(--accent);color:white;border-color:var(--accent)}button:disabled{opacity:.46;cursor:default}.notice{background:#fff4d4;color:#594400;padding:8px 11px;border-radius:8px}.err{color:#9e2424;white-space:pre-wrap}summary{cursor:pointer;padding:6px 0;font-weight:650}.diff{display:grid;grid-template-columns:1fr 1fr;gap:6px}.diff div{min-width:0}.diff pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f2f6fa;border-radius:6px;padding:8px;font-size:12px}#stats{font-weight:650}#sampleNotice[hidden],#out[hidden]{display:none}.tag{background:#e4f6f4;color:#145f5b;font-size:13px;font-weight:650;border-radius:20px;padding:3px 10px}@media(max-width:640px){.grid,.diff{grid-template-columns:1fr}.card{padding:15px}header{padding:20px}}
-</style></head><body><main>
-<header><a class="brand" href="index.html#free-tools">← Runbus Productsの無料ツール一覧</a><h1>楽天セールバナー一括挿入ツール</h1><p>RMSの商品CSVから、指定商品の説明文の先頭へバナーを追加・解除。</p></header>
-<section class="card"><h2>1. 商品CSVを読み込む</h2><div class="grid"><label>RMSからダウンロードしたCSV<input type="file" id="file" accept=".csv,text/csv"></label><label>文字コード<select id="enc"><option value="auto">自動判定</option><option value="shift_jis">Shift_JIS（CP932）</option><option value="utf-8">UTF-8</option></select></label></div><p id="fileInfo" class="small">CSVは外部に送信されません。最大30MB。</p><button id="demo">架空の商品データで試す</button><p class="notice" id="sampleNotice" hidden>サンプルです。RMSにはアップロードしないでください。</p></section>
-<section class="card"><h2>2. バナーと対象商品を指定する</h2><div class="grid"><label class="full">バナー画像URL<input id="img" type="url" placeholder="https://image.rakuten.co.jp/…"></label><label class="full">クリック時のリンク先<input id="link" type="url" placeholder="https://…（クーポン・特集ページなど）"></label><label>画像の代替テキスト<input id="alt" maxlength="100" placeholder="例：スーパーSALE限定クーポン"></label><label>PC専用の画像URL（任意）<input id="pcImg" type="url" placeholder="空欄なら同じ画像"></label><div class="full"><div class="checks"><label><input id="sp" type="checkbox" checked> スマートフォン用商品説明文</label><label><input id="pc" type="checkbox" checked> PC用販売説明文</label></div><details><summary>HTMLだけ確認する</summary><button id="snippet">HTMLを表示</button><textarea id="snipOut" readonly placeholder="生成されたHTML"></textarea></details></div><label class="full">商品管理番号（改行・カンマ区切り）<textarea id="ids" placeholder="例：rug-001"></textarea></label><div class="checks full"><label><input id="all" type="checkbox"> 全商品を対象にする</label><label><input id="blank" type="checkbox"> 空欄の説明文にも追加する</label></div><label>操作<select id="action"><option value="add">バナーを先頭に追加</option><option value="remove">先頭の同じバナーだけ解除</option></select></label></div><p class="small">解除は最新の商品CSVと、追加時と同じ画像・リンク・代替テキストを使います。先頭のHTMLが一致した箇所だけ削除します。</p></section>
-<section class="card"><h2>3. 差分を確認してCSVを保存する</h2><div class="buttons"><button id="run" class="primary">差分を確認</button><button id="save" disabled>変更済みCSVを保存</button><button id="back" disabled>変更前のCSVを保存</button></div><p id="error" class="err" role="alert"></p><div id="out" hidden><p id="stats"></p><p id="extra" class="small"></p><div id="audit"></div></div><p class="small">RMSへの反映は手動です。まずは1商品で反映結果を確認し、問題なければ対象を広げてください。</p></section></main>
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>セールバナーの一括設定｜無料ツール｜Runbus Products</title><meta name="description" content="商品CSVを使って、対象商品の説明文にバナーを追加。セール後の解除もできます。登録不要の楽天市場向け無料ツール。"><meta name="theme-color" content="#0b1726">
+<link rel="canonical" href="https://runbus-products.com/rakuten-sale-banner-bulk.html"><meta property="og:url" content="https://runbus-products.com/rakuten-sale-banner-bulk.html"><meta property="og:type" content="website"><meta property="og:title" content="セールバナーの一括設定｜Runbus Products"><meta property="og:description" content="商品CSVを使って、対象商品の説明文にバナーを追加。セール後の解除もできます。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Crect width='44' height='44' fill='%230b1725'/%3E%3Cpath d='M4 37 14 8h7L11 37zm10-14 2-4c12 2 18-8 6-9l1-3c18-2 19 14 3 15l12 15h-9z' fill='%23e4c184'/%3E%3C/svg%3E">
+
+<style>:root{--ink:#101f32;--navy:#0b182a;--mute:#536176;--paper:#f5f4f0;--line:#dedfdc;--soft:#f7f8f9;--gold:#b39054;--warm:#805b22;--goldbg:linear-gradient(110deg,#dfbc80,#f8dfaf 50%,#dfb979);--green:#176552;--red:#a4392c;--serif:"Yu Mincho","Hiragino Mincho ProN","Noto Serif CJK JP",YuMincho,serif;--roman:Georgia,"Times New Roman",serif;--ease:cubic-bezier(.2,.73,.21,1);color-scheme:light;scroll-behavior:smooth;scroll-padding:22px}
+*{box-sizing:border-box}body{background:var(--paper);margin:0;color:var(--ink);font:500 14px/1.72 "Yu Gothic Medium","Hiragino Kaku Gothic ProN",Meiryo,system-ui,sans-serif;letter-spacing:.018em;-webkit-text-size-adjust:100%;overflow-wrap:anywhere}
+h1,h2,h3,h4,p,figure,pre,ul{margin:0}p{text-wrap:pretty}a{color:inherit;text-underline-offset:4px}button,input,select,textarea{font:inherit;letter-spacing:inherit;color:inherit}button,a,summary,label,select,input[type=checkbox],input[type=range]{cursor:pointer;touch-action:manipulation}input[type=checkbox]{appearance:auto;accent-color:#17314c;width:16px;height:16px;margin:0;flex:none}button:disabled,select:disabled,input:disabled{cursor:not-allowed;opacity:.5}button,a,summary,select,textarea,input{transition:color .22s,background-color .22s,box-shadow .22s,border-color .22s,transform .25s var(--ease)}
+[hidden]{display:none!important}svg{display:block}*:focus-visible{outline:3px solid #b68742;outline-offset:3px}::selection{background:#f4d9a7;color:#0c1521}.skip{position:fixed;top:-90px;padding:10px;z-index:22;background:#fff}.skip:focus{top:0}.symbols{width:0;height:0;position:absolute}.ico{display:inline-block;vertical-align:middle;height:19px;width:19px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.6;flex:none}
+.wide{width:min(92%,1460px);margin-inline:auto}.mast,.hero,.tail,.cta{color:white;background:var(--navy)}.mast{border-bottom:1px solid #ffffff22}.spine,.mast nav,.mast nav a,.logo,.consult,.gold,.hero>.wide,.trust,.tail .wide,.cta .wide,.finish,.finish a,.bar,.rowline,.btnrow,button,.pill{display:flex;align-items:center}
+.spine{min-height:74px;justify-content:space-between;gap:24px}.mast a,.tail a,.gold,.finish a{text-decoration:none}.logo{gap:9px;font:400 clamp(22px,1.9vw,30px)/1 var(--roman);letter-spacing:-.04em;white-space:nowrap}.logo svg{width:1.42em;height:1.5em}
+.mast nav{align-self:stretch;gap:clamp(12px,2.6vw,46px)}.mast nav a{position:relative;height:100%;gap:9px;color:#d6deea;font-weight:600;font-size:14px;white-space:nowrap}.mast nav [aria-current],.mast nav a:hover,.tail a:hover{color:#f4d69c}.mast nav [aria-current]:after{content:"";height:2px;background:var(--goldbg);position:absolute;inset:auto 0 0}.consult,.gold{justify-content:space-between;gap:25px;font-size:13px;font-weight:700;padding:11px 18px;border-radius:4px;white-space:nowrap}.consult{border:1px solid #dbc39380;color:#f5d9aa}.gold{background:var(--goldbg);color:var(--navy)}.consult .ico,.gold .ico,.finish .ico{width:15px;height:15px}
+.hero{background:linear-gradient(106deg,#0b182a 21%,#172b44 75%,#132439);isolation:isolate;position:relative;overflow:hidden}.hero>.wide{justify-content:space-between;gap:12px;padding:29px 0 54px;animation:enter .72s var(--ease) both}
+.hero .lines{position:absolute;inset:auto -7% 0 auto;width:68%;height:100%;opacity:.34;z-index:-1;mask-image:linear-gradient(90deg,transparent,#0004 26%,#000 80%);transform-origin:bottom;animation:wave 4s var(--ease) backwards}
+.en{display:flex;align-items:center;gap:12px;font:italic 18px/1.15 var(--roman);letter-spacing:.015em;color:#e9c98e}.en:before{content:'';width:34px;height:1px;background:#d4b87e}h1,.cta h2{font:600 clamp(30px,2.6vw,44px)/1.45 var(--serif);letter-spacing:.042em;margin:8px 0 6px}
+.deck,.cta .wide>div>p:last-child{color:#d4deeb;font-size:14px;line-height:1.8;letter-spacing:.03em}.trust{gap:14px;color:#fff9ee;min-width:max-content;background:#101d2c82;padding:13px 20px;border:1px solid #ddc0914d;border-radius:6px}.trust .ico{color:#efd09b;width:26px;height:26px;stroke-width:1.35}.trust small{display:block;color:#e4e7ed;font-size:12px}
+main.wide{position:relative;margin-top:-26px;padding-bottom:60px;animation:enter .7s .08s var(--ease) backwards}h2,h3,.field{font-weight:700;line-height:1.5;letter-spacing:.015em}h2,.field{font-size:19px}h3{font-size:16px}
+.bar{justify-content:space-between;gap:16px;flex-wrap:wrap}.rowline,.btnrow{gap:10px;flex-wrap:wrap}.panel,.card,.editor,.catalog,.artShelf,.block{background:white;padding:clamp(17px,1.65vw,27px);border-radius:10px;box-shadow:0 5px 22px #10233e07,0 1px 2px #0c203506;border:1px solid #0d203217;min-width:0}
+.step{display:flex;gap:12px;align-items:center}.step i{font:italic 23px/1 var(--roman);color:#946727;letter-spacing:-.025em;padding-right:13px;border-right:1px solid #dbc49e}
+label{font-size:13px;font-weight:650;display:block}
+button,.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:10px 17px;min-height:41px;border:1px solid #c0c8d2;border-radius:5px;background:#fff;font-weight:650;font-size:13px;line-height:1.5;text-align:center}
+.primary,.go{background:#10243a;color:#fff;border-color:#10243a}.primary .ico,.go .ico{color:#f0d39e}.quiet{border-color:transparent;background:transparent;color:var(--mute);padding-inline:7px}
+input:not([type=checkbox],[type=range]),select,textarea{width:100%;display:block;min-width:0;max-width:100%;margin:5px 0 0;padding:10px 12px;border:1px solid #c8cfd7;border-radius:5px;background:#fff;line-height:1.55;font-weight:500;font-size:14px}input[type=range]{width:100%;display:block;accent-color:#956823}input[type=file]{padding:6px!important;font-size:13px!important}input::file-selector-button{border:none;margin-right:12px;background:#e9ecf0;color:var(--ink);border-radius:3px;cursor:pointer;padding:8px;font-weight:600}
+textarea{resize:vertical}select{height:44px;padding-right:25px}textarea:focus,input:not([type=checkbox],[type=range]):focus,select:focus{outline:0;box-shadow:0 0 0 3px #b18a4324;border-color:#aa7d3d}::placeholder{color:#778292}summary{font-weight:650;font-size:13px;padding:12px 0;line-height:1.55}summary::marker{color:#aa803c}
+.small,small,.hint,.meta,.notice,.notes{color:var(--mute);font-size:13px;line-height:1.7}.notice,.warn-text{color:#8a4c11}.hint,.notice{margin-top:9px}.notice:empty,.hint:empty{display:none}.sources{margin-top:20px;color:#526172;font-size:12px;line-height:2}.sources a{color:#41556b}.sources p{margin-block:6px}.wide .notes{padding:15px 20px;background:#ecebe6;border-left:2px solid var(--gold)}
+.cta{background:linear-gradient(120deg,#112138,#1c354d)}.cta .wide{padding-block:47px;justify-content:space-between;gap:35px}.cta h2{font-size:clamp(21px,1.85vw,32px);margin:11px 0 8px}.cta .gold{padding:16px 25px;font-size:15px;gap:55px}.tail{padding:34px 0 27px}.tail .wide{gap:18px;justify-content:space-between}.tail .wide>div{display:flex;flex-wrap:wrap;gap:12px 26px;font-size:13px;color:#d1dae6}.tail small.wide{margin-top:19px;font-size:11px;color:#aab7c6}
+.finish{gap:15px;margin-top:18px;padding:20px;background:#fff9ef;border:1px solid #e6d4b1;border-radius:8px;animation:enter .4s var(--ease) both}.finish>span{font-size:22px;color:var(--green)}.finish p{font-size:13px}.finish a{margin-left:auto;gap:14px;color:var(--warm);font-weight:700;white-space:nowrap;font-size:14px}
+.drop{position:relative;display:flex;align-items:center;justify-content:center;gap:12px;text-align:left;border:1px dashed #a2b1bd;background:#f6f8fa;padding:16px 12px;min-height:78px;border-radius:7px;transition:.2s}.drop:hover,.drop.over,.drop:focus-within{background:#fdf9ef;border-color:#a07940}.drop>.ico{width:25px;height:25px;stroke-width:1.4;color:var(--warm)}.drop input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;margin:0;width:100%;height:100%;z-index:1}.drop b,.drop small{display:block}.drop small{font-weight:500;font-size:12px}.switch{display:flex;gap:4px;padding:4px;background:#eef0f2;border-radius:6px}.switch button{flex:1;background:transparent;border:0;box-shadow:none;min-height:36px;white-space:nowrap;color:#536176;padding:7px 13px}.switch button[aria-pressed=true]{background:white;color:#102037;box-shadow:0 1px 5px #08223c19}
+@keyframes enter{from{transform:translateY(13px);opacity:0}}@keyframes wave{from{transform:translate(3%,15%) scaleY(.7);opacity:.05}}
+@media(hover:hover){button:enabled:hover,.consult:hover{background:#fbf4e7;border-color:#b08b52;color:#614515}.primary:enabled:hover,.go:enabled:hover{background:#213f60;color:white;border-color:#213f60;box-shadow:0 5px 15px #10243a25}.gold:hover{transform:translateY(-2px);box-shadow:0 6px 22px #030c1866}.finish a:hover,.sources a:hover,.quiet:hover{color:var(--warm);text-decoration:underline}}
+@media(max-width:1050px){.wide{width:94%}.mast nav{gap:18px}.mast nav a{font-size:13px;gap:6px}.spine{gap:10px}.consult{gap:10px;padding:10px 12px}.hero>.wide{padding-block:25px 49px}.trust{padding:11px}.deck{font-size:13px}.hero h1{font-size:29px}}
+@media(max-width:870px){.spine{flex-wrap:wrap;padding-top:9px;gap:5px}.mast nav{order:3;width:100%;height:46px;justify-content:space-between;gap:5px}.mast nav a{justify-content:center;flex:1}.trust{display:none}.hero>.wide{padding-block:22px 42px}.consult{padding:7px 12px;font-size:12px}main.wide{margin-top:-19px}.cta .wide,.tail .wide,.finish{align-items:flex-start;flex-direction:column;gap:18px}.finish>span{display:none}.finish a{margin-left:0}.tail{padding-block:25px}.cta .wide{padding-block:35px}.cta .gold{justify-content:center;width:100%}}
+@media(max-width:580px){.wide{width:93%}.logo{font-size:20px}.mast nav a{font-size:clamp(10.5px,3.1vw,14px);gap:5px}.mast nav .ico{height:16px;width:16px}.mast nav a:first-child{flex:.83}.hero>.wide{padding:21px 0 38px}.hero h1{font-size:clamp(21px,5.65vw,31px);letter-spacing:.005em;line-height:1.5}.hero .en{font-size:16px;gap:9px}.en:before{width:22px}.hero .deck{font-size:12.5px;line-height:1.75}.panel,.card,.editor,.catalog,.artShelf,.block{padding:16px 14px;border-radius:8px}main.wide{padding-bottom:34px}.step{gap:9px}.step i{font-size:20px;padding-right:10px}h2,.field{font-size:17px}h3{font-size:15px}select,textarea,input:not([type=checkbox],[type=range]){font-size:16px;padding-inline:9px}.switch button{font-size:12px;padding-inline:7px}.hint,.small,.notice,.meta{font-size:12px}button,.btn{padding:10px 12px}.tail .wide>div{gap:10px 16px;font-size:12px}.hero .lines{opacity:.28;width:110%;right:-26%}.bar{gap:11px}.btnrow{gap:7px}.drop{padding:12px 9px;gap:10px}}
+@media(max-width:370px){.mast nav a .ico,.consult .ico{display:none}.logo{font-size:18px}.consult{padding:7px 9px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+.rendered{background:white;font:14px/1.7 Meiryo,sans-serif;color:#222;overflow-wrap:anywhere;overflow:auto;max-width:100%}.rendered img{max-width:100%;height:auto}.rendered .virtual-link{text-decoration:underline;color:#134ca0}.photo-slot{display:inline-flex;max-width:100%;min-height:62px;padding:8px;background:linear-gradient(135deg,#eaedef,#f7f7f7);border:1px dashed #b6c1ca;color:#546476;align-items:center;justify-content:center;font-size:12px;line-height:1.6;vertical-align:middle;gap:6px}.photo-slot:before{content:"";width:19px;height:15px;border:1px solid #8095a4;border-radius:3px;background:linear-gradient(140deg,transparent 52%,#aebcc6 53% 65%,transparent 66%),linear-gradient(45deg,#aebcc6 43%,transparent 44%);flex:none}.rendered table{max-width:100%;table-layout:fixed}.rendered h1,.rendered h2,.rendered h3{font:700 1.3em/1.6 Meiryo,sans-serif}.rendered p{margin:10px 0}.rendered pre{white-space:pre-wrap}.rendered ul{padding-left:20px}.options{display:flex;align-items:center;flex-wrap:wrap;gap:10px 18px}.options label,label.check{display:flex;gap:8px;align-items:center;font-size:13px}.fine{font-size:12px;color:var(--mute)}.rendered:empty:after{content:'（表示できる内容がありません）';font-size:12px;color:var(--mute)}
+.filebox{padding-block:18px}.filebar{display:grid;grid-template-columns:1.85fr minmax(185px,.73fr) minmax(224px,1fr);align-items:center;gap:19px;margin-top:15px}
+#demo{background:#fffaf2;color:var(--warm);border-color:#d6bd94;min-height:35px;padding-block:6px}.twocol{display:grid;grid-template-columns:1.07fr 1fr;gap:19px;margin-block:19px}.twocol .fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin:19px 0 11px}.setup details{border-block:1px solid var(--line);margin-top:16px}#snipOut{min-height:128px;margin:10px 0;font:13px/1.7 Consolas,monospace}.full{grid-column:1/-1}.coupon{padding:13px 15px;background:#f7f4ed;border-radius:5px}.coupon:has(:checked){background:#fff8e8}#returnPanel{margin-top:10px}#returnPanel p{font-size:12px}.options label{font-size:12px}
+#selectionCount{padding:5px 12px;border-radius:4px;font-size:13px;background:#edf1f6;color:#2e4460}.selectAll{margin-top:9px}.selectAll button{min-height:34px;padding:4px 3px;font-size:12px}
+#listWrap{border:1px solid var(--line);border-radius:6px;margin:13px 0;overflow:hidden}#listWrap>.bar{background:#f6f7f8;padding:9px 12px;border-bottom:1px solid var(--line);font-size:12px;gap:7px}#findItem{margin:0;font-size:13px;padding:7px 10px;width:52%}
+#itemList{overflow:auto;height:159px;scrollbar-width:thin}.empty{margin:12px;font-size:13px;color:var(--mute)}#itemList label{display:grid;grid-template-columns:18px minmax(85px,1fr) 1.3fr;align-items:center;gap:12px;padding:11px 13px;border-bottom:1px solid #ebeced}#itemList label:has(:checked){background:#fdf7eb}#itemList span{color:var(--mute);font-size:12px;font-weight:500}#listWrap .pag{border-top:1px solid var(--line);border-bottom:none;padding-block:6px}.pag button{min-height:26px;padding:6px 11px;font-size:12px}
+#out{margin-top:19px}.summary{background:#f3f5f7;border-radius:5px;padding:16px}.summary strong{font-size:17px}.summary .small{margin-top:3px}.reviewBar{margin-block:20px 12px}.reviewBar b{font-size:13px}.reviewBar button{font-size:12px;padding:7px 11px;min-height:34px}.diff{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:13px 0}.diff section{min-width:0;border:1px solid var(--line);border-radius:5px;overflow:hidden}.diff h3{padding:10px 15px;background:#f5f6f7;font-size:13px}.diff section+section h3{background:#fff5e3;color:#815721}.diff .rendered{padding:14px;max-height:340px;min-height:150px}.diff pre.rendered{white-space:pre-wrap;font:13px/1.7 Consolas,monospace}
+@media(max-width:950px){.twocol{grid-template-columns:100%;gap:14px;margin-block:14px}.filebar{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.drop{grid-column:span 2}.diffbox>.bar{justify-content:flex-start}}
+@media(max-width:580px){.fields label,.filebar label{min-width:0}.filebar,.twocol .fields{grid-template-columns:1fr;gap:11px}.drop{grid-column:1}.filebar select{font-size:14px}.diff{grid-template-columns:100%}#demo{font-size:11px}.step{font-size:16px}.filebox .bar{gap:7px}#selectionCount{font-size:12px}.summary{padding:11px}.summary strong{font-size:15px}#fileInfo{font-size:12px}.options{gap:9px}.coupon{padding:11px}#run,#back{font-size:12px;padding-inline:10px}.btnrow{gap:6px}.btnrow .ico{width:16px}.drop small{font-size:11px}.empty{font-size:12px}}
+
+</style></head>
+<body class="tool-s"><svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="metal" x1="0" y1=".9" x2="1" y2="0"><stop stop-color="#be9558"/><stop offset=".54" stop-color="#ffe6b2"/><stop offset="1" stop-color="#cca25d"/></linearGradient>
+<symbol id="mark" viewBox="0 0 54 48"><path fill="url(#metal)" d="M.5 43 17 5h9.5L10 43zm16-6 5.7-13.2h6.1c12.3 0 16.8-14.8 2.6-14.8H27l1.8-4h5c22-1 20.1 19.3-.6 21.4l12.5 13.3c2.2 2.2 5.4 3.6 8.3 4.4C42 46 36 44.4 30.6 38.4l-9.1-10.1z"/><path fill="#ac844b" d="m10 43 12.3-16L15 43z"/></symbol>
+<symbol id="arrow" viewBox="0 0 32 16"><path d="M0 8h30m-7-7 7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.35"/></symbol>
+<symbol id="up" viewBox="0 0 20 20"><path d="M3 17 16 4M4 4h12v12" stroke="currentColor" fill="none" stroke-width="1.45"/></symbol>
+<symbol id="b" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="16" rx="2"/><circle cx="8" cy="9" r="1.6"/><path d="m3 18 5-5 3 3 5.5-6 5 5"/></symbol>
+<symbol id="c" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 3l-4 18"/></symbol>
+<symbol id="s" viewBox="0 0 24 24"><rect x="2.5" y="3.5" width="19" height="17" rx="2"/><path d="M3 9h18M3 14.5h18M9 9v11"/></symbol>
+<symbol id="upload" viewBox="0 0 24 24"><path d="M12 16V2M6 8l6-6 6 6M3 14v7h18v-7"/></symbol>
+<symbol id="save-icon" viewBox="0 0 24 24"><path d="M12 2v14M6 10l6 6 6-6M3 16v5h18v-5"/></symbol>
+<symbol id="magnify" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="1.6"/><path d="M8 10V6a4 4 0 0 1 8 0v4M12 14v3"/></symbol>
+</defs></svg><a class="skip" href="#desk">作業画面へ</a>
+<header class="mast"><div class="spine wide"><a class="logo" href="https://runbus-products.com/index.html"><svg aria-hidden="true"><use href="#mark"/></svg>Runbus Products</a><nav aria-label="無料ツール"><a href="rakuten-banner-studio.html"><svg class="ico" aria-hidden="true"><use href="#b"/></svg>バナー作成</a><a href="rakuten-html-checker.html"><svg class="ico" aria-hidden="true"><use href="#c"/></svg>HTMLチェック</a><a href="rakuten-sale-banner-bulk.html" aria-current="page"><svg class="ico" aria-hidden="true"><use href="#s"/></svg>バナー一括設定</a></nav><a href="https://runbus-products.com/contact.html" class="consult">運営のご相談 <svg class="ico" aria-hidden="true"><use href="#up"/></svg></a></div></header>
+<section class="hero"><svg class="lines" viewBox="0 0 900 190" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="#d7bc8c" stroke-width=".7"><path d="M0 178.0 C230 200 255 -55 469 75 S720 136 920 43"/><path d="M0 178.6 C230 195 255 -45 469 78 S720 131 920 39"/><path d="M0 179.2 C230 190 255 -35 469 81 S720 126 920 35"/><path d="M0 179.8 C230 185 255 -25 469 84 S720 121 920 31"/><path d="M0 180.4 C230 180 255 -15 469 87 S720 116 920 27"/><path d="M0 181.0 C230 175 255 -5 469 90 S720 111 920 23"/><path d="M0 181.6 C230 170 255 5 469 93 S720 106 920 19"/><path d="M0 182.2 C230 165 255 15 469 96 S720 101 920 15"/><path d="M0 182.8 C230 160 255 25 469 99 S720 96 920 11"/><path d="M0 183.4 C230 155 255 35 469 102 S720 91 920 7"/><path d="M0 184.0 C230 150 255 45 469 105 S720 86 920 3"/><path d="M0 184.6 C230 145 255 55 469 108 S720 81 920 -1"/><path d="M0 185.2 C230 140 255 65 469 111 S720 76 920 -5"/><path d="M0 185.8 C230 135 255 75 469 114 S720 71 920 -9"/><path d="M0 186.4 C230 130 255 85 469 117 S720 66 920 -13"/><path d="M0 187.0 C230 125 255 95 469 120 S720 61 920 -17"/><path d="M0 187.6 C230 120 255 105 469 123 S720 56 920 -21"/></g></svg><div class="wide"><div><p class="en">Sale Banner Manager</p><h1>セールバナーの一括設定</h1><p class="deck">商品CSVを使って、対象商品の説明文にバナーを追加。セール後の解除もできます。</p></div>
+<div class="trust"><svg class="ico" aria-hidden="true"><use href="#lock"/></svg><div><b>無料・登録不要</b><small>お使いのブラウザ内で処理</small></div></div></div></section>
+<noscript>ツールのご利用にはJavaScriptが必要です。</noscript>
+<main class="wide" id="desk"><section class="card filebox" id="csv"><div class="bar"><h2 class="step"><i>01</i>商品CSVの読み込み</h2><button id="demo">サンプルを試す</button></div>
+<div class="filebar"><label class="drop"><svg class="ico" aria-hidden="true"><use href="#upload"/></svg><span><b id="fileInfo">RMSの商品CSVをドロップ、または選択</b><small>30MBまで　/　商品情報をサーバーに送信しません</small></span><input id="file" type="file" accept=".csv,text/csv" aria-label="商品CSVを選択"></label>
+<label>文字コード<select id="enc"><option value="auto">自動判定</option><option value="shift_jis">Shift_JIS（CP932）</option><option value="utf-8">UTF-8</option></select></label><label>操作<select id="action"><option value="add">バナーを先頭に追加</option><option value="remove">先頭の同じバナーだけ解除</option></select></label></div>
+<p class="notice" id="sampleNotice" hidden>架空の商品データです。RMSにはアップロードしないでください。</p><p id="loadError" class="notice" role="alert"></p></section>
+<div class="twocol"><section class="card setup"><h2 class="step"><i>02</i>バナーとリンク先</h2>
+<div class="fields">
+<label class="full">バナー画像URL<input id="img" type="url" placeholder="https://image.rakuten.co.jp/…"></label>
+<label class="full">リンク先URL<input id="link" type="url" placeholder="楽天クーポンの獲得URL、特集ページなど"></label>
+<div class="coupon full"><label class="check"><input type="checkbox" id="autoReturn">クーポン取得後、元の商品ページへ誘導</label>
+<div id="returnPanel" hidden><label>店舗URLの店舗コード<input id="shop" maxlength="80" autocapitalize="off" placeholder="例　sample-shop"></label><p class="hint">楽天のクーポン獲得URLに、各商品の戻り先（rd）を設定します。既存のrdは置き換えます。クーポンの種類によっては適用されないため、まず1商品でリンク先をご確認ください。</p><p id="linkPreview" class="fine"></p></div></div>
+<label>画像の代替テキスト<input id="alt" maxlength="100" placeholder="セールのお知らせ"></label><label>PC用画像URL（任意）<input id="pcImg" type="url" placeholder="空欄なら同じ画像"></label>
+<div class="options full"><label><input id="sp" type="checkbox" checked>スマートフォン用商品説明文</label><label><input id="pc" type="checkbox" checked>PC用販売説明文</label></div>
+</div>
+<details><summary>挿入するHTMLを確認</summary><button id="snippet">HTMLを表示</button><textarea id="snipOut" readonly aria-label="生成したHTML" placeholder="商品別のリンクは先頭の対象商品で表示します。"></textarea><p class="notice" id="snipErr"></p></details>
+<p id="helpAction" class="hint"></p></section>
+<section class="card items"><div class="bar"><h2 class="step"><i>03</i>対象商品</h2><strong id="selectionCount">0商品を選択</strong></div>
+<div class="bar selectAll"><label class="check"><input id="all" type="checkbox">全商品を対象にする</label><button class="quiet" id="unpick">選択を解除</button></div>
+<label id="idLabel">商品管理番号（改行・カンマ区切り）<textarea id="ids" rows="2" placeholder="例　rug-001, rug-002"></textarea></label>
+<div id="listWrap"><div class="bar"><span>CSV内の商品 <b id="nTotal"></b></span><input type="search" id="findItem" aria-label="商品を検索" placeholder="番号・商品名で検索"></div><div id="itemList" tabindex="0" aria-label="読み込んだ商品"></div>
+<div class="bar pag"><button id="prior">前へ</button><span id="itemPage"></span><button id="next">次へ</button></div></div>
+<label class="check"><input id="blank" type="checkbox">空欄の説明文にも追加する</label><p class="hint" id="eligibility"></p></section></div>
+<section class="card diffbox"><div class="bar"><h2 class="step"><i>04</i>差分の確認と保存</h2><div class="btnrow"><button id="run" class="primary"><svg class="ico" aria-hidden="true"><use href="#magnify"/></svg> 差分を確認</button><button id="back" disabled>元のCSVを保存</button></div></div>
+<p id="error" class="notice" role="alert"></p>
+<div id="out" hidden><div class="bar summary"><div><strong id="stats"></strong><p id="extra" class="small"></p></div><button id="save" class="primary" disabled><svg class="ico" aria-hidden="true"><use href="#save-icon"/></svg> 変更済みCSVを保存</button></div>
+<div id="audit"></div></div><p class="hint">RMSへの反映は手動です。元のCSVを保管し、まず1商品で表示とリンク先を確認してください。</p></section>
+<div class="finish" id="follow" hidden><span aria-hidden="true">✓</span><div><strong id="followMsg">確認が終わりました。</strong><p>対象商品の選定からクーポンの設計、当日の調整、終了後の検証まで曽田が担当します。</p></div><a href="https://runbus-products.com/contact.html" target="_blank" rel="noopener noreferrer">セール運営の相談 <svg class="ico" aria-hidden="true"><use href="#up"/></svg></a></div>
+</main>
+<aside class="cta"><div class="wide"><div><p class="en">Runbus Products</p><h2>次のセール、準備から任せませんか。</h2><p>対象商品の選定からクーポンの設計、当日の調整、終了後の検証まで曽田が担当します。</p></div><a href="https://runbus-products.com/contact.html" class="gold" target="_blank" rel="noopener noreferrer">無料で相談する <svg class="ico" aria-hidden="true"><use href="#up"/></svg></a></div></aside>
+<footer class="tail"><div class="wide"><a class="logo" href="https://runbus-products.com/index.html"><svg aria-hidden="true"><use href="#mark"/></svg>Runbus Products</a><div><a href="https://runbus-products.com/index.html#free-tools">無料ツール一覧</a><a href="https://runbus-products.com/columns.html">楽天運営ノート</a><a href="https://runbus-products.com/legal.html">事業者情報・特商法表記</a></div></div><small class="wide">© Runbus Products　｜　楽天市場の公式ツールではありません。</small></footer>
 <script>
+'use strict';
+function finished(note){
+ const block=document.getElementById('follow');block.hidden=!note;
+ document.getElementById('followMsg').textContent=note||'';
+}
+function setPane(group,id){
+ document.querySelectorAll('[data-group="'+group+'"]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.pane===id)));
+ document.querySelectorAll('[data-panel="'+group+'"]').forEach(e=>e.hidden=e.id!==id);
+}
+document.querySelectorAll('[data-pane]').forEach(btn=>btn.addEventListener('click',()=>setPane(btn.dataset.group,btn.dataset.pane)));
+function bindDrop(id,handler){
+ const input=document.getElementById(id),area=input.closest('.drop');
+ for(const kind of ['dragenter','dragover','dragleave','drop'])area.addEventListener(kind,e=>{
+  e.preventDefault();e.stopPropagation();area.classList.toggle('over',kind==='dragover'||kind==='dragenter');
+  if(kind==='drop'&&e.dataTransfer.files.length){input.value='';handler(e.dataTransfer.files[0])}
+ });
+}
+async function copyText(text,target){
+ if(!text)return;
+ try{await navigator.clipboard.writeText(text);target.textContent='コピーしました。'}
+ catch{const box=document.createElement('textarea');box.value=text;box.readOnly=true;target.replaceChildren('下のテキストを選択してコピーしてください。',box);box.select()}
+}
+function safeDisplay(place,source,loadPics=false){
+ place.replaceChildren();
+ if(!source.trim()){place.textContent='HTMLを入力すると、ここに表示イメージが出ます。';return}
+ const tmpl=document.createElement('template');
+ tmpl.innerHTML=source;
+ const tags=new Set('div center p b strong i em font u br hr span ul ol li table thead tbody tfoot th tr td h1 h2 h3 h4 h5 h6 a img small s del sup sub blockquote caption pre'.split(' '));
+ let count=0;
+ function copy(parent,node,depth){
+  if(++count>3000||depth>36)return;
+  if(node.nodeType===3){parent.append(document.createTextNode(node.data));return}
+  if(node.nodeType!==1||!tags.has(node.localName))return;
+  const name=node.localName,read=k=>node.getAttribute(k)||'';
+  if(name==='img'){
+   const slot=document.createElement('span');slot.className='photo-slot';slot.textContent=read('alt')||'商品画像';
+   const w=read('width');if(/^\d{1,4}%?$/.test(w))slot.style.width=w.endsWith('%')?w:w+'px';
+   parent.append(slot);
+   if(loadPics)try{
+    const url=new URL(read('src'));
+    if(url.protocol==='https:'&&!url.username&&!url.password&&!url.port&&['image.rakuten.co.jp','tshop.r10s.jp','thumbnail.image.rakuten.co.jp','shop.r10s.jp'].includes(url.hostname)){
+     const im=document.createElement('img');im.loading='lazy';im.referrerPolicy='no-referrer';im.alt=slot.textContent;im.style.maxWidth='100%';im.style.width=slot.style.width||'auto';im.onerror=()=>im.replaceWith(slot);slot.replaceWith(im);im.src=url.href;
+    }
+   }catch{}
+   return
+  }
+  const e=document.createElement(name==='a'?'span':name);
+  if(name==='a')e.className='virtual-link';
+  for(const k of ['color','bgcolor'])if(/^(#[a-fA-F0-9]{3,8}|[a-zA-Z]{3,15})$/.test(read(k)))e.style[k==='color'?'color':'backgroundColor']=read(k);
+  if(/^(center|left|right)$/.test(read('align')))e.style.textAlign=read('align');
+  if(name==='font'&&/^[1-7]$/.test(read('size')))e.setAttribute('size',read('size'));
+  if(name==='table'&&/^\d{1,3}%$/.test(read('width')))e.style.width=read('width');
+  if(['th','td'].includes(name))for(const k of ['rowspan','colspan'])if(/^[1-9]\d?$/.test(read(k)))e.setAttribute(k,read(k));
+  parent.append(e);for(const child of node.childNodes)copy(e,child,depth+1);
+ }
+ for(const n of tmpl.content.childNodes)copy(place,n,0);
+ if(count>3000)place.append('（表示を一部省略）');
+}
+
+
+
 const encode=s=>new TextEncoder().encode(s);
 const concat=(...v)=>{let out=new Uint8Array(v.reduce((a,b)=>a+b.length,0)),p=0; for(const x of v){out.set(x,p);p+=x.length} return out};
 const head=(a,b)=>a.length>=b.length&&b.every((n,i)=>a[i]===n);
@@ -79,7 +227,7 @@ function convert(b,o){
   return hits[0]??-1};
  const idc=col(['商品管理番号(商品URL)','商品管理番号'],true);
  const skuc=col(['SKU管理番号','SKU管理番号(SKU)'],false);
- const columns=[...o.prefixes].map(([k,v])=>[k,col([norm(k)],true),encode(v)]);
+ const columns=[...o.prefixes].map(([k,v])=>[k,col([norm(k)],true),typeof v==='function'?v:encode(v)]);
  const n=new Map(), missing=new Set(o.ids), edits=[], audit=[];
  const stats={items:0,cells:0,sku:0,skip:0,blank:0,already:0,noMatch:0,ambiguous:0};
  for(const row of rows.slice(1)){
@@ -95,7 +243,8 @@ function convert(b,o){
   missing.delete(id);
   if(n.get(id)>1){++stats.ambiguous;continue}
   let changed=false;
-  for(const [k,ci,p] of columns){
+  for(const [k,ci,base] of columns){
+   const p=typeof base==="function"?encode(base(id)):base;
    if(!row[ci]){++stats.skip;continue}
    const f=row[ci], prev=value(b,f), same=head(prev,p);
    let res;
@@ -109,7 +258,7 @@ function convert(b,o){
    }
    changed=true;++stats.cells;
    edits.push({s:f.s,e:f.e,b:pack(res,f.q)});
-   if(audit.length<24)audit.push({id,k,row:i+1,before:d.decode(prev).slice(0,360),after:d.decode(res).slice(0,360)});
+   audit.push({id,k,row:i+1,read:()=>({before:d.decode(prev).slice(0,12000),after:d.decode(res).slice(0,12000),cut:prev.length>12000||res.length>12000})});
   }
   if(changed)++stats.items;
  }
@@ -121,68 +270,162 @@ function convert(b,o){
  out.set(b.subarray(at),offset);
  return {out,name,stats,audit,missing:[...missing],skuHeader:skuc>=0};
 }
-if(typeof module==='object')module.exports={encode,concat,parse,setup,value,pack,banner,convert,sp,pc};
-const $=id=>document.getElementById(id);
-let bytes,filename,result,sample=false, seq=0;
-function invalidate(){result=null;$('out').hidden=true;$('save').disabled=true;$('error').textContent='';$('snipOut').value=''}
-function setFile(name,data,isDemo){
- filename=name;bytes=data;sample=isDemo;invalidate();
- $('sampleNotice').hidden=!sample;$('back').disabled=false;
- $('fileInfo').textContent=name+' ／ '+(data.length/1024).toFixed(1)+' KB';
+
+const $=id=>document.getElementById(id),el=(tag,txt='',cls='')=>{const n=document.createElement(tag);n.textContent=txt;n.className=cls;return n};
+let bytes=null,filename='',result=null,sample=false,seq=0,inventory=[],page=0,skuRows=0,dupes=0,choiceIndex=0;
+function ids(){return new Set($('ids').value.split(/[\s,、，]+/).filter(Boolean))}
+function invalidate(){result=null;$('out').hidden=true;$('audit').replaceChildren();$('save').disabled=true;$('error').textContent='';$('snipErr').textContent='';$('snipOut').value='';finished('')}
+function shopCode(){
+ const str=$('shop').value.trim();
+ if(!/^[a-z0-9][a-z0-9_-]*$/i.test(str))throw Error('店舗コードを半角で入力してください。例　item.rakuten.co.jp/sample-shop/… の場合は sample-shop');
+ return str
 }
-$('file').addEventListener('change',async()=>{
- const ticket=++seq, f=$('file').files[0]; bytes=null;
- invalidate();$('sampleNotice').hidden=true;$('back').disabled=true;$('fileInfo').textContent='';
- if(!f)return;
- try {if(f.size>30*1024*1024)throw Error('CSVは30MB以内にしてください。');
- const b=await f.arrayBuffer(); if(ticket===seq)setFile(f.name,new Uint8Array(b),false);
- }catch(e){if(ticket===seq)$('error').textContent=e.message}
-});
-$('demo').onclick=()=>{
- ++seq;$('file').value='';
- const f='商品管理番号（商品URL）,PC用販売説明文,スマートフォン用商品説明文,SKU管理番号\r\nrug-001,"<p>やわらかい肌ざわりのラグ</p>","<p>ラグの説明文</p>",\r\nrug-001,,,rug-001-beige\r\nrug-002,<p>丸型ラグ</p>,<p>丸型ラグ</p>,\r\n';
- setFile('架空サンプル.csv',encode(f),true);
- $('img').value='https://example.com/sale.jpg';$('link').value='https://example.com/sale';$('alt').value='セールのお知らせ';
- $('ids').value='rug-001';$('pcImg').value='';$('all').checked=false;$('blank').checked=false;$('sp').checked=$('pc').checked=true;$('action').value='add';$('enc').value='auto';
-};
-for(const id of ['enc','img','link','alt','pcImg','sp','pc','ids','all','blank','action'])$(id).addEventListener('input',invalidate);
+function productLink(id){
+ if(!id||id==='.'||id==='..'||!/^[-a-z0-9_.]+$/i.test(id))throw Error('商品別の戻り先を作成できません。商品管理番号を確認してください。 '+(id||''));
+ return 'https://item.rakuten.co.jp/'+shopCode()+'/'+encodeURIComponent(id)+'/';
+}
+function returnLink(link,id){
+ const u=new URL(url(link.replace(/&amp;/g,'&'),'クーポンURL'));
+ if(u.host!=='coupon.rakuten.co.jp'||u.pathname!=='/getCoupon'||!u.searchParams.get('getkey'))throw Error('元の商品に戻す場合は https://coupon.rakuten.co.jp/getCoupon?getkey=… の獲得URLを指定してください。');
+ u.searchParams.delete('rd');if(!u.searchParams.has('rt'))u.searchParams.set('rt','');u.hash='';
+ return u.href+'&rd='+productLink(id);
+}
 function prefixes(){
- const f=src=>banner(src,$('link').value,$('alt').value);
+ const use=$('autoReturn').checked,raw=$('link').value,alt=$('alt').value;
+ const make=src=>{const code=id=>banner(src,use?returnLink(raw,id):raw,alt);return use?code:code('')};
  const p=new Map();
- if($('sp').checked)p.set(sp,f($('img').value));
- if($('pc').checked)p.set(pc,f($('pcImg').value.trim()||$('img').value));
- return p;
+ if($('sp').checked)p.set(sp,make($('img').value));
+ if($('pc').checked)p.set(pc,make($('pcImg').value.trim()||$('img').value));
+ if(!p.size)throw Error('対象の説明文を選択してください。');
+ return p
 }
-$('snippet').onclick=()=>{try{
- $('error').textContent='';const p=prefixes();if(!p.size)throw Error('対象の説明文を選んでください。');
- $('snipOut').value=p.size===2&&p.get(sp)===p.get(pc)?p.get(sp):[...p].map(([k,v])=>p.size>1?k+'\n'+v:v).join('\n\n');
-}catch(e){$('error').textContent=e.message}};
-function el(tag,txt,cl){const e=document.createElement(tag);if(txt)e.textContent=txt;if(cl)e.className=cl;return e}
-$('run').onclick=()=>{invalidate();try{
- if(!bytes)throw Error('商品CSVを読み込んでください。');
- const ids=new Set($('ids').value.split(/[\s,、]+/).map(x=>x.trim()).filter(Boolean));
- const remove=$('action').value==='remove';
- if($('all').checked&&ids.size)throw Error('商品管理番号の指定と全商品の指定は同時に使えません。');
- result=convert(bytes,{ids,all:$('all').checked,prefixes:prefixes(),enc:$('enc').value,remove,allowBlank:$('blank').checked});
- const s=result.stats;
- $('stats').textContent='変更：'+s.items+'商品・'+s.cells+'欄　／　文字コード：'+(result.name==='utf-8'?'UTF-8':'Shift_JIS');
- $('extra').textContent=['SKU行は変更なし：'+s.sku+'行',s.already&&'同じバナーが先頭にある：'+s.already+'欄',s.noMatch&&'先頭の完全一致なし：'+s.noMatch+'欄',s.blank&&'空欄：'+s.blank+'欄',s.ambiguous&&'商品管理番号が重複（未変更）：'+s.ambiguous+'行',s.skip&&'商品管理番号または対象欄なし：'+s.skip+'件',!result.skuHeader&&'SKU管理番号列なし',result.missing.length&&'対象の商品行が見つからない：'+result.missing.slice(0,10).join('、')+(result.missing.length>10?' ほか':'')].filter(Boolean).join(' ／ ');
- $('audit').replaceChildren();
- if(!s.cells)$('audit').append(el('p','変更はありません。入力条件とCSVをご確認ください。','notice'));
- for(const a of result.audit){
-  const d=el('details'), grid=el('div','','diff');
-  d.append(el('summary',a.id+'｜'+a.k+'（レコード '+a.row+'）'));
-  for(const [t,v] of [['変更前',a.before],['変更後',a.after]]){let box=el('div');box.append(el('strong',t),el('pre',v||'（空欄）'));grid.append(box)}
-  d.append(grid);$('audit').append(d);
+function referenceId(){return $('all').checked?inventory.find(a=>a.n===1)?.id:[...ids()][0]}
+function actionHint(){
+ const rem=$('action').value==='remove';$('blank').disabled=rem;
+ $('helpAction').textContent=rem?'解除には最新CSVと、追加時と同じ画像・リンク・代替テキスト・戻り先設定を使います。先頭のHTMLが完全一致した場合だけ解除します。':'選択した説明文の先頭に追加します。同じバナーがすでに先頭にある場合はスキップします。';
+ $('returnPanel').hidden=!$('autoReturn').checked;
+ $('linkPreview').textContent='';
+ if($('autoReturn').checked){try{$('linkPreview').textContent='戻り先の例　'+productLink(referenceId()||'item-001')}catch{}}
+}
+function updateCount(){
+ const pick=ids(),all=$('all').checked;
+ const n=inventory.filter(x=>x.n===1&&(all||pick.has(x.id))).length;
+ $('selectionCount').textContent=(bytes?n:all?0:pick.size).toLocaleString()+'商品を選択';
+ $('ids').disabled=all;$('idLabel').hidden=all;
+ $('eligibility').textContent=bytes?['SKU行 '+skuRows+'行は対象外',dupes?'重複した商品管理番号 '+dupes+'件は対象外':'',!all&&pick.size>n?'未一致・重複 '+(pick.size-n)+'件':''].filter(Boolean).join(' ／ '):'CSVの読み込み後に、一覧からも選べます。';
+ actionHint()
+}
+function listItems(){
+ updateCount();const wrap=$('itemList');wrap.replaceChildren();
+ const q=$('findItem').value.trim().toLowerCase(),picked=ids(),all=$('all').checked;
+ const rows=inventory.filter(a=>!q||a.search.includes(q));const pages=Math.max(1,Math.ceil(rows.length/20));
+ page=Math.min(Math.max(0,page),pages-1);$('prior').disabled=!page;$('next').disabled=page>=pages-1;
+ $('itemPage').textContent=rows.length? (page*20+1)+'–'+Math.min(page*20+20,rows.length)+' / '+rows.length.toLocaleString()+'件':'0件';
+ $('nTotal').textContent=inventory.length.toLocaleString()+'件';
+ if(!rows.length)wrap.append(el('p',inventory.length?'一致する商品がありません。':'CSVを読み込むか、サンプルをお試しください。','empty'));
+ for(const a of rows.slice(page*20,page*20+20)){
+  const l=el('label'),i=el('input');i.type='checkbox';i.disabled=all||a.n>1;i.checked=a.n===1&&(all||picked.has(a.id));i.setAttribute('aria-label',a.id);
+  i.onchange=()=>{const set=ids();if(i.checked)set.add(a.id);else set.delete(a.id);$('ids').value=[...set].join('\n');invalidate();updateCount()};
+  l.append(i,el('b',a.id),el('span',a.n>1?'重複・対象外':a.title||'商品名なし'));wrap.append(l)
  }
- if(result.audit.length<s.cells)$('audit').append(el('p','差分の表示は先頭24欄までです。','small'));
- $('out').hidden=false;$('save').disabled=!s.cells;
+}
+function inventoryFromFile(){
+ inventory=[];skuRows=dupes=page=0;$('loadError').textContent='';$('findItem').value='';
+ if(bytes)try{
+  const {rows,d,name}=setup(bytes,$('enc').value),v=f=>d.decode(value(bytes,f)).trim(),header=rows[0].map(f=>norm(v(f)));
+  const idCol=header.findIndex(a=>['商品管理番号(商品URL)','商品管理番号'].includes(a)),skuCol=header.findIndex(a=>['SKU管理番号','SKU管理番号(SKU)'].includes(a)),ti=header.indexOf('商品名');
+  if(idCol<0)throw Error('商品管理番号（商品URL）の列がありません。RMSの商品CSVを確認してください。');
+  const items=new Map();
+  for(let j=1;j<rows.length;j++){
+   const row=rows[j];if(skuCol>=0&&v(row[skuCol])){skuRows++;continue}
+   const id=v(row[idCol]);if(!id)continue;
+   if(items.has(id)){items.get(id).n++;continue}
+   const title=ti<0?'':v(row[ti]).slice(0,120);
+   items.set(id,{id,title,n:1,search:(id+' '+title).toLowerCase()});
+  }
+  inventory=[...items.values()];dupes=inventory.filter(x=>x.n>1).length;
+  $('fileInfo').textContent=filename+'　/　'+(bytes.length/1024).toFixed(1)+'KB　/　'+(name==='utf-8'?'UTF-8':'Shift_JIS');
+  if(!inventory.length)$('loadError').textContent='商品行が見つかりません。SKU行だけのファイルは変更できません。';
+ }catch(e){$('loadError').textContent=e.message}
+ listItems()
+}
+function setFile(name,data,isDemo){
+ filename=name;bytes=data;sample=isDemo;invalidate();$('sampleNotice').hidden=!isDemo;$('back').disabled=false;
+ $('fileInfo').textContent=name;inventoryFromFile()
+}
+async function openCSV(f){
+ if(!f)return;const ticket=++seq;invalidate();bytes=null;$('back').disabled=true;
+ if(bytes||sample)$('ids').value='';
+ if(sample){for(const n of ['img','link','alt','pcImg','shop'])$(n).value='';$('autoReturn').checked=$('blank').checked=false;$('action').value='add'}
+ sample=false;$('sampleNotice').hidden=true;$('fileInfo').textContent='読み込み中…';$('all').checked=false;inventoryFromFile();
+ try{
+  if(f.size>30*1024*1024)throw Error('CSVは30MB以内にしてください。');
+  const data=await f.arrayBuffer();if(seq===ticket)setFile(f.name,new Uint8Array(data),false);
+ }catch(e){if(seq===ticket){$('loadError').textContent=e.message;$('fileInfo').textContent='CSVを選び直してください。'}}
+}
+$('file').onchange=()=>openCSV($('file').files[0]);bindDrop('file',openCSV);
+$('demo').onclick=()=>{
+ if(!sample&&(bytes||['img','link','pcImg','ids','shop','alt'].some(x=>$(x).value))&&!confirm('現在の入力をサンプルに切り替えますか？'))return;
+ ++seq;$('file').value='';
+ const f='商品管理番号（商品URL）,商品名,PC用販売説明文,スマートフォン用商品説明文,SKU管理番号\r\nrug-001,洗えるコットンラグ,"<p>やわらかい肌ざわりのラグ</p>","<p>ラグの説明文</p>",\r\nrug-001,,,,rug-001-beige\r\nrug-002,円形ラグ,<p>丸型ラグ</p>,<p>丸型ラグ</p>,\r\nmat-003,玄関マット,<p>玄関マット</p>,,\r\n';
+ $('img').value='https://example.com/sale.jpg';$('link').value='https://coupon.rakuten.co.jp/getCoupon?getkey=DEMO&rt=';$('alt').value='セールのお知らせ';
+ $('ids').value='rug-001';$('pcImg').value='';$('all').checked=$('blank').checked=$('autoReturn').checked=false;$('shop').value='sample-shop';$('sp').checked=$('pc').checked=true;$('action').value='add';$('enc').value='auto';
+ setFile('架空サンプル.csv',encode(f),true)
+};
+for(const id of ['enc','img','link','alt','pcImg','sp','pc','ids','all','blank','action','autoReturn','shop'])$(id).addEventListener('input',()=>{
+ invalidate();if(id==='enc')inventoryFromFile();else if(id==='all'||id==='ids')listItems();else actionHint();
+});
+$('prior').onclick=()=>{page--;listItems()};$('next').onclick=()=>{page++;listItems()};
+$('findItem').oninput=()=>{page=0;listItems()};
+$('unpick').onclick=()=>{$('all').checked=false;$('ids').value='';invalidate();listItems()};
+$('snippet').onclick=()=>{try{
+ $('snipErr').textContent='';const p=prefixes(),id=referenceId();
+ if($('autoReturn').checked&&!id)throw Error('戻り先を表示する商品を選択してください。');
+ const a=[...p].map(([k,v])=>[k,typeof v==='function'?v(id):v]);
+ $('snipOut').value=a.length===1||a[0][1]===a[1][1]?a[0][1]:a.map(([k,v])=>k+'\n'+v).join('\n\n')
+}catch(e){$('snipErr').textContent=e.message}};
+function renderReview(){
+ const host=$('audit');host.replaceChildren();if(!result.stats.cells){host.append(el('p','変更はありません。対象商品と入力条件を確認してください。','notice'));return}
+ const bar=el('div','','bar reviewBar'),nav=el('div','','btnrow'),prev=el('button','前へ'),next=el('button','次へ'),pos=el('b'),label=el('strong'),two=el('div','','diff'),footer=el('p','','fine');
+ const code=el('input'),fetchPics=el('input');code.type=fetchPics.type='checkbox';
+ const opts=el('div','','options'),cl=el('label'),il=el('label');cl.append(code,'HTMLで表示');il.append(fetchPics,'楽天の画像を読み込む');opts.append(cl,il);
+ nav.append(prev,pos,next);bar.append(label,nav);host.append(bar,opts,two,footer);
+ const show=()=>{
+  const a=result.audit[choiceIndex],count=result.audit.length;const {before,after,cut}=a.read();
+  label.textContent=a.id+'　/　'+a.k;pos.textContent=(choiceIndex+1)+' / '+count;
+  prev.disabled=!choiceIndex;next.disabled=choiceIndex===count-1;two.replaceChildren();
+  for(const [name,source] of [['変更前',before],['変更後',after]]){
+   const box=el('section'),content=el(code.checked?'pre':'div','','rendered');box.append(el('h3',name),content);
+   if(!source)content.textContent='（空欄）';else if(code.checked)content.textContent=source;else safeDisplay(content,source,fetchPics.checked);
+   two.append(box)
+  }
+  const target=$('autoReturn').checked?'クーポン取得後の戻り先　'+productLink(a.id)+'　':'';
+  footer.textContent=target+(cut?'表示は先頭12,000文字まで。':'')+'表示は目安です。楽天画像を許可した場合のみ画像配信先に接続します。'
+ };
+ prev.onclick=()=>{choiceIndex--;show()};next.onclick=()=>{choiceIndex++;show()};code.onchange=fetchPics.onchange=show;show()
+}
+$('run').onclick=()=>{
+ invalidate();try{
+  if(!bytes)throw Error('商品CSVを読み込んでください。');
+  const all=$('all').checked,remove=$('action').value==='remove';
+  if($('autoReturn').checked){shopCode();returnLink($('link').value,'check')}
+  result=convert(bytes,{ids:all?new Set():ids(),all,prefixes:prefixes(),enc:$('enc').value,remove,allowBlank:$('blank').checked});
+  const s=result.stats;
+  $('stats').textContent=(remove?'解除':'追加')+'　'+s.items.toLocaleString()+'商品・'+s.cells.toLocaleString()+'欄 ／ '+(result.name==='utf-8'?'UTF-8':'Shift_JIS');
+  $('extra').textContent=['SKU行は変更なし '+s.sku+'行',s.already&&'挿入済み '+s.already+'欄',s.noMatch&&'先頭の完全一致なし '+s.noMatch+'欄',s.blank&&'空欄 '+s.blank+'欄',s.ambiguous&&'管理番号の重複でスキップ '+s.ambiguous+'行',s.skip&&'番号または対象欄なし '+s.skip+'件',!result.skuHeader&&'SKU管理番号列なし',result.missing.length&&'番号が見つかりません '+result.missing.slice(0,10).join('、')+(result.missing.length>10?' ほか':'')].filter(Boolean).join(' ／ ');
+  choiceIndex=0;renderReview();$('out').hidden=false;$('save').disabled=!s.cells;
+  $('out').scrollIntoView({block:'nearest'})
  }catch(e){$('error').textContent=e.message}
 };
 function download(data,name){
  const uri=URL.createObjectURL(new Blob([data],{type:'application/octet-stream'})),a=el('a');a.href=uri;a.download=name;
- document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(uri),1500);
+ document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(uri),2500)
 }
-$('save').onclick=()=>{if(result&&result.stats.cells)download(result.out,(sample?'架空サンプル':'normal-item')+($('action').value==='add'?'_バナー追加':'_バナー解除')+'.csv')};
+$('save').onclick=()=>{if(result&&result.stats.cells){
+ download(result.out,(sample?'架空サンプル':'normal-item')+($('action').value==='add'?'_バナー追加':'_バナー解除')+'.csv');finished(sample?'サンプルCSVを書き出しました。':'CSVを書き出しました。RMSで表示をご確認ください。')
+}};
 $('back').onclick=()=>{if(bytes)download(bytes,'バックアップ_'+filename)};
+listItems();
+
+
 </script></body></html>
