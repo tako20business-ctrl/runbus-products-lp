@@ -82,3 +82,5 @@ main{display:block}a.line-link,.address,.alternate a,.fallback a,.law dd a{color
 .welcome .follow>p,.welcome h1,.closing h2,.chapter h2,.sequence h3{text-wrap:balance}
 .sim input:focus-visible{outline-offset:2px}
 @media(max-width:790px){.partners .follow>p{max-width:22em}.legalhead h1{font-size:min(6.8vw,2.05rem)}}
+
+@media(min-width:1011px) and (max-width:1240px){.topline nav{gap:11px}.topline nav a{font-size:.78rem}.topline{gap:15px}}
