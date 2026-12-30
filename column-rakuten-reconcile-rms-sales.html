@@ -1,9 +1,9 @@
 <!doctype html><html lang="ja"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>RMSの売上と社内の入金が合わないとき、最初にそろえる5項目｜Runbus EC運営代行</title><meta name="description" content="RMSと社内の売上・入金を同じ数字にしようとする前に、計上基準、集計期間、決済精算を分けて照合します。">
+<title>楽天の入金が売上と合わない理由。入金サイクルと、差額を見つける5つの手順【2026年12月】｜Runbus EC運営代行</title><meta name="description" content="楽天市場の入金が売上と合わない理由を店舗向けに図解。10日・25日締めの入金日、発送完了報告で決まるしくみ、月末に引かれる費用、差額を注文番号で見つける手順、お金が足りなくなる月の見つけ方を説明します。">
 <meta name="theme-color" content="#ffffff"><link rel="canonical" href="https://runbus-products.com/column-rakuten-reconcile-rms-sales.html"><link rel="icon" type="image/webp" href="memo.webp">
-<meta property="og:title" content="RMSの売上と社内の入金が合わないとき、最初にそろえる5項目｜Runbus EC運営代行"><meta property="og:description" content="RMSと社内の売上・入金を同じ数字にしようとする前に、計上基準、集計期間、決済精算を分けて照合します。"><meta property="og:type" content="article"><meta property="og:url" content="https://runbus-products.com/column-rakuten-reconcile-rms-sales.html">
-<link rel="stylesheet" href="runbus.css"><link rel="stylesheet" href="notes.css"><script src="common.js" defer></script></head>
+<meta property="og:title" content="楽天の入金が売上と合わない理由。入金サイクルと、差額を見つける5つの手順【2026年12月】｜Runbus EC運営代行"><meta property="og:description" content="楽天市場の入金が売上と合わない理由を店舗向けに図解。10日・25日締めの入金日、発送完了報告で決まるしくみ、月末に引かれる費用、差額を注文番号で見つける手順、お金が足りなくなる月の見つけ方を説明します。"><meta property="og:type" content="article"><meta property="og:url" content="https://runbus-products.com/column-rakuten-reconcile-rms-sales.html">
+<meta property="og:image" content="https://runbus-products.com/column-payment-cycle/og.jpg"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "楽天の入金が売上と合わない理由。入金サイクルと、差額を見つける5つの手順【2026年12月】", "description": "楽天市場の入金が売上と合わない理由を店舗向けに図解。10日・25日締めの入金日、発送完了報告で決まるしくみ、月末に引かれる費用、差額を注文番号で見つける手順、お金が足りなくなる月の見つけ方を説明します。", "image": "https://runbus-products.com/column-payment-cycle/og.jpg", "dateModified": "2026-12-31", "author": {"@type": "Organization", "name": "Runbus Products", "url": "https://runbus-products.com/"}, "publisher": {"@type": "Organization", "name": "Runbus Products"}, "mainEntityOfPage": "https://runbus-products.com/column-rakuten-reconcile-rms-sales.html"}</script><link rel="stylesheet" href="runbus.css"><link rel="stylesheet" href="notes.css"><style>.story img.fig{display:block;width:100%;max-width:680px;height:auto;margin:2em auto;border:1px solid #dde8e3;border-radius:12px}.story hr{border:0;border-top:1px solid #dde8e3;margin:3em 0}.story .tw{margin:1.8em 0}.story table{width:100%;border-collapse:collapse;font-size:.95em;line-height:1.7}.story th{background:#f0f6f3;text-align:left}.story th,.story td{border:1px solid #c4d8d0;padding:12px 14px;vertical-align:top}.story td:first-child{font-weight:700}.story blockquote{margin:1.6em 0;padding:20px 24px;background:#f0f6f3;border-radius:12px}@media(max-width:620px){.story thead{display:none}.story tr{display:block;border:1px solid #c4d8d0;border-radius:10px;margin-bottom:12px;overflow:hidden}.story td{display:block;border:0;padding:8px 14px}.story td:first-child{background:#f0f6f3}.story td+td::before{content:attr(data-l);display:block;font-size:.82em;color:#5c6f67}}</style><script src="common.js" defer></script></head>
 <body id="top" class="reading">
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
 <symbol id="mark" viewBox="0 0 54 48"><path fill="currentColor" d="M.5 43 17 5h9.5L10 43zm16-6 5.7-13.2h6.1c12.3 0 16.8-14.8 2.6-14.8H27l1.8-4h5c22-1 20.1 19.3-.6 21.4l12.5 13.3c2.2 2.2 5.4 3.6 8.3 4.4C42 46 36 44.4 30.6 38.4l-9.1-10.1z"/><circle cx="50" cy="8" r="3.65" fill="#ed8933"/></symbol>
@@ -22,11 +22,77 @@
 <a class="btn compact" href="contact.html"><svg aria-hidden="true"><use href="#mail"/></svg>無料で相談する</a>
 <button class="hamb" aria-controls="panel" aria-expanded="false" aria-label="メニューを開く"><span></span><span></span></button>
 </div></header>
-<div class="meter" aria-hidden="true"></div><main id="main"><section class="is-hero"><div class="shell"><div class="crumb"><a href="index.html">ホーム</a> <span aria-hidden="true">›</span> <a href="columns.html">EC運営ノート</a> <span aria-hidden="true">›</span> <a href="columns.html#analysis">店舗分析</a></div><p class="eyebrow">楽天市場｜店舗分析</p><h1>RMSの売上と社内の入金が合わないとき、最初にそろえる5項目</h1><p class="lead">RMSと社内の売上・入金を同じ数字にしようとする前に、計上基準、集計期間、決済精算を分けて照合します。</p><div class="article-byline"><img src="memo.webp" width="44" height="44" alt=""><b>Runbus Products</b><span>読了目安　約2分</span></div></div></section><div class="shell"><article class="story" id="article-body"><details class="note-toc" open><summary>この記事の目次</summary><ol><li><a href="#同じ売上でも日付が違う">同じ「売上」でも日付が違う</a></li><li><a href="#照合表は総額で合わせず注文単位を入口にする">照合表は総額で合わせず、注文単位を入口にする</a></li><li><a href="#架空の試算差額の大きさより説明できるか">架空の試算：差額の大きさより、説明できるか</a></li></ol></details><h3 id="同じ売上でも日付が違う">同じ「売上」でも日付が違う</h3>
-<p>店舗の運営で先に知りたいのは「いつ注文が入ったか」です。一方、経理では出荷や売上確定、入金といった別の日付で確認することがあります。たとえば月末に入った注文が翌月出荷・翌月精算なら、その注文がダッシュボードにあって当月の入金にないこと自体は不自然ではありません。日付で切り直す前に、管理する目的を決めます。RMS内にも売上などを分析する機能がありますが、<a href="https://www.rakuten.co.jp/ec/environment/service/analysis/">楽天のR-Karte公式案内</a>にある運営指標は入金額そのものではありません。</p>
-<h3 id="照合表は総額で合わせず注文単位を入口にする">照合表は総額で合わせず、注文単位を入口にする</h3>
-<p>揃えるのは、①注文日・出荷日・確定日・精算日のどれか、②対象の注文状態、③税込・税抜、④送料や店舗負担値引きの扱い、⑤返金・手数料・過去分調整の扱い。まず金額が大きく動いた日から数件を選び、注文番号と各日付を横に並べます。明細側に注文と対応づけられない調整がある場合は、無理に商品へ按分せず、精算の調整行として別段に置きます。</p>
-<h3 id="架空の試算差額の大きさより説明できるか">架空の試算：差額の大きさより、説明できるか</h3>
-<p>注文基準100万円、当月入金86万円とします。翌月精算の売上12万円と、当月差し引かれた手数料等2万円で差が説明できるなら、差額14万円を「売上の未回収」とは言えません。実際の精算は店ごとの明細で確認し、会計上の扱いは経理担当と揃えます。週次は「注文基準で何が動いたか」、月次は「精算とどこでつながるか」を分ければ、店長と経理の数字を同じ表に残せます。月初に前月分を締めた後で新しい返金が分かった場合も、元の管理値を黙って書き換えず、いつ・何を反映したか一行で残します。そうすれば同じ月を翌週に開き直しても差の説明ができます。</p>
-<p>見落としやすいのは、複数の商品や配送が一つの注文に入る場合です。注文の売上と明細ごとの金額を同じ表で合計すると二重計上になるため、元の表が注文単位か商品単位かを見出しに書きます。定期的に差が出るなら、月末前に小さな照合を一度回し、例外を担当者間で先に共有します。</p>
-</article><div class="story"><section class="ask"><img width="76" height="76" src="memo.webp" alt="" loading="lazy"><h2>楽天市場の運営を相談したい方へ</h2><p>広告・販促・商品ページなど、いま困っていることをお聞かせください。</p><a class="btn" href="contact.html">楽天市場の運営を相談する</a></section></div><section class="block"><h2>あわせて読みたい</h2><ul class="grid note-grid"><li><a class="card" data-cat="analysis" href="column-rakuten-isolate-weekly-sales-drop.html"><span class="note-number">店舗分析</span><b>楽天の売上が落ちた原因の調べ方。アクセス・転換率・客単価を「金額」に直す手順【2026年12月】</b><span>楽天の売上が下がった時に、原因を30分で絞る手順を図解。アクセス・転換率・客単価を金額に直し、商品、流入元、変更した日の順に調べる方法と、直し方を説明します。</span></a></li><li><a class="card" data-cat="analysis" href="column-rakuten-conversion-product-mix.html"><span class="note-number">店舗分析</span><b>転換率が上がったのに安心できない理由：商品構成が変わるときの見方</b><span>店舗全体の転換率が上がったときに、各商品の改善と、来店先の構成比が変わった影響を切り分けます。</span></a></li><li><a class="card" data-cat="analysis" href="column-rakuten-year-over-year-calendar-adjustment.html"><span class="note-number">店舗分析</span><b>前年比が悪く見える月の報告方法：暦月と条件をそろえた比較を分ける</b><span>月次の前年比をそのまま示しつつ、曜日配列、期間の長さ、営業条件がそろう別表で原因を補足します。</span></a></li></ul></section></div><div class="backlinks"><a class="line-link" href="columns.html">← EC運営ノート一覧</a><a class="line-link" href="index.html#free-tools">無料ツールを見る →</a></div><a class="upward" aria-label="ページの先頭へ" href="#top" hidden>↑</a></main><footer class="shell"><a href="index.html" class="logo"><svg aria-hidden="true"><use href="#mark"/></svg><b>Runbus</b><span>EC運営代行</span></a><div><a href="index.html#free-tools">無料ツール</a><a href="index.html#works">EC発信</a><a href="columns.html">EC運営ノート</a><a href="contact.html">お問い合わせ</a><a href="partner.html">EC紹介パートナー募集</a><a href="legal.html">事業者情報・特定商取引法に基づく表記</a></div><small>© Runbus Products</small></footer></body></html>
+<div class="meter" aria-hidden="true"></div><main id="main"><section class="is-hero"><div class="shell"><div class="crumb"><a href="index.html">ホーム</a> <span aria-hidden="true">›</span> <a href="columns.html">EC運営ノート</a> <span aria-hidden="true">›</span> <a href="columns.html#analysis">店舗分析</a></div><p class="eyebrow">楽天市場｜店舗分析</p><h1>楽天の入金が売上と合わない理由。入金サイクルと、差額を見つける5つの手順【2026年12月】</h1><p class="lead">楽天市場の入金が売上と合わない理由を店舗向けに図解。10日・25日締めの入金日、発送完了報告で決まるしくみ、月末に引かれる費用、差額を注文番号で見つける手順、お金が足りなくなる月の見つけ方を説明します。</p><div class="article-byline"><img src="memo.webp" width="44" height="44" alt=""><b>Runbus Products</b><span>読了目安　約9分</span></div></div></section><div class="shell"><article class="story" id="article-body"><details class="note-toc" open><summary>この記事の目次</summary><ol><li><a href="#入金は発送の報告から始まる">入金は、「発送の報告」から始まる</a></li><li><a href="#12月の100万円は3回に分かれる">12月の100万円は、3回に分かれる</a></li><li><a href="#月末の入金からは費用が引かれる">月末の入金からは、費用が引かれる</a></li><li><a href="#差額を見つける5つの手順">差額を見つける、5つの手順</a></li><li><a href="#1通帳と支払いの通知を並べる">1. 通帳と、支払いの通知を並べる</a></li><li><a href="#2対象の期間をそろえる">2. 対象の期間をそろえる</a></li><li><a href="#3発送の報告もれを探す">3. 発送の報告もれを探す</a></li><li><a href="#4引かれた費用を見る">4. 引かれた費用を見る</a></li><li><a href="#5残った差を注文番号で見る">5. 残った差を、注文番号で見る</a></li><li><a href="#ポイントとクーポンは反対に動く">ポイントとクーポンは、反対に動く</a></li><li><a href="#週は注文月は入金で見る">週は「注文」、月は「入金」で見る</a></li><li><a href="#お金が足りなくなる月を先に見つける">お金が足りなくなる月を、先に見つける</a></li><li><a href="#よくある質問">よくある質問</a></li><li><a href="#今日やる3つのこと">今日やる3つのこと</a></li></ol></details><img class="fig" src="column-payment-cycle/00.webp" width="1280" height="670" alt="楽天の入金が売上と合わない理由を伝える見出し画像">
+<p>先月の売上は100万円。なのに、通帳に入ったのは18万円。どこかで間違えているのでは、と不安になりませんか？</p>
+<img class="fig" src="column-payment-cycle/01.webp" width="1080" height="701" alt="入金が少ないと驚く店長と、発送した日を聞く担当者" loading="lazy">
+<p>多くの場合、お金がなくなったわけではありません。<strong>数えている日が違う</strong>だけです。</p>
+<img class="fig" src="column-payment-cycle/02.webp" width="1080" height="981" alt="楽天の入金が合わない時の4つの結論" loading="lazy">
+<p>※2026年12月31日に、楽天の規約をもとにした解説で確認した内容です。実際の日付と金額は、RMSの支払いの明細で確かめてください。会計や税金の処理は、税理士に相談してください。</p>
+<h2 id="入金は発送の報告から始まる">入金は、「発送の報告」から始まる</h2>
+<p>RMSの画面で見る売上は、注文が入った日で数えます。でも、入金の対象になるのは、<strong>発送完了を報告して、決済が確定した注文</strong>です。</p>
+<p>注文が12月28日でも、発送の報告が1月5日なら、12月の入金には入りません。</p>
+<img class="fig" src="column-payment-cycle/03.webp" width="1080" height="1142" alt="楽天市場の締め日と入金日" loading="lazy">
+<p>入金は月に2回です。</p>
+<ul><li>前の月の26日から10日までに確定した分 → その月の末</li><li>11日から25日までに確定した分 → 次の月の15日</li></ul>
+<p>報告してから確定するまでに、次の営業日までかかることがあります。<strong>10日と25日ぎりぎりに報告すると、次の回に回る</strong>かもしれません。前の日までに済ませておくと安心です。</p>
+<h2 id="12月の100万円は3回に分かれる">12月の100万円は、3回に分かれる</h2>
+<img class="fig" src="column-payment-cycle/04.webp" width="1080" height="862" alt="12月の売上100万円が3回に分かれて入金される例" loading="lazy">
+<p>12月に100万円売れた店の例です（架空）。10日までに確定した分は12月末、25日までの分は1月15日、残りは1月末に入ります。</p>
+<p>12月に見えるのは、そのうちの1つだけです。</p>
+<h2 id="月末の入金からは費用が引かれる">月末の入金からは、費用が引かれる</h2>
+<img class="fig" src="column-payment-cycle/05.webp" width="1080" height="950" alt="12月末の入金が18万円になる計算" loading="lazy">
+<p>12月末に入るはずの30万円から、前の費用12万円が引かれて、通帳には18万円。これが、最初の「18万円」の正体です。</p>
+<p>引かれるのは、今月の費用とは限りません。<strong>だいたい2か月ほど前の分</strong>が多く、費用の種類で時期が違います。</p>
+<div class="tw"><table><thead><tr><th scope="col">費用</th><th scope="col">いつの分が、いつ引かれるか</th></tr></thead><tbody><tr><td data-l="費用">決済の利用料</td><td data-l="いつの分が、いつ引かれるか">確定した月の、翌々月の末</td></tr><tr><td data-l="費用">売上にかかる利用料</td><td data-l="いつの分が、いつ引かれるか">買われた月の分が、翌々月の末までに</td></tr><tr><td data-l="費用">RPP広告</td><td data-l="いつの分が、いつ引かれるか">出した月の、さらに後の月</td></tr><tr><td data-l="費用">TDA広告</td><td data-l="いつの分が、いつ引かれるか">出した月の分が、翌月に請求</td></tr><tr><td data-l="費用">月額出店料</td><td data-l="いつの分が、いつ引かれるか">プランで違う。まとめて引かれる月がある</td></tr></tbody></table></div>
+<p>（解説をもとにまとめたものです。費用ごとの正しい時期は、請求の明細で確かめてください）</p>
+<p>注意したいのは、<strong>セールの2か月後</strong>です。売上はふつうの月に戻ったのに、セールの時の広告費やポイントの費用が、後から引かれます。スーパーSALEで広告を増やした店は、先に計算しておいてください。</p>
+<p>2027年2月からは、月額出店料も上がります。くわしくは、<a href="column-rakuten-monthly-target-to-orders.html">月商目標の立て方</a>を見てください。</p>
+<h2 id="差額を見つける5つの手順">差額を見つける、5つの手順</h2>
+<img class="fig" src="column-payment-cycle/06.webp" width="1080" height="1258" alt="楽天の入金の差額を見つける5つの手順" loading="lazy">
+<h2 id="1通帳と支払いの通知を並べる">1. 通帳と、支払いの通知を並べる</h2>
+<p>まず、楽天が「この金額を振り込みます」と知らせた額と、通帳が同じか見ます。同じなら、振り込みは正しく行われています。会社で2つの店を持っている時は、もう1つの店の費用が一緒に引かれていないかも見ます。</p>
+<h2 id="2対象の期間をそろえる">2. 対象の期間をそろえる</h2>
+<p>「12月の売上」ではなく、「11月26日から12月10日に確定した注文」を集めます。</p>
+<h2 id="3発送の報告もれを探す">3. 発送の報告もれを探す</h2>
+<p>商品は送ったのに、RMSで報告していない注文はありませんか？ 報告しない限り、入金されません。<strong>一番もったいない差額</strong>です。</p>
+<h2 id="4引かれた費用を見る">4. 引かれた費用を見る</h2>
+<p>請求の明細で、何が、いつの分かを見ます。分からない費用は、名前と金額を書いて、楽天に聞きます。</p>
+<h2 id="5残った差を注文番号で見る">5. 残った差を、注文番号で見る</h2>
+<p>合計を見つめても、差は見つかりません。金額の大きい注文を10件選んで、並べます。</p>
+<div class="tw"><table><thead><tr><th scope="col">注文番号</th><th scope="col">注文日</th><th scope="col">報告した日</th><th scope="col">注文の金額</th><th scope="col">入金の対象</th></tr></thead><tbody><tr><td data-l="注文番号">A001</td><td data-l="注文日">12/8</td><td data-l="報告した日">12/9</td><td data-l="注文の金額">5,000円</td><td data-l="入金の対象">12月末</td></tr><tr><td data-l="注文番号">A002</td><td data-l="注文日">12/9</td><td data-l="報告した日">12/11</td><td data-l="注文の金額">8,000円</td><td data-l="入金の対象">1月15日</td></tr><tr><td data-l="注文番号">A003</td><td data-l="注文日">12/20</td><td data-l="報告した日">（まだ）</td><td data-l="注文の金額">12,000円</td><td data-l="入金の対象">対象外</td></tr></tbody></table></div>
+<p>（架空の例です）</p>
+<p>A003のように、「まだ」が見つかったら、すぐに理由を調べます。</p>
+<h2 id="ポイントとクーポンは反対に動く">ポイントとクーポンは、反対に動く</h2>
+<img class="fig" src="column-payment-cycle/07.webp" width="1080" height="783" alt="入金がずれる4つの原因" loading="lazy">
+<p>お客様がポイントを使って払っても、その分は店に入ります。減ったように見えても、心配はいりません。</p>
+<p>店が出したクーポンの値引きは、店の負担です。その分、入金が減ります。お客様に付けたポイントの費用は、後から請求されます。</p>
+<p>返金した注文も、時期がずれます。入金の後に取り消しがあると、次の入金から引かれることがあります。返金をした日と注文番号を、メモに残してください。</p>
+<h2 id="週は注文月は入金で見る">週は「注文」、月は「入金」で見る</h2>
+<p>どちらかが正しい、ということではありません。使い分けます。</p>
+<ul><li><strong>毎週</strong>：注文の売上。広告やページの良し悪しを見る</li><li><strong>毎月</strong>：入金と費用。お金が足りるかを見る</li></ul>
+<p>店長は注文、経理は入金を見ていて、話がかみ合わない。そんな時は、表の一番上に「何の日付で数えたか」を書くだけで、かなり減ります。</p>
+<p>後から返金が分かった時は、先月の数字を黙って書きかえないでください。「1月8日、A005の返金3,000円を足した」と、1行残します。</p>
+<h2 id="お金が足りなくなる月を先に見つける">お金が足りなくなる月を、先に見つける</h2>
+<p>次の3か月を、紙に書いてみます。</p>
+<blockquote><p>入る予定 − 引かれる費用 − 仕入れ − 給料と家賃 ＝ 残るお金</p></blockquote>
+<p>マイナスになる月があれば、仕入れの時期をずらす、広告を減らす、という手が、今なら打てます。売上が増えている時ほど、仕入れのお金が先に出ていくので、気をつけてください。</p>
+<h2 id="よくある質問">よくある質問</h2>
+<p><strong>入金日が土日の時は、いつ入りますか？</strong></p>
+<p>解説によって、前の営業日と次の営業日に分かれています。月末と15日で違うという説明もあります。支払いの明細にある日付を見てください。</p>
+<p><strong>振り込みの手数料は、引かれますか？</strong></p>
+<p>規約では、楽天が負担すると説明されています。楽天ペイの実店舗用のサービスとは、入金の決まりが違うので、混ぜないようにしてください。</p>
+<p><strong>表を合計したら、注文の金額より大きくなりました。</strong></p>
+<p>1つの注文に商品が2つある時、注文の金額を2回足しているかもしれません。その表が「注文ごと」か「商品ごと」かを確かめてください。</p>
+<p><strong>会計ソフトにつなげば、確かめなくていいですか？</strong></p>
+<p>手間は減りますが、発送の報告もれは見つけられないことがあります。月に1回は、手順3だけでも見てください。</p>
+<h2 id="今日やる3つのこと">今日やる3つのこと</h2>
+<ol><li>発送したのに、報告していない注文がないか見る</li><li>前回の入金の明細で、引かれた費用を3つ書き出す</li><li>次の3か月の、入るお金と出るお金を書く</li></ol>
+<hr>
+<img class="fig" src="column-payment-cycle/08.webp" width="1080" height="845" alt="楽天の入金と利益を一緒に確かめる初回無料相談の案内" loading="lazy">
+<p><strong>売れているのに、いつもお金が足りない方へ</strong></p>
+<p>ECの店舗運営を支援しています。売上と入金の額、広告費が分かれば、お金がどこで減っているかを一緒に見ます。初回の相談は無料です。</p>
+<p>▶ 公式LINEで「入金」と送ってください：<a href="https://lin.ee/NI6kHGC">https://lin.ee/NI6kHGC</a></p>
+<p><a class="btn" href="contact.html">サイトから無料で相談する</a></p>
+<hr>
+<p><strong>参考にした情報</strong></p>
+<ul><li><a href="https://link-ecconsulting.co.jp/column/rakuten-payment-cycle-guide/">楽天の入金サイクルと規約の説明（LINK）</a></li><li><a href="https://rakurip.com/ec/rakuten-seikyu-nyukin-cycle/">楽天の請求と入金、明細の見方（ラクリプ）</a></li></ul></article><section class="block"><h2>あわせて読みたい</h2><ul class="grid note-grid"><li><a class="card" data-cat="analysis" href="column-rakuten-monthly-target-to-orders.html"><span class="note-number">店舗分析</span><b>楽天の月商目標の立て方。2027年2月の出店料値上げで、必要な注文は何件増える？【2026年12月】</b><span>楽天の月商目標の立て方を、注文数・アクセス・転換率に分けて図解。2027年2月1日からの月額出店料の値上げで、プランごとに必要な注文が何件増えるかも計算します。</span></a></li><li><a class="card" data-cat="store" href="column-rakuten-preorder-fulfillment-guardrails.html"><span class="note-number">在庫・店舗運営</span><b>楽天の予約販売のやり方。受ける数と「届く日」の決め方、遅れた時の準備【2026年12月】</b><span>楽天の予約販売を始める前に決めることを図解。通常販売との違い、受ける数の計算、届く日の決め方、商品ページの書き方の例、入荷が遅れた時の対応まで説明します。</span></a></li><li><a class="card" data-cat="analysis" href="column-rakuten-month-end-forecast-baseline.html"><span class="note-number">店舗分析</span><b>月末着地の予測に、途中までの売上をそのまま引き延ばさない</b><span>月中の実績と残り稼働日の基本見込みを分け、不確かな上振れを別枠で管理する着地予測です。</span></a></li></ul></section></div><div class="backlinks"><a class="line-link" href="columns.html">← EC運営ノート一覧</a><a class="line-link" href="index.html#free-tools">無料ツールを見る →</a></div><a class="upward" aria-label="ページの先頭へ" href="#top" hidden>↑</a></main><footer class="shell"><a href="index.html" class="logo"><svg aria-hidden="true"><use href="#mark"/></svg><b>Runbus</b><span>EC運営代行</span></a><div><a href="index.html#free-tools">無料ツール</a><a href="index.html#works">EC発信</a><a href="columns.html">EC運営ノート</a><a href="contact.html">お問い合わせ</a><a href="partner.html">EC紹介パートナー募集</a><a href="legal.html">事業者情報・特定商取引法に基づく表記</a></div><small>© Runbus Products</small></footer></body></html>
