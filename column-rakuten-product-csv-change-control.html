@@ -1,9 +1,9 @@
 <!doctype html><html lang="ja"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>楽天の商品CSVを一括変更する前に。差分と復元の手順を先に作る｜Runbus EC運営代行</title><meta name="description" content="商品データをまとめて更新しても、対象外のSKUや価格を変えずに済む進め方を紹介します。">
+<title>楽天のCSV商品一括編集が無料に。使い方と、商品説明を消さないための手順【2027年1月から】｜Runbus EC運営代行</title><meta name="description" content="2027年1月から無料になる楽天のCSV商品一括編集機能の使い方を図解。申し込み、normal-item.csvの取り出しから反映までの手順、空欄で商品説明が消える失敗、2商品で試す方法、戻し方まで説明します。">
 <meta name="theme-color" content="#ffffff"><link rel="canonical" href="https://runbus-products.com/column-rakuten-product-csv-change-control.html"><link rel="icon" type="image/webp" href="memo.webp">
-<meta property="og:title" content="楽天の商品CSVを一括変更する前に。差分と復元の手順を先に作る｜Runbus EC運営代行"><meta property="og:description" content="商品データをまとめて更新しても、対象外のSKUや価格を変えずに済む進め方を紹介します。"><meta property="og:type" content="article"><meta property="og:url" content="https://runbus-products.com/column-rakuten-product-csv-change-control.html">
-<link rel="stylesheet" href="runbus.css"><link rel="stylesheet" href="notes.css"><script src="common.js" defer></script></head>
+<meta property="og:title" content="楽天のCSV商品一括編集が無料に。使い方と、商品説明を消さないための手順【2027年1月から】｜Runbus EC運営代行"><meta property="og:description" content="2027年1月から無料になる楽天のCSV商品一括編集機能の使い方を図解。申し込み、normal-item.csvの取り出しから反映までの手順、空欄で商品説明が消える失敗、2商品で試す方法、戻し方まで説明します。"><meta property="og:type" content="article"><meta property="og:url" content="https://runbus-products.com/column-rakuten-product-csv-change-control.html">
+<meta property="og:image" content="https://runbus-products.com/column-csv-edit/og.jpg"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "楽天のCSV商品一括編集が無料に。使い方と、商品説明を消さないための手順【2027年1月から】", "description": "2027年1月から無料になる楽天のCSV商品一括編集機能の使い方を図解。申し込み、normal-item.csvの取り出しから反映までの手順、空欄で商品説明が消える失敗、2商品で試す方法、戻し方まで説明します。", "image": "https://runbus-products.com/column-csv-edit/og.jpg", "dateModified": "2026-12-31", "author": {"@type": "Organization", "name": "Runbus Products", "url": "https://runbus-products.com/"}, "publisher": {"@type": "Organization", "name": "Runbus Products"}, "mainEntityOfPage": "https://runbus-products.com/column-rakuten-product-csv-change-control.html"}</script><link rel="stylesheet" href="runbus.css"><link rel="stylesheet" href="notes.css"><style>.story img.fig{display:block;width:100%;max-width:680px;height:auto;margin:2em auto;border:1px solid #dde8e3;border-radius:12px}.story hr{border:0;border-top:1px solid #dde8e3;margin:3em 0}.story .tw{margin:1.8em 0}.story table{width:100%;border-collapse:collapse;font-size:.95em;line-height:1.7}.story th{background:#f0f6f3;text-align:left}.story th,.story td{border:1px solid #c4d8d0;padding:12px 14px;vertical-align:top}.story td:first-child{font-weight:700}.story blockquote{margin:1.6em 0;padding:20px 24px;background:#f0f6f3;border-radius:12px}@media(max-width:620px){.story thead{display:none}.story tr{display:block;border:1px solid #c4d8d0;border-radius:10px;margin-bottom:12px;overflow:hidden}.story td{display:block;border:0;padding:8px 14px}.story td:first-child{background:#f0f6f3}.story td+td::before{content:attr(data-l);display:block;font-size:.82em;color:#5c6f67}}</style><script src="common.js" defer></script></head>
 <body id="top" class="reading">
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
 <symbol id="mark" viewBox="0 0 54 48"><path fill="currentColor" d="M.5 43 17 5h9.5L10 43zm16-6 5.7-13.2h6.1c12.3 0 16.8-14.8 2.6-14.8H27l1.8-4h5c22-1 20.1 19.3-.6 21.4l12.5 13.3c2.2 2.2 5.4 3.6 8.3 4.4C42 46 36 44.4 30.6 38.4l-9.1-10.1z"/><circle cx="50" cy="8" r="3.65" fill="#ed8933"/></symbol>
@@ -22,43 +22,90 @@
 <a class="btn compact" href="contact.html"><svg aria-hidden="true"><use href="#mail"/></svg>無料で相談する</a>
 <button class="hamb" aria-controls="panel" aria-expanded="false" aria-label="メニューを開く"><span></span><span></span></button>
 </div></header>
-<div class="meter" aria-hidden="true"></div><main id="main"><section class="is-hero"><div class="shell"><div class="crumb"><a href="index.html">ホーム</a> <span aria-hidden="true">›</span> <a href="columns.html">EC運営ノート</a> <span aria-hidden="true">›</span> <a href="columns.html#product">商品ページ・検索</a></div><p class="eyebrow">楽天市場｜商品ページ・検索</p><h1>楽天の商品CSVを一括変更する前に。差分と復元の手順を先に作る</h1><p class="lead">商品データをまとめて更新しても、対象外のSKUや価格を変えずに済む進め方を紹介します。</p><div class="article-byline"><img src="memo.webp" width="44" height="44" alt=""><b>Runbus Products</b><span>読了目安　約3分</span></div></div></section><div class="shell"><article class="story" id="article-body"><details class="note-toc" open><summary>この記事の目次</summary><ol><li><a href="#作業用と復元用を混ぜない">作業用と復元用を混ぜない</a></li><li><a href="#まずは差分を見てskuが複数あるページも混ぜる">まずは差分を見て、SKUが複数あるページも混ぜる</a></li><li><a href="#元に戻すのは今回変えた欄だけ">元に戻すのは「今回変えた欄」だけ</a></li><li><a href="#作業者と確認者で使う実行前のチェック表">作業者と確認者で使う、実行前のチェック表</a></li></ol></details><h3 id="作業用と復元用を混ぜない">作業用と復元用を混ぜない</h3>
-<p>ダウンロードした時点のデータは日付入りで保存し、編集するのはコピーだけにします。「期間限定の案内を加える」なら、対象行、編集する欄、入れる内容、戻す日を最初に書きます。楽天市場にはCSVで商品を一括編集するサービスがありますが、利用条件、ファイル形式、更新範囲はRMSのマニュアルと実際のエクスポート形式を確認してください。<a href="https://www.rakuten.co.jp/ec/plan/cost_detail/">楽天市場公式：店舗運営機能と月額コスト</a></p>
-<h3 id="まずは差分を見てskuが複数あるページも混ぜる">まずは差分を見て、SKUが複数あるページも混ぜる</h3>
-<p>架空の作業例として、80商品に商品説明の告知を追加するとします。用意するのは、①商品とSKUどちらの単位で変えるかを記した対象表、②商品番号と変更した欄を並べた前後比較、③対象外の項目が変わっていないことの確認。先頭ゼロ付きの商品番号や、説明中の改行・引用符が表計算で変わっていないかも確認します。最初のテストは1～2商品。単一SKUの商品だけでなく、複数SKUのページも一つ選び、親の商品情報と選択肢側に意図外の差が出ていないかを確認します。固定の商品数ではなく、対象外の差分がゼロかを見るのが大切です。</p>
-<h3 id="元に戻すのは今回変えた欄だけ">元に戻すのは「今回変えた欄」だけ</h3>
-<p>セール中に通常説明や在庫情報が更新されることもあります。開催前の全データをそのまま戻すと、その間に入った変更まで消えるおそれがあります。終了時は現行データを取得し直し、今回追加した告知だけが残っている行を確認。その部分だけを取り除き、別の変更を残します。最初の作業日に、復元対象・元の内容・新しい内容・戻す担当者を共有しましょう。アップロードが成功した表示だけで終わらず、代表商品の公開ページをPCとスマホで確認するところまでが更新です。</p>
-<h3 id="作業者と確認者で使う実行前のチェック表">作業者と確認者で使う、実行前のチェック表</h3>
-<div tabindex="0" role="region" aria-label="横にスクロールできる表" class="tablescroll"><table>
-<thead>
-<tr class="header">
-<th>確認する項目</th>
-<th>残す内容</th>
-<th>不一致があったら</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>対象件数</td>
-<td>商品単位とSKU単位を別々に記録</td>
-<td>変更範囲の選び方から見直す</td>
-</tr>
-<tr class="even">
-<td>変更する列</td>
-<td>変更前後を列名付きで比較</td>
-<td>無関係な列が違えば全件処理を止める</td>
-</tr>
-<tr class="odd">
-<td>表示の確認</td>
-<td>単一SKUと複数SKUから各1商品</td>
-<td>片方だけなら設定差を切り分ける</td>
-</tr>
-<tr class="even">
-<td>戻す手順</td>
-<td>戻す担当者と元値、対象を記載</td>
-<td>復元条件が揃うまで人手で確認する</td>
-</tr>
-</tbody>
-</table></div>
-<p>誤りが見つかったときは、失敗の原因を「対象選択」「値の加工」「読み込み」「画面への反映」に分けます。たとえば対象を間違えたときに変換処理だけ直しても再発します。試した2つの商品と修正箇所をセットで記録しておくと、次回にそのまま検証ケースとして使えます。</p>
-</article><div class="story"><section class="ask"><img width="76" height="76" src="memo.webp" alt="" loading="lazy"><h2>楽天市場の運営を相談したい方へ</h2><p>広告・販促・商品ページなど、いま困っていることをお聞かせください。</p><a class="btn" href="contact.html">楽天市場の運営を相談する</a></section></div><section class="block"><h2>あわせて読みたい</h2><ul class="grid note-grid"><li><a class="card" data-cat="product" href="column-rakuten-sku-variation-structure.html"><span class="note-number">商品ページ・検索</span><b>楽天のSKUのまとめ方。色・サイズ違いを1ページにするか分けるかの決め方【2026年12月】</b><span>楽天のSKUのまとめ方を図解。1ページにまとめる商品と分ける商品の決め方、値段の見え方、選択肢の名前、レビューの移行、まとめる作業の順番を説明します。</span></a></li><li><a class="card" data-cat="product" href="column-rakuten-product-attributes-audit.html"><span class="note-number">商品ページ・検索</span><b>楽天の商品属性の入れ方。空欄と間違いを減らす順番と入力表の作り方【2026年12月】</b><span>楽天の商品属性はどこから入力するかを図解。ジャンルの確認、必須と任意の項目、SKUごとの入力表、よくある間違い、20商品から始める進め方を説明します。</span></a></li><li><a class="card" data-cat="product" href="column-rakuten-product-title-clarity.html"><span class="note-number">商品ページ・検索</span><b>楽天の商品名の付け方。127文字を埋める前に決める並べ方と直し方の例【2026年12月】</b><span>楽天の商品名の付け方を、先頭30文字の使い方、並べる順番、キャッチコピーとの分け方、入れてはいけない言葉、直した後の見方まで図解します。</span></a></li></ul></section></div><div class="backlinks"><a class="line-link" href="columns.html">← EC運営ノート一覧</a><a class="line-link" href="index.html#free-tools">無料ツールを見る →</a></div><a class="upward" aria-label="ページの先頭へ" href="#top" hidden>↑</a></main><footer class="shell"><a href="index.html" class="logo"><svg aria-hidden="true"><use href="#mark"/></svg><b>Runbus</b><span>EC運営代行</span></a><div><a href="index.html#free-tools">無料ツール</a><a href="index.html#works">EC発信</a><a href="columns.html">EC運営ノート</a><a href="contact.html">お問い合わせ</a><a href="partner.html">EC紹介パートナー募集</a><a href="legal.html">事業者情報・特定商取引法に基づく表記</a></div><small>© Runbus Products</small></footer></body></html>
+<div class="meter" aria-hidden="true"></div><main id="main"><section class="is-hero"><div class="shell"><div class="crumb"><a href="index.html">ホーム</a> <span aria-hidden="true">›</span> <a href="columns.html">EC運営ノート</a> <span aria-hidden="true">›</span> <a href="columns.html#product">商品ページ・検索</a></div><p class="eyebrow">楽天市場｜商品ページ・検索</p><h1>楽天のCSV商品一括編集が無料に。使い方と、商品説明を消さないための手順【2027年1月から】</h1><p class="lead">2027年1月から無料になる楽天のCSV商品一括編集機能の使い方を図解。申し込み、normal-item.csvの取り出しから反映までの手順、空欄で商品説明が消える失敗、2商品で試す方法、戻し方まで説明します。</p><div class="article-byline"><img src="memo.webp" width="44" height="44" alt=""><b>Runbus Products</b><span>読了目安　約10分</span></div></div></section><div class="shell"><article class="story" id="article-body"><details class="note-toc" open><summary>この記事の目次</summary><ol><li><a href="#無料になっても申し込みは必要">無料になっても、申し込みは必要</a></li><li><a href="#CSVを使うのはどんな時">CSVを使うのは、どんな時？</a></li><li><a href="#6つの手順">6つの手順</a></li><li><a href="#1必要な分だけ取り出す">1. 必要な分だけ、取り出す</a></li><li><a href="#2元のファイルをしまう">2. 元のファイルを、しまう</a></li><li><a href="#3コピーを直す">3. コピーを直す</a></li><li><a href="#4ファイルの名前を変える">4. ファイルの名前を変える</a></li><li><a href="#5まず2商品だけ">5. まず、2商品だけ</a></li><li><a href="#6残りを送る">6. 残りを送る</a></li><li><a href="#一番こわいのは空欄">一番こわいのは、「空欄」</a></li><li><a href="#Excelで開くと起きること">Excelで開くと、起きること</a></li><li><a href="#頭の0が消える">頭の0が消える</a></li><li><a href="#行の意味が変わってしまう">行の意味が、変わってしまう</a></li><li><a href="#削除のCSVは別のファイル">削除のCSVは、別のファイル</a></li><li><a href="#反映したら4つ見る">反映したら、4つ見る</a></li><li><a href="#元に戻す時は今回変えた所だけ">元に戻す時は、「今回変えた所」だけ</a></li><li><a href="#無料になったら最初に何をする">無料になったら、最初に何をする？</a></li><li><a href="#よくある質問">よくある質問</a></li><li><a href="#今日やる3つのこと">今日やる3つのこと</a></li></ol></details><img class="fig" src="column-csv-edit/00.webp" width="1280" height="670" alt="楽天のCSV商品一括編集の使い方を伝える見出し画像">
+<p>商品名の頭に「送料無料」を足したい。80商品もあるから、1つずつ直すと半日かかる。そんな時に使うのが、CSVの一括編集です。</p>
+<p>月1万円のオプションでしたが、<strong>2027年1月の利用分から、無料</strong>になります。</p>
+<img class="fig" src="column-csv-edit/01.webp" width="1080" height="701" alt="CSVで80商品を一度に直したい店長と、元のデータを聞く担当者" loading="lazy">
+<p>便利ですが、こわい所もあります。80商品を1回で直せるということは、<strong>80商品を1回でこわせる</strong>ということです。</p>
+<img class="fig" src="column-csv-edit/02.webp" width="1080" height="981" alt="CSV商品一括編集の4つの結論" loading="lazy">
+<p>※2026年12月31日時点の公開情報です。画面の名前や、ファイルの決まりは変わることがあるので、RMSのマニュアル（店舗運営Navi）で確かめてから使ってください。</p>
+<h2 id="無料になっても申し込みは必要">無料になっても、申し込みは必要</h2>
+<p>「1月になれば、かってに使える」と思っていませんか？　支援会社の解説では、<strong>無料になった後も、これまで通り申し込みが必要</strong>と説明されています。</p>
+<p>すでに契約している店は、12月の利用分までは料金がかかります。請求は1月に来るので、「無料なのに請求された」とあわてないでください。</p>
+<p>申し込みは、RMSの「店舗様向け情報・サービス」の中にある、オプション機能の申し込みの画面から行います。</p>
+<h2 id="CSVを使うのはどんな時">CSVを使うのは、どんな時？</h2>
+<img class="fig" src="column-csv-edit/03.webp" width="1080" height="775" alt="80商品を手で直す時間とCSVで直す時間の比較" loading="lazy">
+<p>CSVは、準備と確認に時間がかかります。直す商品が10個より少ないなら、手で直した方が早く、安全です。</p>
+<div class="tw"><table><thead><tr><th scope="col">向いている</th><th scope="col">向いていない</th></tr></thead><tbody><tr><td data-l="向いている">たくさんの商品に、同じ言葉を足す</td><td data-l="向いていない">1商品だけ、説明を書き直す</td></tr><tr><td data-l="向いている">値段や販売期間を、まとめて変える</td><td data-l="向いていない">画像を見ながら、並び順を変える</td></tr><tr><td data-l="向いている">商品の属性（素材や大きさ）を埋める</td><td data-l="向いていない">初めてさわる項目を、本番で試す</td></tr></tbody></table></div>
+<h2 id="6つの手順">6つの手順</h2>
+<img class="fig" src="column-csv-edit/04.webp" width="1080" height="1455" alt="CSVで商品を直す6つの手順" loading="lazy">
+<h2 id="1必要な分だけ取り出す">1. 必要な分だけ、取り出す</h2>
+<p>RMSの商品管理から、CSVのダウンロードに進み、「商品情報（normal-item.csv）」を選びます。商品と、項目をしぼって取り出します。</p>
+<p><strong>全部の項目を取り出さない</strong>のがコツです。列が少ないほど、間違えて変える所も減ります。</p>
+<p>できたファイルは、画面ではなく、専用のソフト（SFTPソフト）で受け取る方法が案内されています。つなぎ方は、店舗運営Naviで確かめてください。</p>
+<h2 id="2元のファイルをしまう">2. 元のファイルを、しまう</h2>
+<p>取り出したら、すぐにコピーを作ります。元のファイルは「2027-01-08_元」のような名前にして、<strong>絶対に開いて直さない</strong>と決めます。</p>
+<p>これが、何かあった時に戻すための、ただ1つの命綱です。</p>
+<h2 id="3コピーを直す">3. コピーを直す</h2>
+<p>直すのは、決めた列だけです。どの商品の、どの列を、何から何に変えるか。先に1行で書いておきます。</p>
+<blockquote><p>80商品の「商品名」の頭に、【送料無料】を足す。2月1日に外す。</p></blockquote>
+<h2 id="4ファイルの名前を変える">4. ファイルの名前を変える</h2>
+<p>ダウンロードしたファイルの名前は「dl-normal-item…」で始まります。このまま送っても、処理されません。頭の「dl-」を取って、「normal-item」で始まる名前にします。</p>
+<p>使える文字は、半角の英数字、ハイフン、アンダースコアです。「normal-item（最新）.csv」のような日本語は使えません。</p>
+<h2 id="5まず2商品だけ">5. まず、2商品だけ</h2>
+<p><strong>色やサイズがない商品を1つ、ある商品を1つ</strong>。この2つだけのファイルを作って送ります。</p>
+<p>反映されたら、スマホで商品ページを見ます。名前、値段、色の選択、説明文。買い物かごの1つ前まで進めば、安心です。</p>
+<h2 id="6残りを送る">6. 残りを送る</h2>
+<p>2商品が正しければ、残りの78商品を送ります。セールの前日や、帰る直前にはやらないでください。直す時間がなくなります。</p>
+<h2 id="一番こわいのは空欄">一番こわいのは、「空欄」</h2>
+<img class="fig" src="column-csv-edit/05.webp" width="1080" height="1074" alt="CSVで空欄にした時と列を消した時の違い" loading="lazy">
+<p>CSVの空欄は、「変えない」という意味では<strong>ありません</strong>。</p>
+<p>たとえば、商品名だけ直したいのに、「PC用商品説明文」の列を空っぽのまま残して送ったとします。すると、<strong>説明文が消える</strong>と説明されています。80商品なら、80商品ぶんです。</p>
+<p>倉庫に入れて、売らないようにしていた商品も注意です。その列を空欄で送ると、販売中に戻るとされています。値段を直していない商品が、とつぜん売れてしまいます。</p>
+<p>直さない列は、空っぽにするのではなく、<strong>列ごと消します</strong>。ただし、商品管理番号のように、消してはいけない列もあります。どれが省略できるかは、マニュアルの表で確かめてください。</p>
+<h2 id="Excelで開くと起きること">Excelで開くと、起きること</h2>
+<img class="fig" src="column-csv-edit/06.webp" width="1080" height="783" alt="CSVで起きやすい4つの失敗" loading="lazy">
+<h2 id="頭の0が消える">頭の0が消える</h2>
+<p>「0123」という番号を開くと、「123」に変わることがあります。違う番号になるので、エラーになるか、別の商品として扱われます。「1-2」が「1月2日」に変わることもあります。</p>
+<p>Excelで開く時は、ダブルクリックではなく、データの取り込みの画面から、番号の列を「文字列」にして読み込みます。CSV専用のソフトを使う方法もあります。</p>
+<h2 id="行の意味が変わってしまう">行の意味が、変わってしまう</h2>
+<p>1つの商品は、1行ではありません。<strong>商品の行、選択肢の行、色やサイズ（SKU）の行</strong>が、ひとまとまりになっています。</p>
+<p>並べかえたり、間の行を消したりすると、色と値段の組み合わせがこわれます。並べかえは、しないでください。</p>
+<h2 id="削除のCSVは別のファイル">削除のCSVは、別のファイル</h2>
+<p>商品を消す時は、「item-delete.csv」という別のファイルを使います。選択肢を1つだけ消すつもりで、商品管理番号だけの行を作ると、<strong>商品そのものが消える</strong>とされています。</p>
+<p>なれるまで、削除はRMSの画面で1つずつ行うことをおすすめします。</p>
+<h2 id="反映したら4つ見る">反映したら、4つ見る</h2>
+<img class="fig" src="column-csv-edit/07.webp" width="1080" height="1060" alt="CSVを反映した後に確認する4つの場所" loading="lazy">
+<p>「ファイルを送れた」と「正しく直った」は、違います。エラーの記録を見て、直らなかった商品を探します。</p>
+<p>その後、もう一度CSVを取り出して、元のファイルと数字をくらべてください。直していない列が変わっていたら、すぐに残りの作業を止めます。</p>
+<h2 id="元に戻す時は今回変えた所だけ">元に戻す時は、「今回変えた所」だけ</h2>
+<p>セールが終わったから、12月の元のファイルをそのまま送って戻そう。これは、危ないやり方です。</p>
+<p>1か月の間に、値段や在庫、説明文をほかの人が直しているかもしれません。全部を昔に戻すと、<strong>その間の仕事も消えます</strong>。</p>
+<ol><li>今のデータを、もう一度取り出す</li><li>今回変えた列（商品名）だけ残す</li><li>【送料無料】だけを消す</li><li>2商品で試してから、残りを戻す</li></ol>
+<p>作業した日には、これだけ残しておきます。</p>
+<div class="tw"><table><thead><tr><th scope="col">書くこと</th><th scope="col">例</th></tr></thead><tbody><tr><td data-l="書くこと">日付と人</td><td data-l="例">1月8日、田中</td></tr><tr><td data-l="書くこと">変えた列</td><td data-l="例">商品名</td></tr><tr><td data-l="書くこと">商品の数</td><td data-l="例">80商品</td></tr><tr><td data-l="書くこと">戻す日</td><td data-l="例">2月1日</td></tr><tr><td data-l="書くこと">元のファイル</td><td data-l="例">2027-01-08_元.csv</td></tr></tbody></table></div>
+<p>（架空の例です）</p>
+<h2 id="無料になったら最初に何をする">無料になったら、最初に何をする？</h2>
+<p>おすすめは、<strong>値段でも商品名でもなく、「取り出すだけ」</strong>です。</p>
+<p>全部の商品を取り出して、表で見てください。説明文が空の商品、素材が入っていない商品、去年の年号が残っている商品名。1つずつページを開いていた時には見えなかった物が、見つかります。</p>
+<p>取り出すだけなら、お客様に見えるページは何も変わりません。練習にもなります。</p>
+<h2 id="よくある質問">よくある質問</h2>
+<p><strong>CSVを使わないと、損ですか？</strong></p>
+<p>商品が少ない店なら、使わなくても困りません。商品が100個をこえて、同じ直しを毎月しているなら、覚える価値があります。</p>
+<p><strong>途中で解約できますか？</strong></p>
+<p>反映が終わる前に解約すると、送ったファイルが反映されないことがあると説明されています。終わったことを確かめてからにしてください。</p>
+<p><strong>文字がおかしくなりました。</strong></p>
+<p>文字の種類（文字コード）が合っていないか、絵文字や特別な記号が入っています。「①」や「㎝」も、ふつうの文字に直して試してください。</p>
+<p><strong>AIに、CSVを直してもらえますか？</strong></p>
+<p>言葉を考えてもらうのは便利です。でも、行の数や番号が変わっていないかは、必ず自分で確かめます。まず2商品で試すのは、同じです。</p>
+<h2 id="今日やる3つのこと">今日やる3つのこと</h2>
+<ol><li>RMSで、CSVの機能を申し込んでいるか見る</li><li>まとめて直したいことを、1行で書く</li><li>その中で、10商品より多い物だけに印を付ける</li></ol>
+<hr>
+<img class="fig" src="column-csv-edit/08.webp" width="1080" height="845" alt="楽天の商品データの直し方を一緒に確認する初回無料相談の案内" loading="lazy">
+<p><strong>商品が多くて、直しきれない方へ</strong></p>
+<p>ECの店舗運営を支援しています。直したい商品の数と項目が分かれば、CSVが向いているか、どこが危ないかを一緒に見ます。初回の相談は無料です。</p>
+<p>▶ 公式LINEで「CSV」と送ってください：<a href="https://lin.ee/NI6kHGC">https://lin.ee/NI6kHGC</a></p>
+<p><a class="btn" href="contact.html">サイトから無料で相談する</a></p>
+<hr>
+<p><strong>参考にした情報</strong></p>
+<ul><li><a href="https://www.rakuten.co.jp/ec/ichiba_notice_202608/">基本出店料の改定とCSV機能の無料化（楽天公式）</a></li><li><a href="https://www.5springs.co.jp/blog/rakuten-monthly-fee-revision-2027/">CSV機能の無料化で変わらない点（ファイブスプリングス）</a></li><li><a href="https://rakurip.com/ec/rakuten-normal-item-csv/">normal-item.csvの行の決まりと空欄の扱い（ラクリプ）</a></li></ul></article><section class="block"><h2>あわせて読みたい</h2><ul class="grid note-grid"><li><a class="card" data-cat="analysis" href="column-rakuten-reconcile-rms-sales.html"><span class="note-number">店舗分析</span><b>楽天の入金が売上と合わない理由。入金サイクルと、差額を見つける5つの手順【2026年12月】</b><span>楽天市場の入金が売上と合わない理由を店舗向けに図解。10日・25日締めの入金日、発送完了報告で決まるしくみ、月末に引かれる費用、差額を注文番号で見つける手順、お金が足りなくなる月の見つけ方を説明します。</span></a></li><li><a class="card" data-cat="analysis" href="column-rakuten-solo-store-manager-routine.html"><span class="note-number">店舗分析</span><b>楽天の店長がひとりで回す仕事の一覧。毎日・毎週・毎月のスケジュール表【2026年12月】</b><span>楽天市場の店舗をひとりで運営する店長の仕事を、毎日・毎週・毎月に分けて図解。1週間のスケジュール表、やめていい仕事、改善の時間を作る計算、外に頼む時の順番まで説明します。</span></a></li><li><a class="card" data-cat="product" href="column-rakuten-option-comparison-table.html"><span class="note-number">商品ページ・検索</span><b>楽天の商品ページのサイズ表・比較表の作り方。「どれを選べばいい？」に答える書き方【2026年12月】</b><span>楽天の商品ページに載せるサイズ表と比較表の作り方を図解。数字だけの表を、使う場面で選べる表に直す手順、スマホで読める形、サイズ違いの返品を減らす計算、置く場所まで説明します。</span></a></li></ul></section></div><div class="backlinks"><a class="line-link" href="columns.html">← EC運営ノート一覧</a><a class="line-link" href="index.html#free-tools">無料ツールを見る →</a></div><a class="upward" aria-label="ページの先頭へ" href="#top" hidden>↑</a></main><footer class="shell"><a href="index.html" class="logo"><svg aria-hidden="true"><use href="#mark"/></svg><b>Runbus</b><span>EC運営代行</span></a><div><a href="index.html#free-tools">無料ツール</a><a href="index.html#works">EC発信</a><a href="columns.html">EC運営ノート</a><a href="contact.html">お問い合わせ</a><a href="partner.html">EC紹介パートナー募集</a><a href="legal.html">事業者情報・特定商取引法に基づく表記</a></div><small>© Runbus Products</small></footer></body></html>
