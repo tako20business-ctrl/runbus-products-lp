@@ -1,9 +1,9 @@
 <!doctype html><html lang="ja"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>楽天のRPPとTDAの売上をそのまま足してはいけない理由｜Runbus EC運営代行</title><meta name="description" content="同じ購入を複数の広告が評価し得る場合に、二重評価を避けて全体を見ます。">
+<title>楽天の広告の売上は、足してはいけない。RPPとTDAの本当の効果を出す3つの計算【2026年12月】｜Runbus EC運営代行</title><meta name="description" content="楽天のRPPとTDAの売上を足すと、なぜ実際より多くなるのかを図解。同じ注文が2回数えられるしくみ、一番悪い場合で赤字にならないかを見る計算、片方だけ止めて効果をくらべる方法まで説明します。">
 <meta name="theme-color" content="#ffffff"><link rel="canonical" href="https://runbus-products.com/column-rakuten-rpp-tda-attribution-overlap.html"><link rel="icon" type="image/webp" href="memo.webp">
-<meta property="og:title" content="楽天のRPPとTDAの売上をそのまま足してはいけない理由｜Runbus EC運営代行"><meta property="og:description" content="同じ購入を複数の広告が評価し得る場合に、二重評価を避けて全体を見ます。"><meta property="og:type" content="article"><meta property="og:url" content="https://runbus-products.com/column-rakuten-rpp-tda-attribution-overlap.html">
-<link rel="stylesheet" href="runbus.css"><link rel="stylesheet" href="notes.css"><script src="common.js" defer></script></head>
+<meta property="og:title" content="楽天の広告の売上は、足してはいけない。RPPとTDAの本当の効果を出す3つの計算【2026年12月】｜Runbus EC運営代行"><meta property="og:description" content="楽天のRPPとTDAの売上を足すと、なぜ実際より多くなるのかを図解。同じ注文が2回数えられるしくみ、一番悪い場合で赤字にならないかを見る計算、片方だけ止めて効果をくらべる方法まで説明します。"><meta property="og:type" content="article"><meta property="og:url" content="https://runbus-products.com/column-rakuten-rpp-tda-attribution-overlap.html">
+<meta property="og:image" content="https://runbus-products.com/column-ad-overlap/og.jpg"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "楽天の広告の売上は、足してはいけない。RPPとTDAの本当の効果を出す3つの計算【2026年12月】", "description": "楽天のRPPとTDAの売上を足すと、なぜ実際より多くなるのかを図解。同じ注文が2回数えられるしくみ、一番悪い場合で赤字にならないかを見る計算、片方だけ止めて効果をくらべる方法まで説明します。", "image": "https://runbus-products.com/column-ad-overlap/og.jpg", "dateModified": "2026-12-31", "author": {"@type": "Organization", "name": "Runbus Products", "url": "https://runbus-products.com/"}, "publisher": {"@type": "Organization", "name": "Runbus Products"}, "mainEntityOfPage": "https://runbus-products.com/column-rakuten-rpp-tda-attribution-overlap.html"}</script><link rel="stylesheet" href="runbus.css"><link rel="stylesheet" href="notes.css"><style>.story img.fig{display:block;width:100%;max-width:680px;height:auto;margin:2em auto;border:1px solid #dde8e3;border-radius:12px}.story hr{border:0;border-top:1px solid #dde8e3;margin:3em 0}.story .tw{margin:1.8em 0}.story table{width:100%;border-collapse:collapse;font-size:.95em;line-height:1.7}.story th{background:#f0f6f3;text-align:left}.story th,.story td{border:1px solid #c4d8d0;padding:12px 14px;vertical-align:top}.story td:first-child{font-weight:700}.story blockquote{margin:1.6em 0;padding:20px 24px;background:#f0f6f3;border-radius:12px}@media(max-width:620px){.story thead{display:none}.story tr{display:block;border:1px solid #c4d8d0;border-radius:10px;margin-bottom:12px;overflow:hidden}.story td{display:block;border:0;padding:8px 14px}.story td:first-child{background:#f0f6f3}.story td+td::before{content:attr(data-l);display:block;font-size:.82em;color:#5c6f67}}</style><script src="common.js" defer></script></head>
 <body id="top" class="reading">
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
 <symbol id="mark" viewBox="0 0 54 48"><path fill="currentColor" d="M.5 43 17 5h9.5L10 43zm16-6 5.7-13.2h6.1c12.3 0 16.8-14.8 2.6-14.8H27l1.8-4h5c22-1 20.1 19.3-.6 21.4l12.5 13.3c2.2 2.2 5.4 3.6 8.3 4.4C42 46 36 44.4 30.6 38.4l-9.1-10.1z"/><circle cx="50" cy="8" r="3.65" fill="#ed8933"/></symbol>
@@ -22,12 +22,79 @@
 <a class="btn compact" href="contact.html"><svg aria-hidden="true"><use href="#mail"/></svg>無料で相談する</a>
 <button class="hamb" aria-controls="panel" aria-expanded="false" aria-label="メニューを開く"><span></span><span></span></button>
 </div></header>
-<div class="meter" aria-hidden="true"></div><main id="main"><section class="is-hero"><div class="shell"><div class="crumb"><a href="index.html">ホーム</a> <span aria-hidden="true">›</span> <a href="columns.html">EC運営ノート</a> <span aria-hidden="true">›</span> <a href="columns.html#ads">広告運用</a></div><p class="eyebrow">楽天市場｜広告運用</p><h1>楽天のRPPとTDAの売上をそのまま足してはいけない理由</h1><p class="lead">同じ購入を複数の広告が評価し得る場合に、二重評価を避けて全体を見ます。</p><div class="article-byline"><img src="memo.webp" width="44" height="44" alt=""><b>Runbus Products</b><span>読了目安　約2分</span></div></div></section><div class="shell"><article class="story" id="article-body"><details class="note-toc" open><summary>この記事の目次</summary><ol><li><a href="#広告ごとの売上を判断の補助として保存する">広告ごとの売上を「判断の補助」として保存する</a></li><li><a href="#架空例2つの広告が同じ購入に関わる">架空例：2つの広告が同じ購入に関わる</a></li><li><a href="#予算を動かすときは操作を一つずつにする">予算を動かすときは、操作を一つずつにする</a></li></ol></details><p>RPPの売上欄とTDAの売上欄を合計し、「店舗全体のうち広告でこの売上を作った」と報告したくなることがあります。しかしお客様は、昨日広告で見た商品を、今日検索して別の広告を押し、その後に注文することがあります。各広告の成果の数え方に当てはまる購入は、両方に寄与として見えている可能性があり、レポートの合計を実売上として扱うのは危険です。</p>
-<h3 id="広告ごとの売上を判断の補助として保存する">広告ごとの売上を「判断の補助」として保存する</h3>
-<p><a href="https://maker-showroom.rakuten.co.jp/solution/service/search/">楽天公式の検索連動型広告</a>と<a href="https://maker-showroom.rakuten.co.jp/solution/service/target/">ターゲティング広告</a>は接触方法が異なりますが、実際の成果の帰属ルールや期間は、利用するメニューのレポート定義で確かめます。店舗の報告ではその売上をメニュー別に表示し、広告の費用合計、店舗全体の売上、全体の注文を別に並べます。広告費は取引が重複していないか確認した上で合計できますが、成果売上は同じようには扱いません。</p>
-<h3 id="架空例2つの広告が同じ購入に関わる">架空例：2つの広告が同じ購入に関わる</h3>
-<p>ある人が月曜に商品バナーを見て、水曜に楽天内で検索し検索広告をクリック、同日に5,000円の商品を注文したとします。どちらの広告にも接点がありますが、店舗が実際に受けた注文は一つです。広告別の貢献は管理画面の定義に依存するため、単純な足し算で1万円の売上が発生したとは言えません。反対に、数字を合計できないことを理由に片方を無意味と判断する必要もありません。</p>
-<h3 id="予算を動かすときは操作を一つずつにする">予算を動かすときは、操作を一つずつにする</h3>
-<p>両方を同時に強めると、何が効いたか分からなくなります。例えば検索広告は条件を保ち、ディスプレイ側だけを限定期間・商品で変えて、対象商品の全注文と広告費の差を見る。クーポンや在庫の変化は記録し、その影響も考えます。広告ごとの数字は改善場所を探すために、店舗全体の数字は続けるか決めるために使います。</p>
-<p>複数の広告を続ける場合は、予算を動かした日と理由を一つの表で管理します。翌週に担当者が変わっても、片方だけを試した期間が分かるからです。広告単体の改善が数字に出ても、店舗全体の変化が小さくて見えない場合は、結論を保留して比較条件を見直します。</p>
-</article><div class="story"><section class="ask"><img width="76" height="76" src="memo.webp" alt="" loading="lazy"><h2>楽天市場の運営を相談したい方へ</h2><p>広告・販促・商品ページなど、いま困っていることをお聞かせください。</p><a class="btn" href="contact.html">楽天市場の運営を相談する</a></section></div><section class="block"><h2>あわせて読みたい</h2><ul class="grid note-grid"><li><a class="card" data-cat="ads" href="column-rakuten-competitor-discount-response-ads.html"><span class="note-number">広告運用</span><b>楽天で競合が値下げした時、合わせるべき？500円下げる前に計算する「必要な注文数」【2026年12月】</b><span>楽天で競合が値下げした時の対応を図解。送料やポイントを入れた本当の値段のくらべ方、500円下げると必要になる注文数の計算、広告を弱める基準、値段以外の4つの手まで説明します。</span></a></li><li><a class="card" data-cat="ads" href="column-rakuten-ad-click-drop-check.html"><span class="note-number">広告運用</span><b>楽天RPP広告のクリック数が急に減った原因と対策。入札を上げる前の6つの確認【2026年12月】</b><span>楽天RPP広告のクリック数が減った時の原因を、表示回数とクリック率に分けて調べる手順を図解。予算切れ、在庫、競合、検索の減少の見分け方と、直す順番を計算例で説明します。</span></a></li><li><a class="card" data-cat="ads" href="column-rakuten-weekly-ad-decision-log.html"><span class="note-number">広告運用</span><b>楽天RPP広告の運用は週1回30分でいい。見る順番と、次の判断を残す記録表【2026年12月】</b><span>楽天RPP広告の週1回の見直し方を、30分の手順で図解。注文0件の商品を止めてよいクリック数の目安、増やす・下げる・待つの分け方、そのまま使える記録表を計算例つきで説明します。</span></a></li></ul></section></div><div class="backlinks"><a class="line-link" href="columns.html">← EC運営ノート一覧</a><a class="line-link" href="index.html#free-tools">無料ツールを見る →</a></div><a class="upward" aria-label="ページの先頭へ" href="#top" hidden>↑</a></main><footer class="shell"><a href="index.html" class="logo"><svg aria-hidden="true"><use href="#mark"/></svg><b>Runbus</b><span>EC運営代行</span></a><div><a href="index.html#free-tools">無料ツール</a><a href="index.html#works">EC発信</a><a href="columns.html">EC運営ノート</a><a href="contact.html">お問い合わせ</a><a href="partner.html">EC紹介パートナー募集</a><a href="legal.html">事業者情報・特定商取引法に基づく表記</a></div><small>© Runbus Products</small></footer></body></html>
+<div class="meter" aria-hidden="true"></div><main id="main"><section class="is-hero"><div class="shell"><div class="crumb"><a href="index.html">ホーム</a> <span aria-hidden="true">›</span> <a href="columns.html">EC運営ノート</a> <span aria-hidden="true">›</span> <a href="columns.html#ads">広告運用</a></div><p class="eyebrow">楽天市場｜広告運用</p><h1>楽天の広告の売上は、足してはいけない。RPPとTDAの本当の効果を出す3つの計算【2026年12月】</h1><p class="lead">楽天のRPPとTDAの売上を足すと、なぜ実際より多くなるのかを図解。同じ注文が2回数えられるしくみ、一番悪い場合で赤字にならないかを見る計算、片方だけ止めて効果をくらべる方法まで説明します。</p><div class="article-byline"><img src="memo.webp" width="44" height="44" alt=""><b>Runbus Products</b><span>読了目安　約10分</span></div></div></section><div class="shell"><article class="story" id="article-body"><details class="note-toc" open><summary>この記事の目次</summary><ol><li><a href="#なぜ同じ注文が2回数えられるのか">なぜ、同じ注文が2回数えられるのか</a></li><li><a href="#TDAのROASが高く見える理由">TDAのROASが高く見える理由</a></li><li><a href="#計算1広告費は足す売上は店全体を見る">計算1：広告費は足す。売上は、店全体を見る</a></li><li><a href="#計算2一番悪い場合でも残るか">計算2：一番悪い場合でも、残るか</a></li><li><a href="#計算3片方だけ止めてみる">計算3：片方だけ、止めてみる</a></li><li><a href="#くらべる前にそろえること">くらべる前に、そろえること</a></li><li><a href="#TDAをすぐ止めた方がいいわけではない">TDAを、すぐ止めた方がいいわけではない</a></li><li><a href="#報告の書き方を変える">報告の書き方を変える</a></li><li><a href="#よくある質問">よくある質問</a></li><li><a href="#今日やる3つのこと">今日やる3つのこと</a></li></ol></details><img class="fig" src="column-ad-overlap/00.webp" width="1280" height="670" alt="RPPとTDAの売上を足してはいけないことを伝える見出し画像">
+<p>RPPのレポートを見ると、売上60万円。TDAのレポートを見ると、40万円。「今月は、広告で100万円売れました」と報告していませんか？</p>
+<img class="fig" src="column-ad-overlap/01.webp" width="1080" height="711" alt="広告の売上を足して報告する店長と、同じ注文の重なりを聞く担当者" loading="lazy">
+<p>その100万円は、<strong>本当の売上より多いかもしれません</strong>。同じ1件の注文が、両方のレポートに入っていることがあるからです。</p>
+<img class="fig" src="column-ad-overlap/02.webp" width="1080" height="981" alt="広告の売上の見方の4つの結論" loading="lazy">
+<p>この記事では、なぜ重なるのか、重なっていても判断できる計算を、順番に説明します。</p>
+<p>※2026年12月31日時点の公開情報です。数え方は広告ごとに違い、変わることもあるので、最後はRMSのレポートの説明で確かめてください。</p>
+<h2 id="なぜ同じ注文が2回数えられるのか">なぜ、同じ注文が2回数えられるのか</h2>
+<img class="fig" src="column-ad-overlap/03.webp" width="1080" height="1018" alt="1つの注文が2つの広告に数えられる流れ" loading="lazy">
+<p>月曜日に、TDAのバナーを見た。その時は買わなかった。水曜日に検索して、RPPの広告を押して買った。よくある買い方です。</p>
+<p>店に入った注文は、1件です。でも、それぞれの広告は、自分の決まりで数えます。</p>
+<div class="tw"><table><thead><tr><th scope="col">広告</th><th scope="col">どんな時に「自分の売上」と数えるか</th></tr></thead><tbody><tr><td data-l="広告">RPP</td><td data-l="どんな時に「自分の売上」と数えるか">広告を<strong>押してから</strong>、720時間（30日）以内に売れた</td></tr><tr><td data-l="広告">TDA</td><td data-l="どんな時に「自分の売上」と数えるか">広告に触れてから、720時間以内に売れた。<strong>見ただけの人</strong>の注文も入ると説明されている</td></tr></tbody></table></div>
+<p>どちらも、うそをついていません。両方の決まりに当てはまるので、両方に出るのです。</p>
+<p>CPA広告やクーポンの広告も使っているなら、3つ、4つと重なることもあります。</p>
+<h2 id="TDAのROASが高く見える理由">TDAのROASが高く見える理由</h2>
+<p>TDAは「見た」だけでも数えるので、もともと買うつもりだった人の注文も入りやすくなります。前に商品を見た人や、買ったことがある人にバナーを出しているなら、なおさらです。</p>
+<p>だから、<strong>TDAのROAS500%と、RPPのROAS500%は、同じ意味ではありません</strong>。くらべて「TDAの方がいい」と決めないでください。</p>
+<h2 id="計算1広告費は足す売上は店全体を見る">計算1：広告費は足す。売上は、店全体を見る</h2>
+<p>売上は重なりますが、払った広告費は重なりません。だから、広告費は足してよいのです。</p>
+<p>くらべる相手を、広告の売上ではなく、<strong>店全体の売上</strong>にします。</p>
+<blockquote><p>広告費の割合 ＝ 全部の広告費 ÷ 店全体の売上<br>18万円 ÷ 200万円 ＝ 9%</p></blockquote>
+<p>この数字なら、同じ注文を2回数えることがありません。毎月、同じ計算をしてください。</p>
+<div class="tw"><table><thead><tr><th scope="col">月</th><th scope="col">全部の広告費</th><th scope="col">店全体の売上</th><th scope="col">割合</th></tr></thead><tbody><tr><td data-l="月">10月</td><td data-l="全部の広告費">12万円</td><td data-l="店全体の売上">180万円</td><td data-l="割合">6.7%</td></tr><tr><td data-l="月">11月</td><td data-l="全部の広告費">15万円</td><td data-l="店全体の売上">190万円</td><td data-l="割合">7.9%</td></tr><tr><td data-l="月">12月</td><td data-l="全部の広告費">18万円</td><td data-l="店全体の売上">200万円</td><td data-l="割合">9.0%</td></tr></tbody></table></div>
+<p>（架空の例です）</p>
+<p>広告費は6万円増えて、売上は20万円増えました。20万円のうち、残るのが30%なら6万円。<strong>増えた広告費と、ちょうど同じ</strong>です。広告のレポートがどれだけ良くても、店のお金は増えていません。</p>
+<h2 id="計算2一番悪い場合でも残るか">計算2：一番悪い場合でも、残るか</h2>
+<img class="fig" src="column-ad-overlap/04.webp" width="1080" height="1190" alt="広告の売上の合計を一番良い場合と一番悪い場合で比較" loading="lazy">
+<p>重なりが何件あるかは、レポートを見ても、はっきりとは分かりません。でも、範囲は分かります。</p>
+<p>1件も重なっていなければ、広告の売上は100万円。TDAの40万円が全部重なっていれば、60万円。<strong>本当の答えは、この間のどこかにあります</strong>。</p>
+<img class="fig" src="column-ad-overlap/05.webp" width="1080" height="775" alt="悪い場合でも利益が残るかの計算" loading="lazy">
+<p>売上の30%が残る店なら、悪い場合でも、</p>
+<blockquote><p>60万円 × 30% − 18万円 ＝ 0円</p></blockquote>
+<p>ぎりぎりです。悪い方で計算して、</p>
+<ul><li><strong>まだ残る</strong>：重なりを気にせず、続けてよい</li><li><strong>赤字になる</strong>：広告を増やす前に、次の計算3で確かめる</li></ul>
+<p>この分け方なら、細かい重なりを調べなくても、先に進めます。「30%」の所は、仕入れ、送料、手数料を引いた、自分の店の数字に変えてください。</p>
+<h2 id="計算3片方だけ止めてみる">計算3：片方だけ、止めてみる</h2>
+<img class="fig" src="column-ad-overlap/06.webp" width="1080" height="775" alt="TDAを2週間止めた時の比較" loading="lazy">
+<p>一番はっきり分かるのは、TDAだけを2週間止めて、店全体の売上を見る方法です。</p>
+<div class="tw"><table><thead><tr><th scope="col">くらべる物</th><th scope="col">TDAあり</th><th scope="col">TDAなし</th><th scope="col">差</th></tr></thead><tbody><tr><td data-l="くらべる物">店全体の売上</td><td data-l="TDAあり">100万円</td><td data-l="TDAなし">94万円</td><td data-l="差">6万円</td></tr><tr><td data-l="くらべる物">残るお金（30%）</td><td data-l="TDAあり">30万円</td><td data-l="TDAなし">28.2万円</td><td data-l="差">1.8万円</td></tr><tr><td data-l="くらべる物">TDAの費用</td><td data-l="TDAあり">4万円</td><td data-l="TDAなし">0円</td><td data-l="差">4万円</td></tr><tr><td data-l="くらべる物">費用を引いた後</td><td data-l="TDAあり">26万円</td><td data-l="TDAなし">28.2万円</td><td data-l="差"><strong>止めた方が2.2万円多い</strong></td></tr></tbody></table></div>
+<p>（架空の例です。RPPの費用は、どちらも同じなので入れていません）</p>
+<p>TDAのレポートには、2週間で20万円の売上と出ていました。でも、止めても、店の売上は6万円しか減りませんでした。残りの14万円は、広告がなくても買っていた人かもしれません。</p>
+<p>「かもしれません」と書いたのは、2週間では、たまたまの差もあるからです。6%くらいの差は、天気や曜日でも動きます。<strong>1回で決めず、時期を変えて、もう1回試してください。</strong></p>
+<h2 id="くらべる前にそろえること">くらべる前に、そろえること</h2>
+<img class="fig" src="column-ad-overlap/07.webp" width="1080" height="783" alt="広告を止めてくらべる前に確認する4つのこと" loading="lazy">
+<p>セールの週と、ふつうの週をくらべてはいけません。TDAを止めた週に、RPPの単価も上げたら、どちらの影響か分からなくなります。</p>
+<p>全部を止めるのがこわい時は、商品を1つだけ選んで、その商品のバナーを止めます。見る数字も、その商品の売上だけにします。</p>
+<h2 id="TDAをすぐ止めた方がいいわけではない">TDAを、すぐ止めた方がいいわけではない</h2>
+<p>TDAは、まだ店を知らない人に見てもらうための広告でもあります。今日の売上だけで、よい悪いを決めると、もったいないことがあります。</p>
+<p>見る数字を、目的で分けてください。</p>
+<div class="tw"><table><thead><tr><th scope="col">TDAを出す目的</th><th scope="col">見る数字</th></tr></thead><tbody><tr><td data-l="TDAを出す目的">知らない人に、店を知ってもらう</td><td data-l="見る数字">新規のお客様の注文、お気に入りの数</td></tr><tr><td data-l="TDAを出す目的">前に見た人に、思い出してもらう</td><td data-l="見る数字">止めた時に、店全体の売上が減るか</td></tr><tr><td data-l="TDAを出す目的">新しい商品を見せる</td><td data-l="見る数字">その商品のアクセスと、買う割合</td></tr></tbody></table></div>
+<p>前に見た人や、買ったことがある人に出すバナーは、「なくても買った人」が多くなりやすい所です。止めて試すなら、ここから始めます。</p>
+<h2 id="報告の書き方を変える">報告の書き方を変える</h2>
+<p>社長や店長に報告する時は、こう書くと、誤解がなくなります。</p>
+<blockquote><p>店全体の売上：200万円<br>広告費：RPP 10万円、TDA 8万円、合計18万円（売上の9%）<br>広告レポートの売上：RPP 60万円、TDA 40万円<br>※同じ注文が両方に入ることがあるため、合計していません</p></blockquote>
+<p>最後の1行が大切です。書いていないと、読んだ人が、頭の中で足してしまいます。</p>
+<p>週ごとの書き方は、<a href="column-rakuten-weekly-ad-decision-log.html">広告の記録の付け方</a>、12時間と720時間の違いは、<a href="column-rakuten-rpp-align-report-windows.html">RPPレポートの見方</a>で説明しています。</p>
+<h2 id="よくある質問">よくある質問</h2>
+<p><strong>RPPの12時間の売上と、720時間の売上は、足していいですか？</strong></p>
+<p>足しません。12時間の売上は、720時間の中に、もう入っています。</p>
+<p><strong>どちらか1つだけにするなら、どちらですか？</strong></p>
+<p>まだ広告を始めたばかりなら、RPPからが分かりやすいです。探している人に出て、押された分だけお金がかかるからです。TDAは、商品ページの買う割合が落ち着いてからでも遅くありません。</p>
+<p><strong>月の初めに見ると、先月のROASが低いです。</strong></p>
+<p>30日たつまで、売上が後から足されます。先月の数字は、今月の終わりにもう一度見てください。</p>
+<p><strong>重なっている件数を、正しく調べる方法はありますか？</strong></p>
+<p>注文ごとに、どの広告を見たかを全部たどるのは、店の画面ではむずかしいです。件数を当てるより、「悪い場合でも残るか」と「止めたらどうなるか」で決める方が早いです。</p>
+<h2 id="今日やる3つのこと">今日やる3つのこと</h2>
+<ol><li>先月の全部の広告費を足して、店全体の売上で割る</li><li>一番小さい見積もり（悪い場合）で、残るお金を計算する</li><li>報告の表から、広告どうしの売上の合計を消す</li></ol>
+<hr>
+<img class="fig" src="column-ad-overlap/08.webp" width="1080" height="845" alt="広告の本当の効果を一緒に計算する初回無料相談の案内" loading="lazy">
+<p><strong>広告の数字は良いのに、お金が残らない方へ</strong></p>
+<p>ECの店舗運営を支援しています。広告ごとの費用と、店全体の売上が分かれば、続ける広告と、試しに止める広告を一緒に考えます。初回の相談は無料です。</p>
+<p>▶ 公式LINEで「重なり」と送ってください：<a href="https://lin.ee/NI6kHGC">https://lin.ee/NI6kHGC</a></p>
+<p><a class="btn" href="contact.html">サイトから無料で相談する</a></p>
+<hr>
+<p><strong>参考にした情報</strong></p>
+<ul><li><a href="https://k-e-s.net/column/rakuten-ads-comparison.html">楽天の広告の種類と、レポートの売上を足せない理由（KES）</a></li><li><a href="https://rakurip.com/ec/rakuten-tda-nyusatsu/">TDAのレポートの見方（ラクリプ）</a></li><li><a href="https://semuis.jp/rakuten-rpp-performance/">RPPの売上の数え方（セムイズ）</a></li></ul></article><section class="block"><h2>あわせて読みたい</h2><ul class="grid note-grid"><li><a class="card" data-cat="ads" href="column-rakuten-rpp-align-report-windows.html"><span class="note-number">広告運用</span><b>楽天RPPレポートの見方。12時間と720時間の違いと、毎週見る5つの数字【2026年12月】</b><span>楽天RPP広告のパフォーマンスレポートの見方を図解。12時間と720時間、新規と既存の違い、足してはいけない数字、毎週見る5つの項目と直し方を計算例で説明します。</span></a></li><li><a class="card" data-cat="ads" href="column-rakuten-weekly-ad-decision-log.html"><span class="note-number">広告運用</span><b>楽天RPP広告の運用は週1回30分でいい。見る順番と、次の判断を残す記録表【2026年12月】</b><span>楽天RPP広告の週1回の見直し方を、30分の手順で図解。注文0件の商品を止めてよいクリック数の目安、増やす・下げる・待つの分け方、そのまま使える記録表を計算例つきで説明します。</span></a></li><li><a class="card" data-cat="ads" href="column-rakuten-sale-ad-budget-priority.html"><span class="note-number">広告運用</span><b>楽天スーパーSALE・マラソンの広告費の配り方。商品と日にちで分ける計算【2026年12月】</b><span>楽天スーパーSALEやお買い物マラソンの広告費を、どの商品に、どの日に使うかを図解。値引き後に払えるクリック単価の計算、10万円の配り方の例、止める条件まで説明します。</span></a></li></ul></section></div><div class="backlinks"><a class="line-link" href="columns.html">← EC運営ノート一覧</a><a class="line-link" href="index.html#free-tools">無料ツールを見る →</a></div><a class="upward" aria-label="ページの先頭へ" href="#top" hidden>↑</a></main><footer class="shell"><a href="index.html" class="logo"><svg aria-hidden="true"><use href="#mark"/></svg><b>Runbus</b><span>EC運営代行</span></a><div><a href="index.html#free-tools">無料ツール</a><a href="index.html#works">EC発信</a><a href="columns.html">EC運営ノート</a><a href="contact.html">お問い合わせ</a><a href="partner.html">EC紹介パートナー募集</a><a href="legal.html">事業者情報・特定商取引法に基づく表記</a></div><small>© Runbus Products</small></footer></body></html>
