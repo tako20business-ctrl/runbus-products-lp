@@ -1,9 +1,9 @@
 <!doctype html><html lang="ja"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>楽天店舗の数字が急に動いたら：アラートを受けた日の切り分け｜Runbus EC運営代行</title><meta name="description" content="急な売上減・注文減で一斉に設定を変えず、集計、購入可否、範囲を順番に確認する手順です。">
+<title>楽天の売上が「今日だけ」急に落ちた時の調べ方。値段を変える前に、15分で見る6か所【2027年1月】｜Runbus EC運営代行</title><meta name="description" content="楽天の注文が急に減った日に、店舗がやることを図解。本当に異常かを件数で見分ける早見表、かご・値段・検索・広告など15分で見る6か所、気づくのが遅れた時の損の計算、社内への4行の連絡文を説明します。">
 <meta name="theme-color" content="#ffffff"><link rel="canonical" href="https://runbus-products.com/column-rakuten-anomaly-response-playbook.html"><link rel="icon" type="image/webp" href="memo.webp">
-<meta property="og:title" content="楽天店舗の数字が急に動いたら：アラートを受けた日の切り分け｜Runbus EC運営代行"><meta property="og:description" content="急な売上減・注文減で一斉に設定を変えず、集計、購入可否、範囲を順番に確認する手順です。"><meta property="og:type" content="article"><meta property="og:url" content="https://runbus-products.com/column-rakuten-anomaly-response-playbook.html">
-<link rel="stylesheet" href="runbus.css"><link rel="stylesheet" href="notes.css"><script src="common.js" defer></script></head>
+<meta property="og:title" content="楽天の売上が「今日だけ」急に落ちた時の調べ方。値段を変える前に、15分で見る6か所【2027年1月】｜Runbus EC運営代行"><meta property="og:description" content="楽天の注文が急に減った日に、店舗がやることを図解。本当に異常かを件数で見分ける早見表、かご・値段・検索・広告など15分で見る6か所、気づくのが遅れた時の損の計算、社内への4行の連絡文を説明します。"><meta property="og:type" content="article"><meta property="og:url" content="https://runbus-products.com/column-rakuten-anomaly-response-playbook.html">
+<meta property="og:image" content="https://runbus-products.com/column-sudden-drop/og.jpg"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "楽天の売上が「今日だけ」急に落ちた時の調べ方。値段を変える前に、15分で見る6か所【2027年1月】", "description": "楽天の注文が急に減った日に、店舗がやることを図解。本当に異常かを件数で見分ける早見表、かご・値段・検索・広告など15分で見る6か所、気づくのが遅れた時の損の計算、社内への4行の連絡文を説明します。", "image": "https://runbus-products.com/column-sudden-drop/og.jpg", "dateModified": "2027-01-01", "author": {"@type": "Organization", "name": "Runbus Products", "url": "https://runbus-products.com/"}, "publisher": {"@type": "Organization", "name": "Runbus Products"}, "mainEntityOfPage": "https://runbus-products.com/column-rakuten-anomaly-response-playbook.html"}</script><link rel="stylesheet" href="runbus.css"><link rel="stylesheet" href="notes.css"><style>.story img.fig{display:block;width:100%;max-width:680px;height:auto;margin:2em auto;border:1px solid #dde8e3;border-radius:12px}.story hr{border:0;border-top:1px solid #dde8e3;margin:3em 0}.story .tw{margin:1.8em 0}.story table{width:100%;border-collapse:collapse;font-size:.95em;line-height:1.7}.story th{background:#f0f6f3;text-align:left}.story th,.story td{border:1px solid #c4d8d0;padding:12px 14px;vertical-align:top}.story td:first-child{font-weight:700}.story blockquote{margin:1.6em 0;padding:20px 24px;background:#f0f6f3;border-radius:12px}@media(max-width:620px){.story thead{display:none}.story tr{display:block;border:1px solid #c4d8d0;border-radius:10px;margin-bottom:12px;overflow:hidden}.story td{display:block;border:0;padding:8px 14px}.story td:first-child{background:#f0f6f3}.story td+td::before{content:attr(data-l);display:block;font-size:.82em;color:#5c6f67}}</style><script src="common.js" defer></script></head>
 <body id="top" class="reading">
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
 <symbol id="mark" viewBox="0 0 54 48"><path fill="currentColor" d="M.5 43 17 5h9.5L10 43zm16-6 5.7-13.2h6.1c12.3 0 16.8-14.8 2.6-14.8H27l1.8-4h5c22-1 20.1 19.3-.6 21.4l12.5 13.3c2.2 2.2 5.4 3.6 8.3 4.4C42 46 36 44.4 30.6 38.4l-9.1-10.1z"/><circle cx="50" cy="8" r="3.65" fill="#ed8933"/></symbol>
@@ -22,11 +22,78 @@
 <a class="btn compact" href="contact.html"><svg aria-hidden="true"><use href="#mail"/></svg>無料で相談する</a>
 <button class="hamb" aria-controls="panel" aria-expanded="false" aria-label="メニューを開く"><span></span><span></span></button>
 </div></header>
-<div class="meter" aria-hidden="true"></div><main id="main"><section class="is-hero"><div class="shell"><div class="crumb"><a href="index.html">ホーム</a> <span aria-hidden="true">›</span> <a href="columns.html">EC運営ノート</a> <span aria-hidden="true">›</span> <a href="columns.html#analysis">店舗分析</a></div><p class="eyebrow">楽天市場｜店舗分析</p><h1>楽天店舗の数字が急に動いたら：アラートを受けた日の切り分け</h1><p class="lead">急な売上減・注文減で一斉に設定を変えず、集計、購入可否、範囲を順番に確認する手順です。</p><div class="article-byline"><img src="memo.webp" width="44" height="44" alt=""><b>Runbus Products</b><span>読了目安　約2分</span></div></div></section><div class="shell"><article class="story" id="article-body"><details class="note-toc" open><summary>この記事の目次</summary><ol><li><a href="#発見した時刻といつから始まったかを記録">発見した時刻と、いつから始まったかを記録</a></li><li><a href="#お客様の目線で公開画面を確認する">お客様の目線で、公開画面を確認する</a></li><li><a href="#復旧と原因を突き止める仕事を分ける">復旧と、原因を突き止める仕事を分ける</a></li></ol></details><h3 id="発見した時刻といつから始まったかを記録">発見した時刻と、いつから始まったかを記録</h3>
-<p>日中の速報と昨日の確定売上を比べていないか、まず集計対象と最終更新時刻を見ます。それでも異常なら、店舗全体か一部商品か、注文の減少なのか訪問の減少なのかを分けます。<a href="https://www.rakuten.co.jp/ec/environment/service/analysis/">R-Karteの公式案内</a>のように、アクセスと転換率は別指標として扱います。通常注文の少ない時間帯では数件の違いで比率が跳ねるため、比率だけでなく件数も確認してください。</p>
-<h3 id="お客様の目線で公開画面を確認する">お客様の目線で、公開画面を確認する</h3>
-<p>スマホの公開画面で、対象の商品が表示されるか、選択できるか、送料や配送案内は想定通りかを確認します。テストのために購入を確定させる必要はありません。購入できない状態を確認したら、対象商品、現象、再現手順、いつ見たかを共有して、復旧担当を決めます。公開画面が正常なら、直近いつ価格、ページ、設定を変更したかを記録と照合します。複数の変更が重なっている場合は、影響の大きい変更から見ます。</p>
-<h3 id="復旧と原因を突き止める仕事を分ける">復旧と、原因を突き止める仕事を分ける</h3>
-<p>購入不能のような重大な問題は、原因の確定を待たず、確認済みの手順で影響を止めます。ただし、未確認の施策を次々に取り消すと何が効いたか分からなくなります。復旧作業は「何を戻したか」「どの公開画面で正常を見たか」を時刻つきで記録し、原因分析はその後。たとえば主力一品だけ注文が落ちた日なら、「他商品も価格を変える」より、その一品の変化から確認する方が範囲を広げずに済みます。異常を検出した条件がいつも誤報を出す場合は、担当に慣れてもらうのではなく検知の基準を見直します。</p>
-<p>店舗の状況により、日次のアラートだけでは一時的な集計漏れを拾ってしまいます。例えば低い値が続いたときに初めて担当へ知らせるなど、時間条件を加える選択肢があります。ただし、購入できないなど現象が確認できたものは時間を待たない。数値の検知と既知の障害は別の扱いにします。</p>
-</article><div class="story"><section class="ask"><img width="76" height="76" src="memo.webp" alt="" loading="lazy"><h2>楽天市場の運営を相談したい方へ</h2><p>広告・販促・商品ページなど、いま困っていることをお聞かせください。</p><a class="btn" href="contact.html">楽天市場の運営を相談する</a></section></div><section class="block"><h2>あわせて読みたい</h2><ul class="grid note-grid"><li><a class="card" data-cat="analysis" href="column-rakuten-one-page-weekly-report.html"><span class="note-number">店舗分析</span><b>ECの週次レポートの作り方。1枚で「次に何をするか」が決まる書き方と記入例【2026年12月】</b><span>EC・楽天店舗の週次レポートの作り方を、そのまま使える記入例で図解。のせる数字の選び方、売上が減った理由の書き方、上司に決めてもらう1行の作り方、40分で終わらせる手順まで説明します。</span></a></li><li><a class="card" data-cat="analysis" href="column-rakuten-store-change-log-experiment.html"><span class="note-number">店舗分析</span><b>楽天の施策を比べるときの最低限：変更日は一つ、判定日は先に決める</b><span>小規模店舗でも改善が偶然かどうかを見失わないよう、変更を記録し、比較可能な条件を作ります。</span></a></li><li><a class="card" data-cat="analysis" href="column-rakuten-month-end-forecast-baseline.html"><span class="note-number">店舗分析</span><b>月末の売上の着地見込みの計算方法。「今の売上÷日数×30」がはずれる理由【ネットショップ向け】</b><span>ネットショップの月末の着地見込みの計算方法を図解。日割りの計算がはずれる理由、セールの日とふつうの日を分ける3つの式、足りない分を1日の件数に直す方法、記録の表まで、数字の例で説明します。</span></a></li></ul></section></div><div class="backlinks"><a class="line-link" href="columns.html">← EC運営ノート一覧</a><a class="line-link" href="index.html#free-tools">無料ツールを見る →</a></div><a class="upward" aria-label="ページの先頭へ" href="#top" hidden>↑</a></main><footer class="shell"><a href="index.html" class="logo"><svg aria-hidden="true"><use href="#mark"/></svg><b>Runbus</b><span>EC運営代行</span></a><div><a href="index.html#free-tools">無料ツール</a><a href="index.html#works">EC発信</a><a href="columns.html">EC運営ノート</a><a href="contact.html">お問い合わせ</a><a href="partner.html">EC紹介パートナー募集</a><a href="legal.html">事業者情報・特定商取引法に基づく表記</a></div><small>© Runbus Products</small></footer></body></html>
+<div class="meter" aria-hidden="true"></div><main id="main"><section class="is-hero"><div class="shell"><div class="crumb"><a href="index.html">ホーム</a> <span aria-hidden="true">›</span> <a href="columns.html">EC運営ノート</a> <span aria-hidden="true">›</span> <a href="columns.html#analysis">店舗分析</a></div><p class="eyebrow">楽天市場｜店舗分析</p><h1>楽天の売上が「今日だけ」急に落ちた時の調べ方。値段を変える前に、15分で見る6か所【2027年1月】</h1><p class="lead">楽天の注文が急に減った日に、店舗がやることを図解。本当に異常かを件数で見分ける早見表、かご・値段・検索・広告など15分で見る6か所、気づくのが遅れた時の損の計算、社内への4行の連絡文を説明します。</p><div class="article-byline"><img src="memo.webp" width="44" height="44" alt=""><b>Runbus Products</b><span>読了目安　約9分</span></div></div></section><div class="shell"><article class="story" id="article-body"><details class="note-toc" open><summary>この記事の目次</summary><ol><li><a href="#まず本当に急に落ちたのか">まず、本当に「急に落ちた」のか</a></li><li><a href="#くらべる相手をまちがえない">くらべる相手を、まちがえない</a></li><li><a href="#15分で見る6か所">15分で見る、6か所</a></li><li><a href="#2番目のかごが一番大事">2番目の「かご」が、一番大事</a></li><li><a href="#広告が止まっている時">広告が止まっている時</a></li><li><a href="#アクセスと買う割合どっちが減った">アクセスと、買う割合。どっちが減った？</a></li><li><a href="#気づくのが遅れるといくら損する">気づくのが遅れると、いくら損する？</a></li><li><a href="#毎日10時と16時だけ見る">毎日、10時と16時だけ見る</a></li><li><a href="#直すのは1つずつ">直すのは、1つずつ</a></li><li><a href="#社長やほかの人への連絡は4行">社長や、ほかの人への連絡は4行</a></li><li><a href="#よくある質問">よくある質問</a></li><li><a href="#今日やる3つのこと">今日やる3つのこと</a></li></ol></details><img class="fig" src="column-sudden-drop/00.webp" width="1280" height="670" alt="楽天の売上が急に落ちた日の調べ方を伝える見出し画像">
+<p>昼の12時。いつもなら8件は入っている注文が、今日は2件。画面を何度も更新する。増えない。「ライバルが値下げしたのかも。うちもクーポンを出そう」。</p>
+<img class="fig" src="column-sudden-drop/01.webp" width="1080" height="711" alt="値下げをしようとする店長と、かごに入るか確かめるよう伝える担当者" loading="lazy">
+<p>その手を、15分だけ止めてください。<strong>買えない状態になっているだけ</strong>なら、クーポンを出しても1件も売れません。</p>
+<img class="fig" src="column-sudden-drop/02.webp" width="1080" height="981" alt="急に売上が落ちた日の4つの結論" loading="lazy">
+<p>この記事では、「今日、急に」落ちた時に見る6か所を、順番に説明します。先月より少しずつ落ちている時は、<a href="column-rakuten-isolate-weekly-sales-drop.html">売上が落ちた原因の調べ方</a>の方が合っています。</p>
+<p>※2027年1月1日時点の情報です。</p>
+<h2 id="まず本当に急に落ちたのか">まず、本当に「急に落ちた」のか</h2>
+<img class="fig" src="column-sudden-drop/03.webp" width="1080" height="950" alt="1日の平均の注文数ごとの、よくある上下の幅" loading="lazy">
+<p>注文の数は、何も悪くなくても、毎日上がったり下がったりします。1日平均4件の店なら、0件の日も、8件の日もあります。</p>
+<p>目安は、こう計算できます。</p>
+<blockquote><p>平均の件数 ± 平均のルート（√）の2倍<br>平均9件なら、√9 ＝ 3。3の2倍は6。9−6 ＝ 3件、9＋6 ＝ 15件<br>3件から15件なら、よくある上下</p></blockquote>
+<p>（セールのない日の、おおまかな目安です）</p>
+<p>「昨日より50%減った！」も、4件が2件になっただけなら、あわてなくて大丈夫です。<strong>%ではなく、件数で見ます。</strong></p>
+<h2 id="くらべる相手をまちがえない">くらべる相手を、まちがえない</h2>
+<p>今日の12時までの数字と、昨日1日分をくらべると、必ず減って見えます。くらべるのは、<strong>先週の同じ曜日の、同じ時間</strong>です。</p>
+<p>次のどちらかなら、調べ始めてください。</p>
+<ul><li>よくある上下の幅より、下に出た</li><li>売れ筋の商品だけ、急に0件になった</li></ul>
+<h2 id="15分で見る6か所">15分で見る、6か所</h2>
+<img class="fig" src="column-sudden-drop/04.webp" width="1080" height="1035" alt="15分で見る6か所の順番" loading="lazy">
+<p>上から順番に見ます。上にあるものほど、すぐ分かって、止まると損が大きいからです。</p>
+<div class="tw"><table><thead><tr><th scope="col">見る所</th><th scope="col">見ること</th><th scope="col">見つかったら</th></tr></thead><tbody><tr><td data-l="見る所">1. ほかの店</td><td data-l="見ること">ほかの店のページも、開かない・おそい？</td><td data-l="見つかったら">楽天のお知らせを見て、待つ。自分の店は変えない</td></tr><tr><td data-l="見る所">2. かご</td><td data-l="見ること">スマホで、かごに入る？</td><td data-l="見つかったら">在庫の数、売る期間、色やサイズごとの在庫を見る</td></tr><tr><td data-l="見る所">3. 値段</td><td data-l="見ること">値段、送料、クーポンは合っている？</td><td data-l="見つかったら">終わった値引き、変わった送料を直す</td></tr><tr><td data-l="見る所">4. 検索</td><td data-l="見ること">いつもの言葉で探して、出てくる？</td><td data-l="見つかったら">商品名や設定を、最近変えていないか見る</td></tr><tr><td data-l="見る所">5. 広告</td><td data-l="見ること">広告は動いている？</td><td data-l="見つかったら">予算の終わり、期間の終わりを見る</td></tr><tr><td data-l="見る所">6. 評価とライバル</td><td data-l="見ること">新しい低い評価、ライバルの値下げは？</td><td data-l="見つかったら">評価に返事を書く。値下げは、まだしない</td></tr></tbody></table></div>
+<h2 id="2番目のかごが一番大事">2番目の「かご」が、一番大事</h2>
+<p>ページが開いても、買えるとは限りません。こんなことが起きます。</p>
+<ul><li>一番売れる色だけ、在庫が0になっていた</li><li>売る期間が、昨日の夜で終わっていた</li><li>在庫の数を合わせる時に、0で上書きしてしまった</li></ul>
+<p>スマホで、<strong>色とサイズを選び、かごに入れる所まで</strong>進んでください。注文を確定する必要はありません。</p>
+<p>商品が売り切れていたら、<a href="column-rakuten-sale-stockout-substitute.html">売り切れた時の対応</a>に進みます。</p>
+<h2 id="広告が止まっている時">広告が止まっている時</h2>
+<p>RPP広告は、決めた予算を使い切ると、その月は出なくなります。月末に急に落ちたら、ここを疑います。クリックが減った時のくわしい見方は、<a href="column-rakuten-ad-click-drop-check.html">RPPのクリックが急に減った原因</a>にまとめました。</p>
+<h2 id="アクセスと買う割合どっちが減った">アクセスと、買う割合。どっちが減った？</h2>
+<p>6か所を見ても分からない時は、数字を2つに分けます。</p>
+<div class="tw"><table><thead><tr><th scope="col">様子</th><th scope="col">よくある原因</th></tr></thead><tbody><tr><td data-l="様子">アクセスが減った。買う割合は同じ</td><td data-l="よくある原因">広告が止まった、検索で下がった、セールが終わった</td></tr><tr><td data-l="様子">アクセスは同じ。買う割合が減った</td><td data-l="よくある原因">売り切れ、値段、送料、低い評価</td></tr><tr><td data-l="様子">両方、減った</td><td data-l="よくある原因">楽天全体の不具合、店全体の設定を変えた</td></tr></tbody></table></div>
+<p><strong>アクセスがあるのに注文が0なら、まずかごです。</strong> もう一度、別のスマホで試してください。</p>
+<h2 id="気づくのが遅れるといくら損する">気づくのが遅れると、いくら損する？</h2>
+<img class="fig" src="column-sudden-drop/05.webp" width="1080" height="862" alt="売り切れに気づくまでの日数と逃した利益の比較" loading="lazy">
+<p>1日20件売れて、1件で1,500円残る商品が、朝から買えなくなったとします。</p>
+<blockquote><p>昼に気づいて直した：10件 × 1,500円 ＝ 15,000円<br>次の日の夜に気づいた：40件 × 1,500円 ＝ 60,000円<br>4日目の夜に気づいた：80件 × 1,500円 ＝ 120,000円</p></blockquote>
+<p>（架空の例です）</p>
+<p>しかも、売れない日が続くと、検索の順番にも影響することがあります。売れた実績が、減ってしまうからです。</p>
+<p>だから、<strong>直し方を覚えるより、早く気づく仕組み</strong>が先です。</p>
+<h2 id="毎日10時と16時だけ見る">毎日、10時と16時だけ見る</h2>
+<p>ずっと画面を見ている必要はありません。1日2回、3分ずつで十分です。</p>
+<ol><li>昨日の注文の数を、先週の同じ曜日とくらべる</li><li>売れ筋3商品の在庫を見る</li><li>売れ筋1位を、スマホでかごに入れてみる</li></ol>
+<p>スプレッドシートで自動のお知らせを作る時は、<strong>件数の少ない商品を入れない</strong>でください。1日1件の商品が0件になるたびに鳴ると、そのうちだれも見なくなります。</p>
+<p>「買えない」と分かった物は、すぐ直す。数字が少し低いだけの物は、次の日まで待つ。この2つを分けるだけで、あわてる回数が減ります。</p>
+<h2 id="直すのは1つずつ">直すのは、1つずつ</h2>
+<img class="fig" src="column-sudden-drop/06.webp" width="1080" height="985" alt="一度に全部変える場合と1つずつ直す場合の比較" loading="lazy">
+<p>原因が分からない時、やりがちなのが「全部やる」です。クーポンを出し、値段を下げ、写真を変え、広告を増やす。</p>
+<p>次の日、売上がもどった。うれしい。でも、<strong>何が効いたのか分かりません</strong>。次に落ちた時も、また全部やることになります。</p>
+<p>1つ直したら、時間と内容を書きます。</p>
+<blockquote><p>1月8日 12:20　タオルA グレーの在庫を0→45に直した。スマホでかごに入った</p></blockquote>
+<h2 id="社長やほかの人への連絡は4行">社長や、ほかの人への連絡は4行</h2>
+<p>調べている間、まわりの人も心配しています。原因が分かっていなくても、先に送ります。</p>
+<blockquote><p>① 今日12時までの注文が2件。先週の同じ時間は8件<br>② タオルAのグレーが、在庫0になっていた<br>③ 12時20分に直し、かごに入ることを確かめた<br>④ 16時に、注文がもどったかを見て、また連絡します</p></blockquote>
+<p>分からない時は、②に「まだ分からない。かごと値段は正常」と書きます。<strong>見て、問題がなかった所</strong>も、役に立つ情報です。</p>
+<h2 id="よくある質問">よくある質問</h2>
+<p><strong>6か所全部、正常でした。</strong></p>
+<p>もう1日待ちます。次の日も低いままなら、減った金額の大きい商品から、検索の言葉と、来た場所を見ます。調べ方は<a href="https://youtu.be/msPWN9Aq5ck">動画（6分54秒）</a>でも説明しています。</p>
+<p><strong>夜中に急に落ちるのは、異常ですか？</strong></p>
+<p>夜中は、もともと件数が少ない時間です。朝10時に、まとめて見てください。セール中だけは、別の見回りが必要です。</p>
+<p><strong>セールの次の日に、急に落ちました。</strong></p>
+<p>セールの前に買う人が集まるので、終わった後に減るのは、よくあることです。セールのない、2週間前の同じ曜日とくらべてください。</p>
+<p><strong>ライバルが値下げしていました。すぐ合わせるべきですか？</strong></p>
+<p>その日のうちに合わせる必要はありません。2、3日続くか、本当に自分の店の買う割合が落ちたかを見てから決めます。</p>
+<h2 id="今日やる3つのこと">今日やる3つのこと</h2>
+<ol><li>先週1週間の注文の平均を出し、「よくある上下」の幅を計算する</li><li>売れ筋3商品を、スマホでかごに入れてみる</li><li>10時と16時に、スマホのお知らせを1つずつ入れる</li></ol>
+<hr>
+<img class="fig" src="column-sudden-drop/07.webp" width="1080" height="845" alt="急な売上の低下の調べ方を一緒に考える初回無料相談の案内" loading="lazy">
+<p><strong>急に注文が止まって、どこを見ればいいか分からない方へ</strong></p>
+<p>ECの店舗運営を支援しています。いつから、どの商品が落ちたかが分かれば、先に見る所をお伝えします。初回の相談は無料です。</p>
+<p>▶ 公式LINEで「急に落ちた」と送ってください：<a href="https://lin.ee/NI6kHGC">https://lin.ee/NI6kHGC</a></p>
+<p><a class="btn" href="contact.html">サイトから無料で相談する</a></p>
+<hr>
+<p><strong>参考にした情報</strong></p>
+<ul><li><a href="https://ecnomikata.com/ecnews/ecmall/44734/">楽天市場で急に売れなくなった時の原因7つ（ECのミカタ）</a></li><li><a href="https://www.rakuten.co.jp/ec/environment/service/analysis/">楽天市場のデータ分析（楽天公式）</a></li></ul></article><section class="block"><h2>あわせて読みたい</h2><ul class="grid note-grid"><li><a class="card" data-cat="analysis" href="column-rakuten-isolate-weekly-sales-drop.html"><span class="note-number">店舗分析</span><b>楽天の売上が落ちた原因の調べ方。アクセス・転換率・客単価を「金額」に直す手順【2026年12月】</b><span>楽天の売上が下がった時に、原因を30分で絞る手順を図解。アクセス・転換率・客単価を金額に直し、商品、流入元、変更した日の順に調べる方法と、直し方を説明します。</span></a></li><li><a class="card" data-cat="ads" href="column-rakuten-ad-click-drop-check.html"><span class="note-number">広告運用</span><b>楽天RPP広告のクリック数が急に減った原因と対策。入札を上げる前の6つの確認【2026年12月】</b><span>楽天RPP広告のクリック数が減った時の原因を、表示回数とクリック率に分けて調べる手順を図解。予算切れ、在庫、競合、検索の減少の見分け方と、直す順番を計算例で説明します。</span></a></li><li><a class="card" data-cat="store" href="column-rakuten-sale-stockout-substitute.html"><span class="note-number">在庫・店舗運営</span><b>楽天で商品が売り切れた時の対応。代わりの商品の選び方と、直す場所の一覧【2026年12月】</b><span>楽天で商品が売り切れた時に、最初の10分でやることを図解。代わりの商品の選び方、広告やバナーの直し方、商品ページを残すか消すかの判断、逃した売上の計算まで説明します。</span></a></li></ul></section></div><div class="backlinks"><a class="line-link" href="columns.html">← EC運営ノート一覧</a><a class="line-link" href="index.html#free-tools">無料ツールを見る →</a></div><a class="upward" aria-label="ページの先頭へ" href="#top" hidden>↑</a></main><footer class="shell"><a href="index.html" class="logo"><svg aria-hidden="true"><use href="#mark"/></svg><b>Runbus</b><span>EC運営代行</span></a><div><a href="index.html#free-tools">無料ツール</a><a href="index.html#works">EC発信</a><a href="columns.html">EC運営ノート</a><a href="contact.html">お問い合わせ</a><a href="partner.html">EC紹介パートナー募集</a><a href="legal.html">事業者情報・特定商取引法に基づく表記</a></div><small>© Runbus Products</small></footer></body></html>
