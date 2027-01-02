@@ -18,44 +18,101 @@
 @media(max-width:950px){nav{gap:12px}nav a:not(.btn){display:none}.hero-grid{gap:28px}.hero h1{font-size:clamp(2.15rem,5vw,3.5rem)}.card{padding:20px}.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:720px){body{font-size:15px;letter-spacing:0}.shell{width:calc(100% - 34px)}.nav{min-height:64px;gap:8px}.logo{font-size:21px;gap:6px}.logo-mark{width:27px;height:27px}.logo-label{font-size:10px;padding-left:7px}.nav .btn{font-size:.72rem;min-height:38px;padding:8px 10px;gap:4px}.nav .btn svg{display:none}.hero{padding:39px 0 42px}.hero-grid,.split,.consult-grid{grid-template-columns:minmax(0,1fr);gap:27px}.hero h1{font-size:clamp(1.8rem,7.8vw,3.2rem);line-height:1.36}.hero-copy{font-size:.98rem;margin-top:15px}.hero-price{margin:20px 0 18px;gap:7px}.hero-price b{font-size:2.1rem}.hero-actions{display:grid;grid-template-columns:1fr}.hero-actions .secondary{min-height:44px}.preview{padding:18px}.strip .shell{justify-content:flex-start;gap:8px 18px}.strip p{font-size:.78rem}.section{padding:57px 0}.section-head{margin-bottom:25px}.grid3,.pricing-grid{grid-template-columns:1fr;gap:13px}.card{padding:18px}.card-icon{width:41px;height:41px;margin-bottom:10px}.plan{padding:23px}.plan-price strong{font-size:2.35rem}.feature{padding:16px}.principle{padding:22px}.flow{gap:10px}.step{padding:16px}.identity{align-items:flex-start;gap:13px;padding:20px}.identity-icon{width:40px;height:40px}.identity-icon svg{width:23px;height:23px}.consult{padding:58px 0}.consult-panel{padding:20px}.footer{padding-bottom:90px}.mobile-cta{display:block;position:fixed;left:0;right:0;bottom:0;padding:9px 15px calc(9px + env(safe-area-inset-bottom));z-index:20;background:#fff;border-top:1px solid var(--line);box-shadow:0 -2px 16px #00000008}.mobile-cta .btn{width:100%;min-height:48px;font-size:.92rem}.caption{font-size:.72rem}}
 @media(max-width:360px){.logo-label{display:none}.hero h1{font-size:1.8rem}.flow{grid-template-columns:1fr}.strip .shell{gap:6px 12px}.hero-price b{font-size:1.95rem}.plan-price strong{font-size:2.1rem}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+/* Japanese typesetting and compact mobile layout */
+body{overflow-wrap:normal;word-break:normal;line-break:strict}
+p,li,small,summary{word-break:auto-phrase;text-wrap:pretty;overflow-wrap:break-word}
+h1,h2,h3,.plan-label,.step-index,.tag{word-break:keep-all;overflow-wrap:normal}
+.hero-copy{line-height:1.8}
+.phrase{display:inline-block;white-space:nowrap;max-width:100%}
+.hero-sentence{display:block;margin-top:7px}
+.hero-price{gap:12px;align-items:center}
+.price-main,.price-badges{display:flex;align-items:baseline;gap:8px;white-space:nowrap}
+.price-badges{align-items:center;gap:7px}
+.price-unit{font-size:.88rem}
+.contact-email, .footer a{overflow-wrap:anywhere;word-break:normal}
+.footer .shell span:last-child{word-break:normal}
+.section-head p{line-height:1.7}
+@media(max-width:720px){
+ h2{font-size:clamp(1.48rem,6.05vw,2rem);line-height:1.48;letter-spacing:0}
+ h3{font-size:1.12rem;line-height:1.5}
+ .hero-copy{font-size:.94rem;line-height:1.9}
+ .hero-price{flex-direction:column;align-items:flex-start;gap:9px}
+ .hero-price b{font-size:2.25rem}
+ .hero .fine{font-size:.82rem;line-height:1.7}
+ .section-head p br{display:none}
+ .feature{gap:10px}
+ .feature b{font-size:.96rem;word-break:normal}
+ .feature p,.card p,.step p,.identity p,.reply p,summary,details p{font-size:.9rem;line-height:1.85}
+ .identity{display:block}
+ .identity-icon{margin-bottom:13px}
+ .principle h3{font-size:1.3rem}
+ .plan h3{font-size:1.28rem}
+ .footer{padding-bottom:28px}
+ .mobile-cta{display:none}
+ .strip .shell{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+ .strip p{line-height:1.4;font-size:.78rem}
+ .strip .check{width:19px;height:19px}
+}
+@media(max-width:480px){
+ .hero-copy .phrase{display:block;white-space:normal;word-break:auto-phrase}
+ .flow{grid-template-columns:1fr;gap:10px}
+ .step{padding:15px 18px;display:grid;grid-template-columns:62px minmax(0,1fr);column-gap:7px;align-items:center}
+ .step-index{margin:0}
+ .step h3{font-size:1.07rem}
+ .step p{grid-column:2;margin-top:4px}
+ .preview-heading{padding-bottom:12px}
+ .footer-nav{flex-wrap:wrap;gap:6px 16px}
+}
+@media(max-width:360px){
+ .hero-price b{font-size:2rem}
+ .price-main{gap:6px}
+ .price-unit{font-size:.77rem}
+ .tag{font-size:.75rem;letter-spacing:.02em}
+ h2{font-size:1.48rem}
+ .strip .shell{grid-template-columns:1fr 1fr;gap:8px}
+ .strip p{font-size:.72rem;gap:5px}
+ .plan h3{font-size:1.17rem}
+ .preview-heading b{font-size:.79rem}
+ .preview-note{font-size:.67rem}
+}
 </style>
 </head>
 <body>
 <header class="top"><div class="shell nav"><a href="#top" class="logo" aria-label="Runbus Googleマップ運用代行 トップ"><span class="logo-mark"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 4h18v12H11l-5 4v-4H3z"/><path d="M7 8h10M7 12h6"/></svg></span>Runbus<span class="logo-label">マップ運用代行</span></a><nav aria-label="ページ内メニュー"><a href="#service">サービス</a><a href="#price">料金</a><a href="#flow">ご利用の流れ</a><a class="btn" href="#contact">無料で相談する</a></nav></div></header>
 <main id="top">
 <section class="hero"><div class="shell hero-grid">
-<div><div class="tag">全国対応｜Google マップ運用をおまかせ</div><h1>Googleマップを<br><em>まとめておまかせ。</em></h1><p class="hero-copy">口コミ返信、営業時間や店舗情報の更新、最新情報の投稿まで。日々の営業で手が回らないGoogleマップの管理を、一つの月額サービスで代行します。</p>
-<div class="hero-price"><span>月額</span><b>4,980円</b><span>税込／1店舗</span><span class="pill">初期費用0円</span><span class="pill">1か月単位</span></div>
-<div class="hero-actions"><a href="#contact" class="btn">無料の店舗診断を申し込む <span aria-hidden="true">→</span></a><a href="#price" class="btn secondary">料金を見る</a></div><p class="fine">初期費用0円。全国の店舗・多店舗企業に対応。投稿・設定変更は店舗との事前合意に沿って行います。</p></div>
+<div><div class="tag">全国対応｜Google マップ運用をおまかせ</div><h1>Googleマップを<br><em>まとめておまかせ。</em></h1><p class="hero-copy"><span class="phrase">口コミ返信、店舗情報の更新、</span><span class="phrase">最新情報の投稿まで。</span><span class="hero-sentence">毎日の店舗運営に集中できるよう、</span><span class="phrase">Googleマップの管理を代行します。</span></p>
+<div class="hero-price"><div class="price-main"><span>月額</span><b>4,980円</b><span class="price-unit">税込／1店舗</span></div><div class="price-badges"><span class="pill">初期費用0円</span><span class="pill">1か月単位</span></div></div>
+<div class="hero-actions"><a href="#contact" class="btn">無料の店舗診断を申し込む <span aria-hidden="true">→</span></a><a href="#price" class="btn secondary">料金を見る</a></div><p class="fine">全国の店舗・多店舗企業に対応。<br>店舗との事前合意に沿って運用します。</p></div>
 <div class="preview" aria-label="架空の口コミと返信イメージ"><div class="preview-heading"><b>口コミへの返信イメージ</b><span class="preview-note">サンプル</span></div><div class="review"><div class="review-user"><div class="avatar">お</div><div><b>お客様</b><div class="stars" aria-label="星5">★★★★★</div></div></div><p class="review-text">初めて伺いました。ゆっくり過ごせて、スタッフの方も親切でした。また行きたいです！</p><div class="reply"><div class="reply-title"><span>お店からのお返事</span><span class="status">返信案</span></div><p>初めてのご来店、ありがとうございます。ゆっくりお過ごしいただけたようで、とても嬉しく思います。スタッフへの温かいお言葉も励みになります。またお会いできる日を楽しみにしております。</p></div></div><p class="caption">※架空の口コミ・返信例です。実際の店舗の口コミではありません。</p></div>
 </div></section>
 <div class="strip"><div class="shell"><p><span class="check">✓</span>初期費用なし</p><p><span class="check">✓</span>1店舗から相談可</p><p><span class="check">✓</span>日本語・多言語の返信案</p><p><span class="check">✓</span>低評価は慎重に確認</p></div></div>
-<section class="section"><div class="shell"><div class="section-head"><div class="tag">こんなお困りごとに</div><h2>Googleマップを整えたい。<br>でも、時間がない。</h2><p>来店前のお客様が確認する口コミ、営業時間、最新情報。日々の店舗業務の合間に更新し続けるのは大変です。</p></div>
+<section class="section"><div class="shell"><div class="section-head"><div class="tag">こんなお困りごとに</div><h2>口コミを返したい。<br>でも、時間がない。</h2><p>来店前に見られる口コミや営業時間。<br>日々の営業の合間に更新し続けるのは大変です。</p></div>
 <div class="grid3">
 <div class="card"><div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></svg></div><h3>返信が後回しになる</h3><p>接客・予約・事務で手いっぱい。気づけば何週間も口コミに返信できていない。</p></div>
 <div class="card"><div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 3h16v14H10l-6 4z"/><path d="M10 8a2 2 0 1 1 3 1.8c-.7.6-1 1-1 2.2M12 14h.01"/></svg></div><h3>何を書けばいいか悩む</h3><p>同じ定型文にしたくない。低評価にどう返せばいいか、判断に迷う。</p></div>
 <div class="card"><div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h18M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 3c4 5 4 13 0 18M12 3c-4 5-4 13 0 18"/></svg></div><h3>営業時間や投稿が古い</h3><p>営業時間やキャンペーン情報が古いまま。最新の情報を届けたいけれど、更新まで手が回らない。</p></div>
 </div></div></section>
-<section class="section light" id="service"><div class="shell"><div class="section-head"><div class="tag">サービス内容</div><h2>口コミ返信だけで終わらない。<br>店舗情報から投稿まで。</h2><p>AIによる文章作成の効率化と人の確認を組み合わせ、店舗側の手間を減らします。</p></div><div class="split"><div class="feature-list">
+<section class="section light" id="service"><div class="shell"><div class="section-head"><div class="tag">サービス内容</div><h2>口コミも、店舗情報も。<br>日々の運用を代行。</h2><p>AIと人の確認を組み合わせ、<br>店舗側の手間を減らします。</p></div><div class="split"><div class="feature-list">
 <div class="feature"><span class="check">✓</span><div><b>口コミ返信：月30件まで</b><p>内容や評価に合わせて返信案を作成し、合意した方針に沿って投稿します。外国語の口コミも対応できます。</p></div></div>
 <div class="feature"><span class="check">✓</span><div><b>店舗情報・写真更新：月2回</b><p>営業時間や臨時休業、Webサイト・メニューURL、ご提供写真などの更新を行います。</p></div></div>
 <div class="feature"><span class="check">✓</span><div><b>Googleマップ投稿：月2回</b><p>ご提供情報をもとに、お知らせ・キャンペーンの文章を整えて投稿します。</p></div></div>
 <div class="feature"><span class="check">✓</span><div><b>月次報告：月1回</b><p>対応した口コミ件数や更新内容、次に確認すべき事項を短くお伝えします。</p></div></div>
-<div class="feature"><span class="check">✓</span><div><b>低評価・クレーム：個別確認</b><p>苦情・個人情報・返金や補償に関する内容は、事実と対応方針を店舗側に確認します。</p></div></div></div><aside class="principle"><div class="tag">運用で大切にすること</div><h3>効率よく、でも<br>機械的な返事にはしない。</h3><p>お客様への感謝と、お店の信頼を大切にします。店舗の情報を正確に保ち、口コミの内容を捏造したり、評価を書き換えたりしません。</p><ul><li>店舗が共有した正確な情報を掲載</li><li>個人情報や未確認の事実を記載しない</li><li>悪い口コミを無理に消そうとしない</li><li>検索順位や評価の上昇を保証しない</li></ul></aside></div></div></section>
-<section class="section" id="price"><div class="shell"><div class="section-head"><div class="tag">料金</div><h2>分かりやすい、<br>1店舗・月額固定料金。</h2><p>店舗ごとに明確な料金。飲食店・美容室・スーパー・小売店・宿泊施設など、全国の店舗にご提案します。</p></div>
+<div class="feature"><span class="check">✓</span><div><b>低評価・クレーム：個別確認</b><p>苦情・個人情報・返金や補償に関する内容は、事実と対応方針を店舗側に確認します。</p></div></div></div><aside class="principle"><div class="tag">運用で大切にすること</div><h3>一件ずつ、丁寧に。<br>機械的な返信にしない。</h3><p>お客様への感謝と、お店の信頼を大切にします。店舗の情報を正確に保ち、口コミの内容を捏造したり、評価を書き換えたりしません。</p><ul><li>店舗が共有した正確な情報を掲載</li><li>個人情報や未確認の事実を記載しない</li><li>悪い口コミを無理に消そうとしない</li><li>検索順位や評価の上昇を保証しない</li></ul></aside></div></div></section>
+<section class="section" id="price"><div class="shell"><div class="section-head"><div class="tag">料金</div><h2>分かりやすい料金。<br>1店舗・月額固定制。</h2><p>飲食店・美容室・スーパー・小売店・宿泊施設など、全国の店舗に対応します。</p></div>
 <div class="pricing-grid"><article class="plan best"><div class="plan-label">基本運用をまとめて代行</div><h3>Googleマップ運用プラン</h3><div class="plan-price">月額 <strong>4,980</strong> 円（税込）</div><ul><li><span class="check">✓</span>初期費用0円・1か月単位</li><li><span class="check">✓</span>口コミ返信 月30件まで</li><li><span class="check">✓</span>店舗情報・写真更新 月2回まで</li><li><span class="check">✓</span>最新情報の投稿 月2回まで</li><li><span class="check">✓</span>月次報告 月1回</li><li><span class="check">✓</span>低評価・苦情は個別確認</li></ul><a class="btn" href="#contact">無料の店舗診断を申し込む</a></article>
 <article class="plan"><div class="plan-label">料金で迷わない</div><h3>追加対応・多店舗の場合</h3><div style="border-top:1px solid var(--line);padding-top:15px;margin-top:20px"><b>追加の口コミ返信</b><p class="plan-price"><strong style="font-size:1.85rem">980</strong> 円（税込）／追加10件</p><small>過去の未返信も同じ件数に含めます。追加枠は事前にご希望を確認し、無断で課金することはありません。</small></div>
 <div style="border-top:1px solid var(--line);padding-top:15px;margin-top:20px"><b>複数店舗</b><p>1店舗4,980円 × 店舗数</p><small>例：5店舗なら月24,900円（税込）。一括で進められるよう、窓口や返信方針を店舗本部とすり合わせます。</small></div></article></div><p class="pricing-note">※上記は税込・1店舗あたり。撮影、広告運用、口コミ獲得の保証、削除申請の成功保証は含みません。店舗提供の情報・写真を使用し、対応範囲を合意したうえで開始します。</p></div></section>
-<section class="section light" id="flow"><div class="shell"><div class="section-head"><div class="tag">ご利用の流れ</div><h2>まずは無料で、<br>今のお店の状況を確認。</h2></div><div class="flow"><div class="step"><div class="step-index">STEP 01</div><h3>お問い合わせ</h3><p>店舗名とGoogleマップのURLをお知らせください。</p></div><div class="step"><div class="step-index">STEP 02</div><h3>無料診断</h3><p>口コミ・店舗情報・投稿状況を確認し、改善点と返信例をお伝えします。</p></div><div class="step"><div class="step-index">STEP 03</div><h3>運用方法の相談</h3><p>言葉遣い・更新方針・確認が必要な内容を決め、管理権限をご共有いただきます。</p></div><div class="step"><div class="step-index">STEP 04</div><h3>運用スタート</h3><p>合意した内容に沿って返信・情報更新・投稿を進めます。</p></div></div></div></section>
-<section class="section"><div class="shell"><div class="section-head"><div class="tag">運営者について</div><h2>マーケティングの実務経験を、<br>店舗の信頼づくりにも。</h2></div><div class="identity"><div class="identity-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 20h18V9l-9-5-9 5zM8 20v-6h8v6M8 10h8"/></svg></div><div><h3>Runbus Products</h3><p>代表はアイリスオーヤマでチームリーダーを経験し、これまで累計6社のEC運営支援に携わってきました。お客様の声と事業者双方の視点を大切に、店舗の運営に役立つサービスを提供しています。</p><small>※上記はEC運営等の経歴・支援実績であり、Googleマップ運用代行サービスの導入実績ではありません。</small></div></div></div></section>
-<section class="section light" id="faq"><div class="shell"><div class="section-head"><div class="tag">よくあるご質問</div><h2>気になることを、先に解消。</h2></div><div class="faq-list">
+<section class="section light" id="flow"><div class="shell"><div class="section-head"><div class="tag">ご利用の流れ</div><h2>まずは無料で<br>お店の状況を確認。</h2></div><div class="flow"><div class="step"><div class="step-index">STEP 01</div><h3>お問い合わせ</h3><p>店舗名とGoogleマップのURLをお知らせください。</p></div><div class="step"><div class="step-index">STEP 02</div><h3>無料診断</h3><p>口コミ・店舗情報・投稿状況を確認し、改善点と返信例をお伝えします。</p></div><div class="step"><div class="step-index">STEP 03</div><h3>運用方法の相談</h3><p>言葉遣い・更新方針・確認が必要な内容を決め、管理権限をご共有いただきます。</p></div><div class="step"><div class="step-index">STEP 04</div><h3>運用スタート</h3><p>合意した内容に沿って返信・情報更新・投稿を進めます。</p></div></div></div></section>
+<section class="section"><div class="shell"><div class="section-head"><div class="tag">運営者について</div><h2>EC運営の実務経験を、<br>店舗の信頼づくりに。</h2></div><div class="identity"><div class="identity-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 20h18V9l-9-5-9 5zM8 20v-6h8v6M8 10h8"/></svg></div><div><h3>Runbus Products</h3><p>代表はアイリスオーヤマでチームリーダーを経験し、これまで累計6社のEC運営支援に携わってきました。お客様の声と事業者双方の視点を大切に、店舗の運営に役立つサービスを提供しています。</p><small>※上記はEC運営等の経歴・支援実績であり、Googleマップ運用代行サービスの導入実績ではありません。</small></div></div></div></section>
+<section class="section light" id="faq"><div class="shell"><div class="section-head"><div class="tag">よくあるご質問</div><h2>よくあるご質問</h2></div><div class="faq-list">
 <details><summary>店舗側は何をすればいいですか？</summary><p>最初に店舗情報やご希望の返信方針を確認し、Googleビジネスプロフィールの管理者権限を共有いただきます。苦情など事実確認が必要な口コミについてはご協力をお願いします。</p></details>
 <details><summary>Googleのアカウントやパスワードを渡す必要はありますか？</summary><p>パスワードの共有は不要です。店舗オーナー様の管理権限を維持したまま、合意のうえで必要な管理者権限を付与いただく方法をご案内します。</p></details>
 <details><summary>以前の未返信口コミにも対応できますか？</summary><p>可能です。過去の未返信も月30件の枠に含めます。追加10件ごとに980円（税込）で対応できます。追加費用は必ず事前にご確認いただきます。</p></details>
 <details><summary>低評価の口コミにも対応してもらえますか？</summary><p>はい。相手の声を尊重した返信案を作成し、事実関係・返金・補償など店舗の判断が必要な場合は事前に確認します。口コミ削除や評価改善の保証は行いません。</p></details>
 <details><summary>1か月だけでも依頼できますか？</summary><p>1か月単位のご相談が可能です。更新・終了方法を導入前にご説明し、ご合意いただいたうえで開始します。</p></details>
 </div></div></section>
-<section class="consult" id="contact"><div class="shell consult-grid"><div><div class="tag">無料相談・店舗診断</div><h2>Googleマップの運用状況、<br>まずは一緒に確認しませんか。</h2><p>まだ導入するか決まっていなくても大丈夫です。店舗の状況を拝見し、どのような運用がよいかお伝えします。</p></div><div class="consult-panel"><h3>必要な情報は2つだけ</h3><ul class="contact-list"><li>店舗名</li><li>Googleマップの店舗URL</li></ul><a id="email-cta" class="btn" href="mailto:tako20business@gmail.com?subject=Google%E3%83%9E%E3%83%83%E3%83%97%E9%81%8B%E7%94%A8%E4%BB%A3%E8%A1%8C%E3%81%AE%E7%84%A1%E6%96%99%E7%9B%B8%E8%AB%87&amp;body=%E5%BA%97%E8%88%97%E5%90%8D%EF%BC%9A%0A%E5%BA%97%E8%88%97URL%EF%BC%9A%0A%E3%81%94%E7%9B%B8%E8%AB%87%E5%86%85%E5%AE%B9%EF%BC%9A">メールで無料相談する →</a><a class="contact-email" href="mailto:tako20business@gmail.com">tako20business@gmail.com</a><small>メールアプリが起動します。お送りいただいた内容を確認後、個別にご連絡します。</small></div></div></section>
+<section class="consult" id="contact"><div class="shell consult-grid"><div><div class="tag">無料相談・店舗診断</div><h2>Googleマップの運用を<br>無料で診断します。</h2><p>まだ導入するか決まっていなくても大丈夫です。店舗の状況を拝見し、どのような運用がよいかお伝えします。</p></div><div class="consult-panel"><h3>必要な情報は2つだけ</h3><ul class="contact-list"><li>店舗名</li><li>Googleマップの店舗URL</li></ul><a id="email-cta" class="btn" href="mailto:tako20business@gmail.com?subject=Google%E3%83%9E%E3%83%83%E3%83%97%E9%81%8B%E7%94%A8%E4%BB%A3%E8%A1%8C%E3%81%AE%E7%84%A1%E6%96%99%E7%9B%B8%E8%AB%87&amp;body=%E5%BA%97%E8%88%97%E5%90%8D%EF%BC%9A%0A%E5%BA%97%E8%88%97URL%EF%BC%9A%0A%E3%81%94%E7%9B%B8%E8%AB%87%E5%86%85%E5%AE%B9%EF%BC%9A">メールで無料相談する →</a><a class="contact-email" href="mailto:tako20business@gmail.com">tako20business@gmail.com</a><small>メールアプリが起動します。お送りいただいた内容を確認後、個別にご連絡します。</small></div></div></section>
 </main>
 <footer class="footer"><div class="shell"><span>© Runbus Products</span><div class="footer-nav"><a href="#top">ページ上部へ</a><a href="https://runbus-products.com/legal.html">特定商取引法に基づく表記</a></div><span>Googleの公式サービス・提携事業ではありません。</span></div></footer><div class="mobile-cta"><a href="#contact" class="btn">無料で店舗診断を申し込む →</a></div>
 </body></html>
